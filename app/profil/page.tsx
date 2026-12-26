@@ -5,7 +5,9 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 
-type ReviewItem = { id: string; rating: number; comment: string | null; created_at: string };\n\ntype Notice = { id: string; kind: string; title: string; body: string; created_at: string; read_at: string | null; conversation_id: string | null };
+type ReviewItem = { id: string; rating: number; comment: string | null; created_at: string };
+
+type Notice = { id: string; kind: string; title: string; body: string; created_at: string; read_at: string | null; conversation_id: string | null };
 
 type Post = {
   id: string | number;
