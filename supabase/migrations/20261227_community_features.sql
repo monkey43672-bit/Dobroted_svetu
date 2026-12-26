@@ -9,7 +9,7 @@ alter table public.help_posts
 
 create table if not exists public.conversations (
   id uuid primary key default gen_random_uuid(),
-  post_id bigint not null references public.help_posts(id) on delete cascade,
+  post_id uuid not null references public.help_posts(id) on delete cascade,
   participant_one uuid not null references auth.users(id) on delete cascade,
   participant_two uuid not null references auth.users(id) on delete cascade,
   created_at timestamptz not null default now(),
@@ -37,7 +37,7 @@ create table if not exists public.notifications (
   kind text not null check (kind in ('message', 'review', 'post_status')),
   title text not null,
   body text not null,
-  post_id bigint references public.help_posts(id) on delete cascade,
+  post_id uuid references public.help_posts(id) on delete cascade,
   conversation_id uuid references public.conversations(id) on delete cascade,
   created_at timestamptz not null default now(),
   read_at timestamptz
@@ -48,7 +48,7 @@ create index if not exists notifications_user_created_idx
 
 create table if not exists public.reviews (
   id uuid primary key default gen_random_uuid(),
-  post_id bigint not null references public.help_posts(id) on delete cascade,
+  post_id uuid not null references public.help_posts(id) on delete cascade,
   reviewer_id uuid not null references auth.users(id) on delete cascade,
   reviewee_id uuid not null references auth.users(id) on delete cascade,
   rating smallint not null check (rating between 1 and 5),
@@ -125,7 +125,7 @@ grant update (read_at) on public.notifications to authenticated;
 grant select on public.reviews to authenticated;
 grant insert on public.reviews to authenticated;
 
-create or replace function public.dobrokruh_start_conversation(p_post_id bigint)
+create or replace function public.dobrokruh_start_conversation(p_post_id uuid)
 returns uuid
 language plpgsql
 security definer
@@ -166,8 +166,8 @@ begin
 end;
 $$;
 
-revoke all on function public.dobrokruh_start_conversation(bigint) from public;
-grant execute on function public.dobrokruh_start_conversation(bigint) to authenticated;
+revoke all on function public.dobrokruh_start_conversation(uuid) from public;
+grant execute on function public.dobrokruh_start_conversation(uuid) to authenticated;
 
 create or replace function public.dobrokruh_notify_new_message()
 returns trigger
