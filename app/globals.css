@@ -16,3 +16,6 @@ footer{background:linear-gradient(110deg,#24134f,#3c247c 65%,#087f80);color:#f5f
 
 .accountActions{display:flex;align-items:center;gap:10px}.accountButton{background:#eee9ff;color:#4d35b8;border:1px solid #ded5ff;border-radius:999px;padding:11px 16px;font-size:12px;font-weight:800}.accountButton:hover{background:#e2d9ff}.userEmail{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#615a76;font-size:11px;font-weight:700}.authSwitch{text-align:center;color:var(--muted);font-size:12px;margin:20px 0 0}.authSwitch button{background:none;color:#6845f5;font-weight:800;padding:4px 6px}.authModal{max-width:480px}
 @media(max-width:540px){.accountActions{gap:6px}.accountButton{padding:9px 11px;font-size:10px}.userEmail{display:none}.smallButton{padding:10px 12px;font-size:10px}}
+
+.heroActions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:540px){.heroActions{align-items:flex-start;gap:10px}.heroActions .primaryButton,.heroActions .accountButton{min-height:48px}.heroActions .accountButton{font-size:12px;padding:12px 15px}}
