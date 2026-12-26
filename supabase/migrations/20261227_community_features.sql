@@ -97,8 +97,10 @@ for update to authenticated using (user_id = auth.uid())
 with check (user_id = auth.uid());
 
 drop policy if exists "review_public_read" on public.reviews;
-create policy "review_public_read" on public.reviews
-for select to anon, authenticated using (true);
+drop policy if exists "review_participants_read" on public.reviews;
+create policy "review_participants_read" on public.reviews
+for select to authenticated
+using (auth.uid() in (reviewer_id, reviewee_id));
 
 drop policy if exists "review_conversation_participant_insert" on public.reviews;
 create policy "review_conversation_participant_insert" on public.reviews
@@ -118,8 +120,8 @@ with check (
 
 grant select on public.conversations to authenticated;
 grant select, insert on public.messages to authenticated;
-grant select, update on public.notifications to authenticated;
-grant select on public.reviews to anon, authenticated;
+grant select on public.notifications to authenticated;\ngrant update (read_at) on public.notifications to authenticated;
+grant select on public.reviews to authenticated;
 grant insert on public.reviews to authenticated;
 
 create or replace function public.dobrokruh_start_conversation(p_post_id bigint)
