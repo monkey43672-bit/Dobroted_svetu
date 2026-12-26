@@ -1,21 +1,16 @@
 'use client';
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 type HelpPost = {
-  id: number;
+  id: string | number;
   type: "Nabídka pomoci" | "Žádost o pomoc";
   category: string;
   title: string;
   description: string;
   area: string;
 };
-
-const initialPosts: HelpPost[] = [
-  { id: 1, type: "Nabídka pomoci", category: "Společnost a doprovod", title: "Společná procházka nebo rozhovor", description: "Rád/a nabídnu svůj čas někomu, kdo uvítá společnost nebo obyčejný rozhovor.", area: "Pardubice a okolí" },
-  { id: 2, type: "Žádost o pomoc", category: "Příroda a životní prostředí", title: "Pomoc s úklidem okolí", description: "Hledáme pár dobrovolníků na společný úklid veřejného prostranství.", area: "Podle domluvy" },
-  { id: 3, type: "Nabídka pomoci", category: "Děti a rodiny", title: "Doučování češtiny", description: "Nabízím bezplatné procvičování češtiny pro školáky.", area: "Online" },
-];
 
 const categories = [
   "Všechny kategorie",
@@ -28,7 +23,9 @@ const categories = [
 ];
 
 export default function Home() {
-  const [posts, setPosts] = useState(initialPosts);
+  const [posts, setPosts] = useState<HelpPost[]>([]);
+  const [postsLoading, setPostsLoading] = useState(true);
+  const [postsError, setPostsError] = useState("");
   const [category, setCategory] = useState("Všechny kategorie");
   const [kind, setKind] = useState("Vše");
   const [showForm, setShowForm] = useState(false);
@@ -43,18 +40,68 @@ export default function Home() {
     { role: "assistant", content: "Dobrý den. Mohu vám pomoci formulovat nabídku nebo žádost o pomoc?" },
   ]);
 
+  useEffect(() => {
+    async function loadPosts() {
+      if (!supabase) {
+        setPostsError("Web zatím není připojen k databázi. Nastavení se dokončuje.");
+        setPostsLoading(false);
+        return;
+      }
+
+      const { data, error } = await supabase
+        .from("help_posts")
+        .select("id, type, category, title, description, location, status, created_at")
+        .eq("status", "approved")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        setPostsError("Příspěvky se nepodařilo načíst. Zkuste to prosím později.");
+      } else {
+        setPosts((data ?? []).map((post) => ({
+          id: post.id,
+          type: post.type as HelpPost["type"],
+          category: post.category,
+          title: post.title,
+          description: post.description,
+          area: post.location || "Podle domluvy",
+        })));
+      }
+      setPostsLoading(false);
+    }
+
+    loadPosts();
+  }, []);
+
   const filtered = useMemo(() => posts.filter((post) =>
     (category === "Všechny kategorie" || post.category === category) &&
     (kind === "Vše" || post.type === kind)
   ), [posts, category, kind]);
 
-  function addPost(event: React.FormEvent<HTMLFormElement>) {
+  async function addPost(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!title.trim() || !description.trim()) return;
-    setPosts([{ id: Date.now(), type, category: category === "Všechny kategorie" ? "Společnost a doprovod" : category, title: title.trim(), description: description.trim(), area: area.trim() || "Podle domluvy" }, ...posts]);
+    if (!supabase) {
+      alert("Databáze zatím není připojena. Zkuste to prosím později.");
+      return;
+    }
+
+    const { error } = await supabase.from("help_posts").insert({
+      type,
+      category: category === "Všechny kategorie" ? "Společnost a doprovod" : category,
+      title: title.trim(),
+      description: description.trim(),
+      location: area.trim() || "Podle domluvy",
+      status: "pending",
+    });
+
+    if (error) {
+      alert("Příspěvek se nepodařilo odeslat. Zkuste to prosím později.");
+      return;
+    }
+
     setTitle(""); setDescription(""); setArea(""); setShowForm(false);
     setCategory("Všechny kategorie"); setKind("Vše");
-    alert("Ukázkový příspěvek byl přidán pouze do této relace. Po obnovení stránky zmizí.");
+    alert("Děkujeme! Příspěvek byl odeslán a čeká na schválení.");
   }
 
   async function sendChat(event: React.FormEvent<HTMLFormElement>) {
@@ -130,6 +177,8 @@ export default function Home() {
           <label>Typ příspěvku<select value={kind} onChange={e => setKind(e.target.value)}><option>Vše</option><option>Nabídka pomoci</option><option>Žádost o pomoc</option></select></label>
           <span className="count">{filtered.length} příspěvky</span>
         </div>
+        {postsLoading && <p className="empty">Načítáme schválené příspěvky…</p>}
+        {!postsLoading && postsError && <p className="empty">{postsError}</p>}
         <div className="postGrid">
           {filtered.map(post => <article className="postCard" key={post.id}>
             <div className="cardTop"><span className={post.type === "Nabídka pomoci" ? "tag offer" : "tag request"}>{post.type}</span><span className="category">{post.category}</span></div>
@@ -137,7 +186,7 @@ export default function Home() {
           </article>)}
           {filtered.length === 0 && <p className="empty">V této kategorii zatím nic není. Můžete být první, kdo nabídne nebo požádá o pomoc.</p>}
         </div>
-        <p className="demoNote">Ukázkové příspěvky slouží pouze k předvedení prototypu. Nejde o skutečné nabídky ani žádosti.</p>
+        <p className="demoNote">Zobrazují se pouze schválené příspěvky. Nové příspěvky se nejprve kontrolují.</p>
       </section>
 
       <section className="safety" id="bezpeci">
@@ -196,14 +245,14 @@ export default function Home() {
         <section className="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
           <button className="close" onClick={() => setShowForm(false)} aria-label="Zavřít">×</button>
           <span className="eyebrow">KAŽDÁ POMOC SE POČÍTÁ</span><h2 id="formTitle">Přidat příspěvek</h2>
-          <p className="formWarning">Toto je pouze testovací formulář. Zadané údaje se nikam neodesílají ani trvale neukládají. Nepište osobní nebo citlivé údaje.</p>
+          <p className="formWarning">Příspěvek bude uložen a před zveřejněním zkontrolován. Nepište osobní nebo citlivé údaje.</p>
           <form onSubmit={addPost}>
             <label>Co chcete udělat?<select value={type} onChange={e => setType(e.target.value as HelpPost["type"])}><option>Nabídka pomoci</option><option>Žádost o pomoc</option></select></label>
             <label>Kategorie<select value={category === "Všechny kategorie" ? "Společnost a doprovod" : category} onChange={e => setCategory(e.target.value)}>{categories.slice(1).map(c => <option key={c}>{c}</option>)}</select></label>
             <label>Nadpis<input required maxLength={90} value={title} onChange={e => setTitle(e.target.value)} placeholder="Stručně popište, o co jde"/></label>
             <label>Popis<textarea required maxLength={500} value={description} onChange={e => setDescription(e.target.value)} placeholder="Popište nabídku nebo pomoc, kterou hledáte."/></label>
             <label>Oblast (nepovinné)<input maxLength={80} value={area} onChange={e => setArea(e.target.value)} placeholder="Např. město, okolí nebo online"/></label>
-            <button className="primaryButton submit" type="submit">Přidat ukázkový příspěvek</button>
+            <button className="primaryButton submit" type="submit">Odeslat ke schválení</button>
           </form>
         </section>
       </div>}
