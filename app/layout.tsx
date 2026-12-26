@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "DOBROTEĎ SVĚTU",
+  title: "DOBROKRUCH",
   description: "Protože nikdo by na své problémy neměl být sám. ❤️",
 };
 
