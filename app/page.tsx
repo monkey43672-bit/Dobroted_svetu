@@ -74,7 +74,7 @@ export default function Home() {
 
   const filtered = useMemo(() => posts.filter((post) =>
     (category === "Všechny kategorie" || post.category === category) &&
-    (kind === "Vše" || (post.type === (kind === "Nabídka pomoci" ? "offer" : "request")))
+    (kind === "Vše" || post.type === kind)
   ), [posts, category, kind]);
 
   async function addPost(event: React.FormEvent<HTMLFormElement>) {
@@ -248,7 +248,7 @@ export default function Home() {
           <span className="eyebrow">KAŽDÁ POMOC SE POČÍTÁ</span><h2 id="formTitle">Přidat příspěvek</h2>
           <p className="formWarning">Příspěvek bude uložen a před zveřejněním zkontrolován. Nepište osobní nebo citlivé údaje.</p>
           <form onSubmit={addPost}>
-            <label>Co chcete udělat?<select value={type} onChange={e => setType(e.target.value as HelpPost["type"])}><option>Nabídka pomoci</option><option>Žádost o pomoc</option></select></label>
+            <label>Co chcete udělat?<select value={type} onChange={e => setType(e.target.value as HelpPost["type"])}><option value="offer">Nabídka pomoci</option><option value="request">Žádost o pomoc</option></select></label>
             <label>Kategorie<select value={category === "Všechny kategorie" ? "Společnost a doprovod" : category} onChange={e => setCategory(e.target.value)}>{categories.slice(1).map(c => <option key={c}>{c}</option>)}</select></label>
             <label>Nadpis<input required maxLength={90} value={title} onChange={e => setTitle(e.target.value)} placeholder="Stručně popište, o co jde"/></label>
             <label>Popis<textarea required maxLength={500} value={description} onChange={e => setDescription(e.target.value)} placeholder="Popište nabídku nebo pomoc, kterou hledáte."/></label>
