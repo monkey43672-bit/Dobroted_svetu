@@ -95,7 +95,8 @@ export default function Home() {
     });
 
     if (error) {
-      alert("Příspěvek se nepodařilo odeslat. Zkuste to prosím později.");
+      console.error("Supabase insert error:", error);
+      alert(`Příspěvek se nepodařilo odeslat: ${error.message}`);
       return;
     }
 
