@@ -142,3 +142,10 @@ footer{background:linear-gradient(110deg,#24134f,#3c247c 65%,#087f80);color:#f5f
 .mapCredit{font-size:10px;color:var(--muted);margin-top:24px}
 @media(max-width:700px){.messageLayout{grid-template-columns:1fr}.messageList{grid-template-columns:1fr 1fr}.messageConversation{padding:12px}.notificationItem{align-items:flex-start;flex-direction:column}.notificationActions{width:100%}.notificationActions .accountButton{flex:1}.mapPostGrid{grid-template-columns:1fr}.mapDisplay iframe{height:300px}}
 @media(max-width:420px){.messageList{grid-template-columns:1fr}.mapDisplayTitle{align-items:flex-start;flex-direction:column}}
+
+.reviewReceivedList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.reviewReceivedList article{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px}
+.reviewReceivedList strong{color:#e2a72c;letter-spacing:2px}
+.reviewReceivedList p{font-size:12px;line-height:1.6;color:var(--muted);white-space:pre-wrap}
+.reviewReceivedList small{font-size:9px;color:#8a829b}
+@media(max-width:540px){.reviewReceivedList{grid-template-columns:1fr}}
