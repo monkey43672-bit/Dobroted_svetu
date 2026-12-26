@@ -120,7 +120,8 @@ with check (
 
 grant select on public.conversations to authenticated;
 grant select, insert on public.messages to authenticated;
-grant select on public.notifications to authenticated;\ngrant update (read_at) on public.notifications to authenticated;
+grant select on public.notifications to authenticated;
+grant update (read_at) on public.notifications to authenticated;
 grant select on public.reviews to authenticated;
 grant insert on public.reviews to authenticated;
 
