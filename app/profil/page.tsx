@@ -172,7 +172,7 @@ export default function ProfilePage() {
             <div className="profileWelcome">
               <div className="profileAvatar">♥</div>
               <div><small>PŘIHLÁŠENÝ ÚČET</small><strong>{user.email}</strong><span>{posts.length} {posts.length === 1 ? "příspěvek" : posts.length >= 2 && posts.length <= 4 ? "příspěvky" : "příspěvků"}</span></div>
-              <div className="profileAccountActions">{user.app_metadata?.role === "admin" && <span className="adminProfileBadge">Správce</span>}<button className="accountButton" onClick={signOut}>Odhlásit se</button></div>
+              <div className="profileAccountActions">{user.app_metadata?.role === "admin" && <span className="adminProfileBadge">Správce</span>}<Link className="accountButton" href="/zpravy">Zprávy</Link><button className="accountButton" onClick={signOut}>Odhlásit se</button></div>
             </div>
             <div className="profileStats">
               <div><strong>{posts.filter(p => p.status === "pending").length}</strong><span>Čeká na schválení</span></div>
