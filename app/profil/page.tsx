@@ -34,7 +34,8 @@ export default function ProfilePage() {
   const [adminPosts, setAdminPosts] = useState<Post[]>([]);
   const [adminLoading, setAdminLoading] = useState(false);
   const [adminNotice, setAdminNotice] = useState("");
-  const [adminBusyId, setAdminBusyId] = useState<string | number | null>(null);\n  const [notifications, setNotifications] = useState<Notice[]>([]);
+  const [adminBusyId, setAdminBusyId] = useState<string | number | null>(null);
+  const [notifications, setNotifications] = useState<Notice[]>([]);
 
   useEffect(() => {
     if (!supabase) {
