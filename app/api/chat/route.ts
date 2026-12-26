@@ -8,11 +8,11 @@ type ChatMessage = {
 };
 
 export async function POST(request: Request) {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.GROQ_API_KEY;
 
   if (!apiKey) {
     return NextResponse.json(
-      { error: "OPENAI_API_KEY není nastavený." },
+      { error: "GROQ_API_KEY není nastavený." },
       { status: 503 },
     );
   }
@@ -54,14 +54,14 @@ export async function POST(request: Request) {
   };
 
   try {
-    const response = await fetch("https://api.openai.com/v1/chat/completions", {
+    const response = await fetch("https://api.groq.com/openai/v1/chat/completions", {
       method: "POST",
       headers: {
         Authorization: `Bearer ${apiKey}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.OPENAI_CHAT_MODEL || "gpt-4.1-mini",
+        model: process.env.GROQ_CHAT_MODEL || "openai/gpt-oss-20b",
         messages: [systemMessage, ...validMessages],
         temperature: 0.7,
         max_tokens: 500,
