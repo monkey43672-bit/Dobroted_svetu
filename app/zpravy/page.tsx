@@ -54,7 +54,10 @@ export default function MessagesPage() {
       messages: allMessages.filter(message => message.conversation_id === row.id),
     })) as Conversation[];
     setConversations(next);
-    setSelectedId(current => current && next.some(item => item.id === current) ? current : next[0]?.id || "");
+    const requested = typeof window !== "undefined" ? new URLSearchParams(window.location.search).get("conversation") : null;
+    setSelectedId(current => current && next.some(item => item.id === current)
+      ? current
+      : requested && next.some(item => item.id === requested) ? requested : next[0]?.id || "");
     setLoading(false);
   }, []);
 
