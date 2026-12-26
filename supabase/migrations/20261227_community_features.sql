@@ -87,22 +87,6 @@ with check (
   )
 );
 
-drop policy if exists "message_recipient_mark_read" on public.messages;
-create policy "message_recipient_mark_read" on public.messages
-for update to authenticated
-using (
-  exists (
-    select 1 from public.conversations c
-    where c.id = conversation_id and auth.uid() in (c.participant_one, c.participant_two)
-  )
-)
-with check (
-  exists (
-    select 1 from public.conversations c
-    where c.id = conversation_id and auth.uid() in (c.participant_one, c.participant_two)
-  )
-);
-
 drop policy if exists "notification_owner_read" on public.notifications;
 create policy "notification_owner_read" on public.notifications
 for select to authenticated using (user_id = auth.uid());
@@ -133,7 +117,7 @@ with check (
 );
 
 grant select on public.conversations to authenticated;
-grant select, insert, update on public.messages to authenticated;
+grant select, insert on public.messages to authenticated;
 grant select, update on public.notifications to authenticated;
 grant select on public.reviews to anon, authenticated;
 grant insert on public.reviews to authenticated;
