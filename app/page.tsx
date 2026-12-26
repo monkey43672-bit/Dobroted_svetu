@@ -1,0 +1,125 @@
+'use client';
+
+import { useMemo, useState } from "react";
+
+type HelpPost = {
+  id: number;
+  type: "Nabídka pomoci" | "Žádost o pomoc";
+  category: string;
+  title: string;
+  description: string;
+  area: string;
+};
+
+const initialPosts: HelpPost[] = [
+  { id: 1, type: "Nabídka pomoci", category: "Společnost a doprovod", title: "Společná procházka nebo rozhovor", description: "Rád/a nabídnu svůj čas někomu, kdo uvítá společnost nebo obyčejný rozhovor.", area: "Pardubice a okolí" },
+  { id: 2, type: "Žádost o pomoc", category: "Příroda a životní prostředí", title: "Pomoc s úklidem okolí", description: "Hledáme pár dobrovolníků na společný úklid veřejného prostranství.", area: "Podle domluvy" },
+  { id: 3, type: "Nabídka pomoci", category: "Děti a rodiny", title: "Doučování češtiny", description: "Nabízím bezplatné procvičování češtiny pro školáky.", area: "Online" },
+];
+
+const categories = [
+  "Všechny kategorie",
+  "Nouze a základní potřeby",
+  "Společnost a doprovod",
+  "Senioři",
+  "Děti a rodiny",
+  "Těžké životní situace",
+  "Příroda a životní prostředí",
+];
+
+export default function Home() {
+  const [posts, setPosts] = useState(initialPosts);
+  const [category, setCategory] = useState("Všechny kategorie");
+  const [kind, setKind] = useState("Vše");
+  const [showForm, setShowForm] = useState(false);
+  const [type, setType] = useState<HelpPost["type"]>("Nabídka pomoci");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
+  const [area, setArea] = useState("");
+
+  const filtered = useMemo(() => posts.filter((post) =>
+    (category === "Všechny kategorie" || post.category === category) &&
+    (kind === "Vše" || post.type === kind)
+  ), [posts, category, kind]);
+
+  function addPost(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!title.trim() || !description.trim()) return;
+    setPosts([{ id: Date.now(), type, category: category === "Všechny kategorie" ? "Společnost a doprovod" : category, title: title.trim(), description: description.trim(), area: area.trim() || "Podle domluvy" }, ...posts]);
+    setTitle(""); setDescription(""); setArea(""); setShowForm(false);
+    setCategory("Všechny kategorie"); setKind("Vše");
+    alert("Ukázkový příspěvek byl přidán pouze do této relace. Po obnovení stránky zmizí.");
+  }
+
+  return (
+    <main>
+      <header className="topbar">
+        <a className="brand" href="#" aria-label="DOBROTEĎ SVĚTU – úvod">
+          <span className="brandMark">♥</span><span>DOBROTEĎ <b>SVĚTU</b></span>
+        </a>
+        <nav><a href="#pomoc">Najít pomoc</a><a href="#jak-to-funguje">Jak to funguje</a><a href="#bezpeci">Bezpečí</a></nav>
+        <button className="smallButton" onClick={() => setShowForm(true)}>＋ Přidat příspěvek</button>
+      </header>
+
+      <section className="hero">
+        <div className="heroText">
+          <span className="eyebrow">LIDÉ POMÁHAJÍ LIDEM</span>
+          <h1>Dobro začíná<br/><em>u každého z nás.</em></h1>
+          <p className="slogan">Protože nikdo by na své problémy neměl být sám. ❤️</p>
+          <p className="intro">Prostor, kde můžeme nabídnout pomoc, požádat o ni a potkat se na cestě, na které nikdo nemusí zůstat sám.</p>
+          <div className="heroActions"><a className="primaryButton" href="#pomoc">Prohlédnout pomoc <span>→</span></a><button className="textButton" onClick={() => setShowForm(true)}>Chci nabídnout nebo požádat</button></div>
+        </div>
+        <div className="heroArt" aria-hidden="true">
+          <div className="sun"></div><div className="circle circleOne"></div><div className="circle circleTwo"></div>
+          <div className="hands">♡</div><div className="artCaption">Každý může pomoci.<br/>Každý může pomoc potřebovat.</div>
+        </div>
+      </section>
+
+      <section className="values" id="jak-to-funguje">
+        <div><span>01</span><h3>Všichni jsme si rovni</h3><p>Nikdo není navždy jen dárce nebo příjemce. Role se mohou kdykoli obrátit.</p></div>
+        <div><span>02</span><h3>Pomoc bez předsudků</h3><p>Respektujeme důstojnost každého člověka a jeho vlastní životní příběh.</p></div>
+        <div><span>03</span><h3>Společně a bezpečně</h3><p>Budujeme prostor založený na ohleduplnosti, důvěře a jasných pravidlech.</p></div>
+      </section>
+
+      <section className="postsSection" id="pomoc">
+        <div className="sectionHeading"><div><span className="eyebrow">PROPOJME SE</span><h2>Pomoc má mnoho podob.</h2><p>Někdy stačí čas, naslouchání nebo drobná praktická pomoc.</p></div><button className="primaryButton" onClick={() => setShowForm(true)}>＋ Vytvořit příspěvek</button></div>
+        <div className="filters">
+          <label>Kategorie<select value={category} onChange={e => setCategory(e.target.value)}>{categories.map(c => <option key={c}>{c}</option>)}</select></label>
+          <label>Typ příspěvku<select value={kind} onChange={e => setKind(e.target.value)}><option>Vše</option><option>Nabídka pomoci</option><option>Žádost o pomoc</option></select></label>
+          <span className="count">{filtered.length} příspěvky</span>
+        </div>
+        <div className="postGrid">
+          {filtered.map(post => <article className="postCard" key={post.id}>
+            <div className="cardTop"><span className={post.type === "Nabídka pomoci" ? "tag offer" : "tag request"}>{post.type}</span><span className="category">{post.category}</span></div>
+            <h3>{post.title}</h3><p>{post.description}</p><div className="cardBottom"><span>⌖ {post.area}</span><span className="heart">♥</span></div>
+          </article>)}
+          {filtered.length === 0 && <p className="empty">V této kategorii zatím nic není. Můžete být první, kdo nabídne nebo požádá o pomoc.</p>}
+        </div>
+        <p className="demoNote">Ukázkové příspěvky slouží pouze k předvedení prototypu. Nejde o skutečné nabídky ani žádosti.</p>
+      </section>
+
+      <section className="safety" id="bezpeci">
+        <div><span className="eyebrow">DŮSTOJNOST A BEZPEČÍ</span><h2>Pomáhejme s respektem.</h2><p>Do veřejných příspěvků nepatří telefonní čísla, adresy, e-maily, rodná čísla ani citlivé zdravotní informace. Nesdílejte přihlašovací údaje ani neposílejte peníze neznámým lidem.</p></div>
+        <div className="safetyIcon">✳</div>
+      </section>
+
+      <footer><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBROTEĎ <b>SVĚTU</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p><small>Vývojový prototyp · Zatím není určen k veřejnému provozu</small></footer>
+
+      {showForm && <div className="modalBackdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setShowForm(false); }}>
+        <section className="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+          <button className="close" onClick={() => setShowForm(false)} aria-label="Zavřít">×</button>
+          <span className="eyebrow">KAŽDÁ POMOC SE POČÍTÁ</span><h2 id="formTitle">Přidat příspěvek</h2>
+          <p className="formWarning">Toto je pouze testovací formulář. Zadané údaje se nikam neodesílají ani trvale neukládají. Nepište osobní nebo citlivé údaje.</p>
+          <form onSubmit={addPost}>
+            <label>Co chcete udělat?<select value={type} onChange={e => setType(e.target.value as HelpPost["type"])}><option>Nabídka pomoci</option><option>Žádost o pomoc</option></select></label>
+            <label>Kategorie<select value={category === "Všechny kategorie" ? "Společnost a doprovod" : category} onChange={e => setCategory(e.target.value)}>{categories.slice(1).map(c => <option key={c}>{c}</option>)}</select></label>
+            <label>Nadpis<input required maxLength={90} value={title} onChange={e => setTitle(e.target.value)} placeholder="Stručně popište, o co jde"/></label>
+            <label>Popis<textarea required maxLength={500} value={description} onChange={e => setDescription(e.target.value)} placeholder="Popište nabídku nebo pomoc, kterou hledáte."/></label>
+            <label>Oblast (nepovinné)<input maxLength={80} value={area} onChange={e => setArea(e.target.value)} placeholder="Např. město, okolí nebo online"/></label>
+            <button className="primaryButton submit" type="submit">Přidat ukázkový příspěvek</button>
+          </form>
+        </section>
+      </div>}
+    </main>
+  );
+}
