@@ -278,7 +278,7 @@ export default function Home() {
         <div className="safetyIcon">✳</div>
       </section>
 
-      <footer><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p><small>Vývojový prototyp · Zatím není určen k veřejnému provozu</small></footer>
+      <footer><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p></footer>
 
       <button
         className="chatLauncher"
