@@ -168,6 +168,22 @@ export default function Home() {
     alert("Děkujeme! Příspěvek byl odeslán a čeká na schválení.");
   }
 
+  async function startConversation(postId: string | number) {
+    if (!user) {
+      setAuthMode("signin");
+      setAuthOpen(true);
+      alert("Pro bezpečné kontaktování autora se nejprve přihlaste.");
+      return;
+    }
+    if (!supabase) return;
+    const { data, error } = await supabase.rpc("dobrokruh_start_conversation", { p_post_id: postId });
+    if (error) {
+      alert("Konverzaci se nepodařilo zahájit. Pokud jste právě přidali nové funkce, nejprve spusťte SQL nastavení v Supabase. " + error.message);
+      return;
+    }
+    window.location.href = "/zpravy?conversation=" + encodeURIComponent(data);
+  }
+
   async function sendChat(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const content = chatInput.trim();
@@ -210,7 +226,7 @@ export default function Home() {
         <a className="brand" href="#" aria-label="DOBROKRUCH – úvod">
           <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
-        <nav><a href="#pomoc">Najít pomoc</a><a href="#jak-to-funguje">Jak to funguje</a><a href="#bezpeci">Bezpečí</a></nav>
+        <nav><a href="#pomoc">Najít pomoc</a><a href="/mapa">Mapa pomoci</a><a href="#jak-to-funguje">Jak to funguje</a><a href="#bezpeci">Bezpečí</a></nav>
 
       </header>
 
@@ -249,7 +265,7 @@ export default function Home() {
         <div className="postGrid">
           {filtered.map(post => <article className="postCard" key={post.id}>
             <div className="cardTop"><span className={post.type === "offer" ? "tag offer" : "tag request"}>{post.type === "offer" ? "Nabídka pomoci" : "Žádost o pomoc"}</span><span className="category">{post.category}</span></div>
-            <h3>{post.title}</h3><p>{post.description}</p><div className="cardBottom"><span>⌖ {post.area}</span><span className="heart">♥</span></div>
+            <h3>{post.title}</h3><p>{post.description}</p><div className="cardBottom"><span>⌖ {post.area}</span><span className="heart">♥</span></div><button className="accountButton postContactButton" onClick={() => void startConversation(post.id)}>Napsat autorovi</button>
           </article>)}
           {filtered.length === 0 && <p className="empty">V této kategorii zatím nic není. Můžete být první, kdo nabídne nebo požádá o pomoc.</p>}
         </div>
