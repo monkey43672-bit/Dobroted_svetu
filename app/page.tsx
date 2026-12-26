@@ -153,6 +153,7 @@ export default function Home() {
       title: title.trim(),
       description: description.trim(),
       location: area.trim() || "Podle domluvy",
+      user_id: user.id,
       status: "pending",
     });
 
@@ -221,7 +222,7 @@ export default function Home() {
           <p className="intro">Prostor, kde můžeme nabídnout pomoc, požádat o ni a potkat se na cestě, na které nikdo nemusí zůstat sám.</p>
           <div className="heroActions">
             <a className="primaryButton" href="#pomoc">Prohlédnout pomoc <span>→</span></a>
-            {user ? <><button className="accountButton" onClick={() => setShowForm(true)}>＋ Přidat příspěvek</button><button className="accountButton" onClick={handleSignOut}>Odhlásit</button></> : <><button className="accountButton" onClick={() => { setAuthMode("signin"); setAuthOpen(true); }}>Přihlásit se</button><button className="accountButton" onClick={() => { setAuthMode("signup"); setAuthOpen(true); }}>＋ Přidat příspěvek</button></>}
+            {user ? <><a className="accountButton" href="/profil">Můj profil</a><button className="accountButton" onClick={() => setShowForm(true)}>＋ Přidat příspěvek</button><button className="accountButton" onClick={handleSignOut}>Odhlásit</button></> : <><button className="accountButton" onClick={() => { setAuthMode("signin"); setAuthOpen(true); }}>Přihlásit se</button><button className="accountButton" onClick={() => { setAuthMode("signup"); setAuthOpen(true); }}>＋ Přidat příspěvek</button></>}
           </div>
         </div>
         <div className="heroArt" aria-hidden="true">
