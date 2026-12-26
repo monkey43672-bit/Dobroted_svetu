@@ -78,3 +78,17 @@ footer{background:linear-gradient(110deg,#24134f,#3c247c 65%,#087f80);color:#f5f
 .profileWithdraw{background:#fff0f1;color:#b83250;border-color:#ffd5dc}
 .profilePostActions button{min-height:40px}
 @media(max-width:540px){.profilePostActions{display:grid;grid-template-columns:1fr 1fr}.profilePostActions button{font-size:10px;padding:10px 8px}}
+
+
+/* Administrace přímo v osobním profilu správce */
+.profileAccountActions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.adminProfileBadge{display:inline-flex;align-items:center;border-radius:999px;background:#eee9ff;color:#4d35b8;padding:9px 13px;font-size:11px;font-weight:900}
+.profileAdminSection{margin-top:58px;padding-top:34px;border-top:2px solid #ded5ff}
+.profileAdminSection .profileSectionTitle{align-items:center}
+.profileAdminSection .profileSectionTitle h2{margin-top:8px}
+.profileAdminStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.profileAdminStats>div{background:white;border:1px solid var(--line);border-radius:15px;padding:15px;display:grid;gap:4px}
+.profileAdminStats strong{font-size:27px;color:#6845f5}
+.profileAdminStats span{font-size:10px;color:var(--muted);font-weight:700}
+.profileAdminSection .adminButtons{display:flex;flex-wrap:wrap}
+@media(max-width:540px){.profileAccountActions{width:100%;display:flex}.profileAccountActions .accountButton{flex:1}.profileAdminSection{margin-top:42px;padding-top:25px}.profileAdminSection .profileSectionTitle{align-items:flex-start}.profileAdminSection .profileSectionTitle>.accountButton{min-height:42px}.profileAdminStats{gap:7px}.profileAdminStats>div{padding:12px 8px}.profileAdminStats strong{font-size:23px}.profileAdminStats span{font-size:9px}.profileAdminSection .adminButtons{display:grid;grid-template-columns:1fr 1fr}}
