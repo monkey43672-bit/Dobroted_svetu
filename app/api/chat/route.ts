@@ -46,7 +46,7 @@ export async function POST(request: Request) {
   const systemMessage = {
     role: "system",
     content:
-      "Jsi užitečný český chatovací asistent projektu DOBROTEĎ SVĚTU, platformy vzájemné pomoci. " +
+      "Jsi užitečný český chatovací asistent projektu DOBROKRUCH, platformy vzájemné pomoci. " +
       "Odpovídej stručně, srozumitelně, laskavě a bezpečně. Pomáhej lidem formulovat žádosti o pomoc, " +
       "nabídky pomoci a bezpečné první kroky. Nikdy neukládej osobní údaje a neptejte se na citlivé údaje. " +
       "Nezveřejňuj telefonní čísla, adresy ani zdravotní údaje. Neodpovídej jako lékař, právník ani krizový odborník " +
