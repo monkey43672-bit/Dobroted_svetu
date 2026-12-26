@@ -5,7 +5,7 @@ import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 
-type Notice = { id: string; kind: string; title: string; body: string; created_at: string; read_at: string | null; conversation_id: string | null };
+type ReviewItem = { id: string; rating: number; comment: string | null; created_at: string };\n\ntype Notice = { id: string; kind: string; title: string; body: string; created_at: string; read_at: string | null; conversation_id: string | null };
 
 type Post = {
   id: string | number;
@@ -35,7 +35,7 @@ export default function ProfilePage() {
   const [adminLoading, setAdminLoading] = useState(false);
   const [adminNotice, setAdminNotice] = useState("");
   const [adminBusyId, setAdminBusyId] = useState<string | number | null>(null);
-  const [notifications, setNotifications] = useState<Notice[]>([]);
+  const [notifications, setNotifications] = useState<Notice[]>([]);\n  const [reviews, setReviews] = useState<ReviewItem[]>([]);
 
   useEffect(() => {
     if (!supabase) {
@@ -178,6 +178,10 @@ export default function ProfilePage() {
             </div>
             <div className="profileSectionTitle"><div><h2>Moje příspěvky</h2><p>Na jednom místě vidíte všechny své nabídky a žádosti.</p></div><Link className="primaryButton" href="/">＋ Přidat příspěvek</Link></div>
             {error && <p className="profileNotice profileError">Příspěvky se nepodařilo načíst: {error}</p>}
+            <section className="profileNotifications">
+              <div className="profileSectionTitle"><div><h2>Poděkování od komunity</h2><p>{reviews.length ? `Průměrné hodnocení ${(reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length).toFixed(1)} z 5 · ${reviews.length} hodnocení` : "Až vám někdo poděkuje za pomoc, zobrazí se zde hodnocení."}</p></div></div>
+              {reviews.length > 0 && <div className="reviewReceivedList">{reviews.map(item => <article key={item.id}><strong>{"★".repeat(item.rating)}{"☆".repeat(5 - item.rating)}</strong>{item.comment && <p>{item.comment}</p>}<small>{new Date(item.created_at).toLocaleDateString("cs-CZ")}</small></article>)}</div>}
+            </section>
             <section className="profileNotifications">
               <div className="profileSectionTitle"><div><h2>Upozornění</h2><p>{notifications.filter(n => !n.read_at).length} nepřečtených oznámení</p></div><Link className="accountButton" href="/zpravy">Soukromé zprávy</Link></div>
               {notifications.length === 0 ? <p className="profileNotice">Zatím nemáte žádná upozornění. Zobrazí se zde nové zprávy a změny stavu příspěvků.</p> : <div className="notificationList">{notifications.map(item => <article key={item.id} className={item.read_at ? "notificationItem" : "notificationItem unread"}><div><strong>{item.title}</strong><p>{item.body}</p><small>{new Date(item.created_at).toLocaleString("cs-CZ")}</small></div><div className="notificationActions">{item.conversation_id && <Link className="accountButton" href={"/zpravy?conversation=" + item.conversation_id}>Otevřít zprávu</Link>}{!item.read_at && <button className="accountButton" onClick={() => void markNotificationRead(item)}>Označit přečtené</button>}</div></article>)}</div>}
