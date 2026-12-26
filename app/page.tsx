@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
+import type { User } from "@supabase/supabase-js";
 
 type HelpPost = {
   id: string | number;
@@ -24,6 +25,12 @@ const categories = [
 
 export default function Home() {
   const [posts, setPosts] = useState<HelpPost[]>([]);
+  const [user, setUser] = useState<User | null>(null);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
+  const [authEmail, setAuthEmail] = useState("");
+  const [authPassword, setAuthPassword] = useState("");
+  const [authBusy, setAuthBusy] = useState(false);
   const [postsLoading, setPostsLoading] = useState(true);
   const [postsError, setPostsError] = useState("");
   const [category, setCategory] = useState("Všechny kategorie");
@@ -39,6 +46,54 @@ export default function Home() {
   const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([
     { role: "assistant", content: "Dobrý den. Mohu vám pomoci formulovat nabídku nebo žádost o pomoc?" },
   ]);
+
+  useEffect(() => {
+    if (!supabase) return;
+    supabase.auth.getUser().then(({ data }) => setUser(data.user));
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+    return () => authListener.subscription.unsubscribe();
+  }, []);
+
+  async function handleAuth(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase || authBusy) return;
+    setAuthBusy(true);
+    try {
+      if (authMode === "signup") {
+        const { data, error } = await supabase.auth.signUp({ email: authEmail.trim(), password: authPassword });
+        if (error) throw error;
+        if (data.session) {
+          setUser(data.user);
+          setAuthOpen(false);
+          setAuthPassword("");
+          alert("Účet byl vytvořen a jste přihlášeni.");
+        } else {
+          alert("Registrace proběhla. Zkontrolujte e-mail a potvrďte registraci.");
+          setAuthMode("signin");
+        }
+      } else {
+        const { data, error } = await supabase.auth.signInWithPassword({ email: authEmail.trim(), password: authPassword });
+        if (error) throw error;
+        setUser(data.user);
+        setAuthOpen(false);
+        setAuthPassword("");
+        alert("Úspěšně jste přihlášeni.");
+      }
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Přihlášení se nepodařilo.");
+    } finally {
+      setAuthBusy(false);
+    }
+  }
+
+  async function handleSignOut() {
+    if (!supabase) return;
+    const { error } = await supabase.auth.signOut();
+    if (error) alert(error.message);
+    else setUser(null);
+  }
 
   useEffect(() => {
     async function loadPosts() {
@@ -80,6 +135,13 @@ export default function Home() {
   async function addPost(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!title.trim() || !description.trim()) return;
+    if (!user) {
+      setShowForm(false);
+      setAuthMode("signin");
+      setAuthOpen(true);
+      alert("Pro přidání příspěvku se nejprve přihlaste.");
+      return;
+    }
     if (!supabase) {
       alert("Databáze zatím není připojena. Zkuste to prosím později.");
       return;
@@ -148,7 +210,10 @@ export default function Home() {
           <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
         <nav><a href="#pomoc">Najít pomoc</a><a href="#jak-to-funguje">Jak to funguje</a><a href="#bezpeci">Bezpečí</a></nav>
-        <button className="smallButton" onClick={() => setShowForm(true)}>＋ Přidat příspěvek</button>
+        <div className="accountActions">
+          {user ? <><span className="userEmail">{user.email}</span><button className="accountButton" onClick={handleSignOut}>Odhlásit</button></> : <button className="accountButton" onClick={() => { setAuthMode("signin"); setAuthOpen(true); }}>Přihlásit se</button>}
+          <button className="smallButton" onClick={() => user ? setShowForm(true) : setAuthOpen(true)}>＋ Přidat příspěvek</button>
+        </div>
       </header>
 
       <section className="hero">
@@ -241,6 +306,21 @@ export default function Home() {
           </form>
         </aside>
       )}
+
+      {authOpen && <div className="modalBackdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false); }}>
+        <section className="modal authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+          <button className="close" onClick={() => setAuthOpen(false)} aria-label="Zavřít">×</button>
+          <span className="eyebrow">VÍTEJTE V DOBROKRUHU</span>
+          <h2 id="authTitle">{authMode === "signup" ? "Vytvořit účet" : "Přihlášení"}</h2>
+          <p className="formWarning">Použijte svůj e-mail a bezpečné heslo. Heslo nikomu nesdělujte.</p>
+          <form onSubmit={handleAuth}>
+            <label>E-mail<input type="email" required autoComplete="email" value={authEmail} onChange={e => setAuthEmail(e.target.value)} placeholder="vas@email.cz"/></label>
+            <label>Heslo<input type="password" required minLength={6} autoComplete={authMode === "signup" ? "new-password" : "current-password"} value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder="Alespoň 6 znaků"/></label>
+            <button className="primaryButton submit" type="submit" disabled={authBusy}>{authBusy ? "Pracuji…" : authMode === "signup" ? "Zaregistrovat se" : "Přihlásit se"}</button>
+          </form>
+          <p className="authSwitch">{authMode === "signup" ? "Už máte účet?" : "Ještě nemáte účet?"} <button type="button" onClick={() => setAuthMode(authMode === "signup" ? "signin" : "signup")}>{authMode === "signup" ? "Přihlásit se" : "Vytvořit účet"}</button></p>
+        </section>
+      </div>}
 
       {showForm && <div className="modalBackdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setShowForm(false); }}>
         <section className="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
