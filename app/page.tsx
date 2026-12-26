@@ -144,8 +144,8 @@ export default function Home() {
   return (
     <main>
       <header className="topbar">
-        <a className="brand" href="#" aria-label="DOBROTEĎ SVĚTU – úvod">
-          <span className="brandMark">♥</span><span>DOBROTEĎ <b>SVĚTU</b></span>
+        <a className="brand" href="#" aria-label="DOBROKRUCH – úvod">
+          <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
         <nav><a href="#pomoc">Najít pomoc</a><a href="#jak-to-funguje">Jak to funguje</a><a href="#bezpeci">Bezpečí</a></nav>
         <button className="smallButton" onClick={() => setShowForm(true)}>＋ Přidat příspěvek</button>
@@ -195,7 +195,7 @@ export default function Home() {
         <div className="safetyIcon">✳</div>
       </section>
 
-      <footer><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBROTEĎ <b>SVĚTU</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p><small>Vývojový prototyp · Zatím není určen k veřejnému provozu</small></footer>
+      <footer><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p><small>Vývojový prototyp · Zatím není určen k veřejnému provozu</small></footer>
 
       <button
         className="chatLauncher"
@@ -212,7 +212,7 @@ export default function Home() {
         <aside className="chatWindow" aria-label="Chatovací asistent">
           <header className="chatHeader">
             <div>
-              <strong>Chat DOBROTEĎ SVĚTU</strong>
+              <strong>Chat DOBROKRUCH</strong>
               <small>Pomoc s formulací nabídky nebo žádosti</small>
             </div>
             <button type="button" onClick={() => setChatOpen(false)} aria-label="Zavřít chat">×</button>
