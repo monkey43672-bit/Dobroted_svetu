@@ -24,6 +24,16 @@ npm install
 npm run dev
 ```
 
+## Chat GPT
+
+Chat je dostupný jako plovoucí chatové okénko a jeho požadavky jsou zpracované přes serverovou API routu `/api/chat`.
+
+1. Zkopírujte `.env.example` jako `.env.local`.
+2. Nastavte `OPENAI_API_KEY` na svůj tajný API klíč.
+3. Volitelně nastavte `OPENAI_CHAT_MODEL`.
+
+API klíč nikdy nevkládejte do `NEXT_PUBLIC_*` proměnné ani do zdrojového kódu. Pokud klíč nebyl nastaven, aplikace bezpečně zobrazí, že je chat nedostupný.
+
 Poté otevřete http://localhost:3000.
 
 ## Další vývoj

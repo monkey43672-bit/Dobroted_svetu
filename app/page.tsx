@@ -36,6 +36,12 @@ export default function Home() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [area, setArea] = useState("");
+  const [chatOpen, setChatOpen] = useState(false);
+  const [chatInput, setChatInput] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
+  const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([
+    { role: "assistant", content: "Dobrý den. Mohu vám pomoci formulovat nabídku nebo žádost o pomoc?" },
+  ]);
 
   const filtered = useMemo(() => posts.filter((post) =>
     (category === "Všechny kategorie" || post.category === category) &&
@@ -49,6 +55,42 @@ export default function Home() {
     setTitle(""); setDescription(""); setArea(""); setShowForm(false);
     setCategory("Všechny kategorie"); setKind("Vše");
     alert("Ukázkový příspěvek byl přidán pouze do této relace. Po obnovení stránky zmizí.");
+  }
+
+  async function sendChat(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const content = chatInput.trim();
+    if (!content || chatLoading) return;
+
+    const nextMessages = [...chatMessages, { role: "user" as const, content }];
+    setChatMessages(nextMessages);
+    setChatInput("");
+    setChatLoading(true);
+
+    try {
+      const response = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: nextMessages }),
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Chat se nepodařilo připojit.");
+      }
+
+      setChatMessages([...nextMessages, { role: "assistant", content: data.message }]);
+    } catch (error) {
+      setChatMessages([
+        ...nextMessages,
+        {
+          role: "assistant",
+          content: error instanceof Error ? error.message : "Chat se nepodařilo připojit.",
+        },
+      ]);
+    } finally {
+      setChatLoading(false);
+    }
   }
 
   return (
@@ -104,6 +146,51 @@ export default function Home() {
       </section>
 
       <footer><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBROTEĎ <b>SVĚTU</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p><small>Vývojový prototyp · Zatím není určen k veřejnému provozu</small></footer>
+
+      <button
+        className="chatLauncher"
+        type="button"
+        onClick={() => setChatOpen(true)}
+        aria-label="Otevřít chat"
+        aria-expanded={chatOpen}
+      >
+        <span aria-hidden="true">♡</span>
+        Chat
+      </button>
+
+      {chatOpen && (
+        <aside className="chatWindow" aria-label="Chatovací asistent">
+          <header className="chatHeader">
+            <div>
+              <strong>Chat DOBROTEĎ SVĚTU</strong>
+              <small>Pomoc s formulací nabídky nebo žádosti</small>
+            </div>
+            <button type="button" onClick={() => setChatOpen(false)} aria-label="Zavřít chat">×</button>
+          </header>
+          <div className="chatMessages" aria-live="polite">
+            {chatMessages.map((message, index) => (
+              <div
+                className={message.role === "user" ? "chatMessage chatUser" : "chatMessage chatAssistant"}
+                key={`${message.role}-${index}`}
+              >
+                {message.content}
+              </div>
+            ))}
+            {chatLoading && <div className="chatMessage chatAssistant">Píšu odpověď…</div>}
+          </div>
+          <form className="chatForm" onSubmit={sendChat}>
+            <input
+              value={chatInput}
+              onChange={(event) => setChatInput(event.target.value)}
+              maxLength={400}
+              placeholder="Napište zprávu…"
+              aria-label="Zpráva pro chat"
+              disabled={chatLoading}
+            />
+            <button type="submit" disabled={chatLoading || !chatInput.trim()} aria-label="Odeslat zprávu">→</button>
+          </form>
+        </aside>
+      )}
 
       {showForm && <div className="modalBackdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setShowForm(false); }}>
         <section className="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
