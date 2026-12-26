@@ -5,7 +5,7 @@ import { supabase } from "@/lib/supabase";
 
 type HelpPost = {
   id: string | number;
-  type: "Nabídka pomoci" | "Žádost o pomoc";
+  type: "offer" | "request";
   category: string;
   title: string;
   description: string;
@@ -29,7 +29,7 @@ export default function Home() {
   const [category, setCategory] = useState("Všechny kategorie");
   const [kind, setKind] = useState("Vše");
   const [showForm, setShowForm] = useState(false);
-  const [type, setType] = useState<HelpPost["type"]>("Nabídka pomoci");
+  const [type, setType] = useState<HelpPost["type"]>("offer");
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [area, setArea] = useState("");
@@ -74,7 +74,7 @@ export default function Home() {
 
   const filtered = useMemo(() => posts.filter((post) =>
     (category === "Všechny kategorie" || post.category === category) &&
-    (kind === "Vše" || post.type === kind)
+    (kind === "Vše" || (post.type === (kind === "Nabídka pomoci" ? "offer" : "request")))
   ), [posts, category, kind]);
 
   async function addPost(event: React.FormEvent<HTMLFormElement>) {
@@ -175,14 +175,14 @@ export default function Home() {
         <div className="sectionHeading"><div><span className="eyebrow">PROPOJME SE</span><h2>Pomoc má mnoho podob.</h2><p>Někdy stačí čas, naslouchání nebo drobná praktická pomoc.</p></div><button className="primaryButton" onClick={() => setShowForm(true)}>＋ Vytvořit příspěvek</button></div>
         <div className="filters">
           <label>Kategorie<select value={category} onChange={e => setCategory(e.target.value)}>{categories.map(c => <option key={c}>{c}</option>)}</select></label>
-          <label>Typ příspěvku<select value={kind} onChange={e => setKind(e.target.value)}><option>Vše</option><option>Nabídka pomoci</option><option>Žádost o pomoc</option></select></label>
+          <label>Typ příspěvku<select value={kind} onChange={e => setKind(e.target.value)}><option>Vše</option><option value="offer">Nabídka pomoci</option><option value="request">Žádost o pomoc</option></select></label>
           <span className="count">{filtered.length} příspěvky</span>
         </div>
         {postsLoading && <p className="empty">Načítáme schválené příspěvky…</p>}
         {!postsLoading && postsError && <p className="empty">{postsError}</p>}
         <div className="postGrid">
           {filtered.map(post => <article className="postCard" key={post.id}>
-            <div className="cardTop"><span className={post.type === "Nabídka pomoci" ? "tag offer" : "tag request"}>{post.type}</span><span className="category">{post.category}</span></div>
+            <div className="cardTop"><span className={post.type === "offer" ? "tag offer" : "tag request"}>{post.type === "offer" ? "Nabídka pomoci" : "Žádost o pomoc"}</span><span className="category">{post.category}</span></div>
             <h3>{post.title}</h3><p>{post.description}</p><div className="cardBottom"><span>⌖ {post.area}</span><span className="heart">♥</span></div>
           </article>)}
           {filtered.length === 0 && <p className="empty">V této kategorii zatím nic není. Můžete být první, kdo nabídne nebo požádá o pomoc.</p>}
