@@ -210,10 +210,7 @@ export default function Home() {
           <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
         <nav><a href="#pomoc">Najít pomoc</a><a href="#jak-to-funguje">Jak to funguje</a><a href="#bezpeci">Bezpečí</a></nav>
-        <div className="accountActions">
-          {user ? <><span className="userEmail">{user.email}</span><button className="accountButton" onClick={handleSignOut}>Odhlásit</button></> : <button className="accountButton" onClick={() => { setAuthMode("signin"); setAuthOpen(true); }}>Přihlásit se</button>}
-          <button className="smallButton" onClick={() => user ? setShowForm(true) : setAuthOpen(true)}>＋ Přidat příspěvek</button>
-        </div>
+
       </header>
 
       <section className="hero">
@@ -222,7 +219,10 @@ export default function Home() {
           <h1>Dobro začíná<br/><em>u každého z nás.</em></h1>
           <p className="slogan">Protože nikdo by na své problémy neměl být sám. ❤️</p>
           <p className="intro">Prostor, kde můžeme nabídnout pomoc, požádat o ni a potkat se na cestě, na které nikdo nemusí zůstat sám.</p>
-          <div className="heroActions"><a className="primaryButton" href="#pomoc">Prohlédnout pomoc <span>→</span></a><button className="textButton" onClick={() => setShowForm(true)}>Chci nabídnout nebo požádat</button></div>
+          <div className="heroActions">
+            <a className="primaryButton" href="#pomoc">Prohlédnout pomoc <span>→</span></a>
+            {user ? <><button className="accountButton" onClick={() => setShowForm(true)}>＋ Přidat příspěvek</button><button className="accountButton" onClick={handleSignOut}>Odhlásit</button></> : <><button className="accountButton" onClick={() => { setAuthMode("signin"); setAuthOpen(true); }}>Přihlásit se</button><button className="accountButton" onClick={() => { setAuthMode("signup"); setAuthOpen(true); }}>＋ Přidat příspěvek</button></>}
+          </div>
         </div>
         <div className="heroArt" aria-hidden="true">
           <div className="sun"></div><div className="circle circleOne"></div><div className="circle circleTwo"></div>
