@@ -27,6 +27,8 @@ export default function ProfilePage() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [editing, setEditing] = useState<Post | null>(null);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     if (!supabase) {
@@ -61,6 +63,41 @@ export default function ProfilePage() {
       listener.subscription.unsubscribe();
     };
   }, []);
+
+  async function savePost(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase || !editing) return;
+    setSaving(true);
+    const form = new FormData(event.currentTarget);
+    const { error: saveError } = await supabase.from("help_posts").update({
+      type: String(form.get("type")),
+      category: String(form.get("category") || "").trim(),
+      title: String(form.get("title") || "").trim(),
+      description: String(form.get("description") || "").trim(),
+      location: String(form.get("location") || "").trim() || null,
+      status: "pending",
+    }).eq("id", editing.id).eq("user_id", user?.id);
+    setSaving(false);
+    if (saveError) {
+      alert("Příspěvek se nepodařilo upravit: " + saveError.message);
+      return;
+    }
+    setEditing(null);
+    const { data } = await supabase.from("help_posts").select("id, type, category, title, description, location, status, created_at").eq("user_id", user?.id).order("created_at", { ascending: false });
+    setPosts((data ?? []) as Post[]);
+    alert("Změny byly uloženy. Příspěvek čeká na nové schválení.");
+  }
+
+  async function deletePost(post: Post) {
+    if (!supabase || !user) return;
+    if (!window.confirm("Opravdu chcete tento příspěvek stáhnout a trvale smazat?")) return;
+    const { error: deleteError } = await supabase.from("help_posts").delete().eq("id", post.id).eq("user_id", user.id);
+    if (deleteError) {
+      alert("Příspěvek se nepodařilo stáhnout: " + deleteError.message);
+      return;
+    }
+    setPosts(current => current.filter(item => item.id !== post.id));
+  }
 
   async function signOut() {
     if (!supabase) return;
@@ -104,6 +141,10 @@ export default function ProfilePage() {
                   <div className="profilePostTop"><span className={post.type === "offer" ? "tag offer" : "tag request"}>{post.type === "offer" ? "Nabídka pomoci" : "Žádost o pomoc"}</span><span className={`profileStatus ${post.status}`}>{statusLabels[post.status]}</span></div>
                   <h3>{post.title}</h3><p>{post.description}</p>
                   <small>{post.category} · {post.location || "Podle domluvy"} · {new Date(post.created_at).toLocaleDateString("cs-CZ")}</small>
+                  <div className="profilePostActions">
+                    <button className="accountButton" onClick={() => setEditing(post)}>Upravit</button>
+                    <button className="accountButton profileWithdraw" onClick={() => deletePost(post)}>Stáhnout příspěvek</button>
+                  </div>
                 </article>
               ))}</div>
             )}
