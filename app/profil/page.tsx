@@ -29,6 +29,10 @@ export default function ProfilePage() {
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<Post | null>(null);
   const [saving, setSaving] = useState(false);
+  const [adminPosts, setAdminPosts] = useState<Post[]>([]);
+  const [adminLoading, setAdminLoading] = useState(false);
+  const [adminNotice, setAdminNotice] = useState("");
+  const [adminBusyId, setAdminBusyId] = useState<string | number | null>(null);
 
   useEffect(() => {
     if (!supabase) {
@@ -99,6 +103,35 @@ export default function ProfilePage() {
     setPosts(current => current.filter(item => item.id !== post.id));
   }
 
+  async function moderatePost(post: Post, action: "approved" | "rejected" | "pending" | "deleted") {
+    if (!supabase || adminBusyId !== null) return;
+    if (action === "deleted" && !window.confirm("Opravdu chcete tento příspěvek trvale smazat?")) return;
+    setAdminBusyId(post.id);
+    const result = action === "deleted"
+      ? await supabase.from("help_posts").delete().eq("id", post.id)
+      : await supabase.from("help_posts").update({ status: action }).eq("id", post.id);
+    if (result.error) setAdminNotice("Změnu se nepodařilo uložit: " + result.error.message);
+    else {
+      setAdminPosts(current => action === "deleted"
+        ? current.filter(item => item.id !== post.id)
+        : current.map(item => item.id === post.id ? { ...item, status: action } : item));
+      setAdminNotice(action === "deleted" ? "Příspěvek byl smazán." : action === "approved" ? "Příspěvek byl schválen a zveřejněn." : action === "rejected" ? "Příspěvek byl zamítnut." : "Příspěvek byl vrácen ke kontrole.");
+    }
+    setAdminBusyId(null);
+  }
+
+  async function refreshAdmin() {
+    if (!supabase) return;
+    setAdminLoading(true);
+    const { data, error: refreshError } = await supabase.from("help_posts")
+      .select("id, type, category, title, description, location, status, created_at")
+      .in("status", ["pending", "approved", "rejected"])
+      .order("created_at", { ascending: false });
+    if (refreshError) setAdminNotice("Obnovení se nepodařilo: " + refreshError.message);
+    else { setAdminPosts((data ?? []) as Post[]); setAdminNotice(""); }
+    setAdminLoading(false);
+  }
+
   async function signOut() {
     if (!supabase) return;
     const { error } = await supabase.auth.signOut();
@@ -126,7 +159,7 @@ export default function ProfilePage() {
             <div className="profileWelcome">
               <div className="profileAvatar">♥</div>
               <div><small>PŘIHLÁŠENÝ ÚČET</small><strong>{user.email}</strong><span>{posts.length} {posts.length === 1 ? "příspěvek" : posts.length >= 2 && posts.length <= 4 ? "příspěvky" : "příspěvků"}</span></div>
-              <div className="profileAccountActions">{user.app_metadata?.role === "admin" && <Link className="primaryButton" href="/admin">Administrace</Link>}<button className="accountButton" onClick={signOut}>Odhlásit se</button></div>
+              <div className="profileAccountActions">{user.app_metadata?.role === "admin" && <span className="adminProfileBadge">Správce</span>}<button className="accountButton" onClick={signOut}>Odhlásit se</button></div>
             </div>
             <div className="profileStats">
               <div><strong>{posts.filter(p => p.status === "pending").length}</strong><span>Čeká na schválení</span></div>
@@ -135,6 +168,35 @@ export default function ProfilePage() {
             </div>
             <div className="profileSectionTitle"><div><h2>Moje příspěvky</h2><p>Na jednom místě vidíte všechny své nabídky a žádosti.</p></div><Link className="primaryButton" href="/">＋ Přidat příspěvek</Link></div>
             {error && <p className="profileNotice profileError">Příspěvky se nepodařilo načíst: {error}</p>}
+            {user.app_metadata?.role === "admin" && (
+              <section className="profileAdminSection">
+                <div className="profileSectionTitle">
+                  <div><span className="eyebrow">SPRÁVA KOMUNITY</span><h2>Administrace příspěvků</h2><p>Schvalujte, zamítejte a spravujte příspěvky přímo ze svého profilu.</p></div>
+                  <button className="accountButton" onClick={() => void refreshAdmin()} disabled={adminLoading}>{adminLoading ? "Načítám…" : "↻ Obnovit"}</button>
+                </div>
+                <div className="profileAdminStats">
+                  <div><strong>{adminPosts.filter(p => p.status === "pending").length}</strong><span>Čeká na schválení</span></div>
+                  <div><strong>{adminPosts.filter(p => p.status === "approved").length}</strong><span>Zveřejněno</span></div>
+                  <div><strong>{adminPosts.filter(p => p.status === "rejected").length}</strong><span>Zamítnuto</span></div>
+                </div>
+                {adminNotice && <p className="profileNotice profileError">{adminNotice}</p>}
+                {adminLoading ? <p className="profileNotice">Načítáme příspěvky komunity…</p> : adminPosts.length === 0 ? <p className="profileNotice">Zatím nejsou žádné příspěvky k zobrazení.</p> : (
+                  <div className="profilePosts">{adminPosts.map(post => (
+                    <article className="profilePost" key={"admin-" + post.id}>
+                      <div className="profilePostTop"><span className={post.type === "offer" ? "tag offer" : "tag request"}>{post.type === "offer" ? "Nabídka pomoci" : "Žádost o pomoc"}</span><span className={`profileStatus ${post.status}`}>{statusLabels[post.status]}</span></div>
+                      <h3>{post.title}</h3><p>{post.description}</p>
+                      <small>{post.category} · {post.location || "Neuvedeno"} · {new Date(post.created_at).toLocaleString("cs-CZ")}</small>
+                      <div className="adminButtons">
+                        {post.status !== "approved" && <button disabled={adminBusyId !== null} onClick={() => void moderatePost(post, "approved")}>Schválit a zveřejnit</button>}
+                        {post.status !== "rejected" && <button disabled={adminBusyId !== null} onClick={() => void moderatePost(post, "rejected")}>Zamítnout</button>}
+                        {post.status !== "pending" && <button disabled={adminBusyId !== null} onClick={() => void moderatePost(post, "pending")}>Vrátit ke kontrole</button>}
+                        <button className="danger" disabled={adminBusyId !== null} onClick={() => void moderatePost(post, "deleted")}>{adminBusyId === post.id ? "Pracuji…" : "Smazat"}</button>
+                      </div>
+                    </article>
+                  ))}</div>
+                )}
+              </section>
+            )}
             {!error && posts.length === 0 ? <div className="profileNotice"><h2>Zatím tu nic není</h2><p>Až přidáte nabídku nebo žádost o pomoc, objeví se zde její stav.</p></div> : (
               <div className="profilePosts">{posts.map(post => (
                 <article className="profilePost" key={post.id}>
