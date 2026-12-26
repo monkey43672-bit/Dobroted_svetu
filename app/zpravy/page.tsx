@@ -1,0 +1,135 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import { supabase } from "@/lib/supabase";
+import type { User } from "@supabase/supabase-js";
+
+type Conversation = {
+  id: string;
+  post_id: number;
+  participant_one: string;
+  participant_two: string;
+  created_at: string;
+  postTitle: string;
+  otherUserId: string;
+  messages: Message[];
+};
+type Message = { id: string; conversation_id: string; sender_id: string; body: string; created_at: string };
+
+export default function MessagesPage() {
+  const [user, setUser] = useState<User | null>(null);
+  const [conversations, setConversations] = useState<Conversation[]>([]);
+  const [selectedId, setSelectedId] = useState("");
+  const [draft, setDraft] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [sending, setSending] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [rating, setRating] = useState("5");
+  const [review, setReview] = useState("");
+  const [reviewBusy, setReviewBusy] = useState(false);
+  const [reviewed, setReviewed] = useState(false);
+
+  const load = useCallback(async () => {
+    if (!supabase) { setNotice("Databáze není dostupná."); setLoading(false); return; }
+    const { data: auth } = await supabase.auth.getUser();
+    if (!auth.user) { setUser(null); setLoading(false); return; }
+    setUser(auth.user);
+    const { data: rows, error } = await supabase.from("conversations")
+      .select("id, post_id, participant_one, participant_two, created_at")
+      .order("created_at", { ascending: false });
+    if (error) { setNotice("Konverzace se nepodařilo načíst. Nejdříve je potřeba aktivovat databázové rozšíření."); setLoading(false); return; }
+    const ids = (rows ?? []).map(row => row.post_id);
+    const conversationIds = (rows ?? []).map(row => row.id);
+    const [postResult, messageResult] = await Promise.all([
+      ids.length ? supabase.from("help_posts").select("id,title").in("id", ids) : Promise.resolve({ data: [], error: null } as any),
+      conversationIds.length ? supabase.from("messages").select("id,conversation_id,sender_id,body,created_at").in("conversation_id", conversationIds).order("created_at", { ascending: true }) : Promise.resolve({ data: [], error: null } as any),
+    ]);
+    const titles = new Map((postResult.data ?? []).map((p: any) => [String(p.id), p.title]));
+    const allMessages = (messageResult.data ?? []) as Message[];
+    const next = (rows ?? []).map(row => ({
+      ...row,
+      postTitle: titles.get(String(row.post_id)) || "Příspěvek komunity",
+      otherUserId: row.participant_one === auth.user!.id ? row.participant_two : row.participant_one,
+      messages: allMessages.filter(message => message.conversation_id === row.id),
+    })) as Conversation[];
+    setConversations(next);
+    setSelectedId(current => current && next.some(item => item.id === current) ? current : next[0]?.id || "");
+    setLoading(false);
+  }, []);
+
+  useEffect(() => { void load(); }, [load]);
+
+  const selected = useMemo(() => conversations.find(item => item.id === selectedId) ?? null, [conversations, selectedId]);
+
+  async function sendMessage(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const body = draft.trim();
+    if (!supabase || !user || !selected || !body || sending) return;
+    setSending(true); setNotice("");
+    const { error } = await supabase.from("messages").insert({
+      conversation_id: selected.id, sender_id: user.id, body,
+    });
+    setSending(false);
+    if (error) { setNotice("Zprávu se nepodařilo odeslat: " + error.message); return; }
+    setDraft("");
+    await load();
+  }
+
+  async function submitReview(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase || !user || !selected || reviewBusy) return;
+    setReviewBusy(true); setNotice("");
+    const { error } = await supabase.from("reviews").insert({
+      post_id: selected.post_id,
+      reviewer_id: user.id,
+      reviewee_id: selected.otherUserId,
+      rating: Number(rating),
+      comment: review.trim() || null,
+    });
+    setReviewBusy(false);
+    if (error) setNotice("Hodnocení se nepodařilo uložit. Každého účastníka lze za jeden příspěvek ohodnotit pouze jednou. " + error.message);
+    else { setReviewed(true); setReview(""); setNotice("Děkujeme za hodnocení!"); }
+  }
+
+  return (
+    <main className="profilePage">
+      <header className="profileHeader">
+        <Link className="brand" href="/"><span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span></Link>
+        <Link className="accountButton" href="/profil">← Můj profil</Link>
+      </header>
+      <section className="profileContent">
+        <span className="eyebrow">BEZPEČNÁ DOMLUVA</span>
+        <h1>Soukromé zprávy</h1>
+        {!user && !loading ? <div className="profileNotice"><h2>Přihlaste se</h2><p>Pro čtení a odesílání soukromých zpráv se přihlaste ke svému účtu.</p><Link className="primaryButton" href="/">Přejít na přihlášení</Link></div> : loading ? <p className="profileNotice">Načítáme konverzace…</p> : (
+          <>
+            {notice && <p className="profileNotice">{notice}</p>}
+            {conversations.length === 0 ? <div className="profileNotice"><h2>Zatím nemáte žádné zprávy</h2><p>Otevřete schválenou nabídku nebo žádost na hlavní stránce a zvolte „Napsat autorovi“.</p><Link className="primaryButton" href="/#pomoc">Najít pomoc</Link></div> : (
+              <div className="messageLayout">
+                <aside className="messageList">
+                  {conversations.map(item => <button key={item.id} className={selectedId === item.id ? "messageConversation selected" : "messageConversation"} onClick={() => { setSelectedId(item.id); setReviewed(false); }}>
+                    <strong>{item.postTitle}</strong><span>Člen DOBROKRUHU</span><small>{item.messages.at(-1)?.body || "Zahájená konverzace"}</small>
+                  </button>)}
+                </aside>
+                {selected && <section className="messagePanel">
+                  <div className="messagePanelHeading"><strong>{selected.postTitle}</strong><span>Soukromá konverzace</span></div>
+                  <div className="messageThread">
+                    {selected.messages.map(message => <div key={message.id} className={message.sender_id === user?.id ? "messageBubble mine" : "messageBubble"}><p>{message.body}</p><small>{new Date(message.created_at).toLocaleString("cs-CZ")}</small></div>)}
+                    {selected.messages.length === 0 && <p className="empty">Napište první zprávu a domluvte se na pomoci.</p>}
+                  </div>
+                  <form className="messageComposer" onSubmit={sendMessage}><textarea value={draft} onChange={event => setDraft(event.target.value)} maxLength={2000} required placeholder="Napište soukromou zprávu…" /><button className="primaryButton" disabled={sending || !draft.trim()}>{sending ? "Odesílám…" : "Odeslat zprávu"}</button></form>
+                  {selected.messages.length > 0 && !reviewed && <form className="reviewComposer" onSubmit={submitReview}>
+                    <h3>Poděkujte za vzájemnou pomoc</h3><p>Hodnocení je možné až po zahájení konverzace. Buďte laskaví a věcní.</p>
+                    <label>Hodnocení<select value={rating} onChange={event => setRating(event.target.value)}>{[5,4,3,2,1].map(value => <option key={value} value={value}>{value} z 5 hvězdiček</option>)}</select></label>
+                    <label>Krátké poděkování (nepovinné)<textarea value={review} onChange={event => setReview(event.target.value)} maxLength={500} placeholder="Co se povedlo?" /></label>
+                    <button className="accountButton" disabled={reviewBusy}>{reviewBusy ? "Ukládám…" : "Odeslat hodnocení"}</button>
+                  </form>}
+                </section>}
+              </div>
+            )}
+          </>
+        )}
+      </section>
+    </main>
+  );
+}
