@@ -211,3 +211,41 @@ footer{background:linear-gradient(110deg,#24134f,#3c247c 65%,#087f80);color:#f5f
 .sampleLabel{display:inline-flex;align-self:flex-start;margin-bottom:15px;padding:6px 9px;border-radius:8px;background:#f3effa;color:#695a86;font-size:9px;font-weight:800;letter-spacing:.04em}
 .sampleDisclaimer{margin-top:18px;padding:14px 16px;border:1px solid #eee9f6;border-radius:12px;background:#fbfaff}
 @media(max-width:540px){.sampleSection{margin-top:38px;padding-top:30px}.sampleCard{min-height:0}}
+
+
+/* Private traffic overview in admin */
+.adminTraffic {
+  margin: 0 0 2rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(83, 68, 96, .14);
+  border-radius: 22px;
+  background: #fff;
+}
+.adminTrafficHeading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+.adminTrafficHeading h2 { margin: .35rem 0; font-size: clamp(1.25rem, 3vw, 1.7rem); }
+.adminTrafficHeading p { max-width: 650px; margin: 0; color: #716b76; font-size: .92rem; line-height: 1.5; }
+.adminTrafficGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .8rem;
+}
+.adminTrafficGrid article {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+  padding: 1rem;
+  border-radius: 15px;
+  background: #f7f4f8;
+}
+.adminTrafficGrid strong { font-size: clamp(1.5rem, 4vw, 2rem); color: #392d46; }
+.adminTrafficGrid span { color: #716b76; font-size: .88rem; }
+@media (max-width: 700px) {
+  .adminTrafficHeading { flex-direction: column; }
+  .adminTrafficGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
