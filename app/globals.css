@@ -184,3 +184,7 @@ footer{background:linear-gradient(110deg,#24134f,#3c247c 65%,#087f80);color:#f5f
 .reportPostButton:hover{background:#fff7f2;border-color:#efc9b8;color:#9c4c35}
 .reportPostButton:disabled{opacity:.6;cursor:wait}
 @media(max-width:600px){.infoContent{width:90vw;margin:28px auto 60px;padding:23px;border-radius:18px}.infoContent h1{letter-spacing:-1px}.aboutSection{padding:55px 6vw}.aboutLinks{display:grid;gap:14px}.footerLinks{gap:14px}}
+
+
+/* Veřejná poděkování se souhlasem autora */
+.publicConsent{display:flex!important;grid-template-columns:20px 1fr!important;align-items:flex-start;gap:10px!important;line-height:1.55}.publicConsent input{width:18px;height:18px;margin:1px 0;accent-color:#6845f5;flex:none}.publicThanksSection{padding:76px 8vw;background:linear-gradient(145deg,#fff8ec,#f4f0ff)}.publicThanksGrid{width:min(980px,100%);margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.publicThanksGrid article{background:#fff;border:1px solid #eee5d8;border-radius:18px;padding:20px}.publicThanksGrid strong{color:#e2a72c;letter-spacing:2px}.publicThanksGrid p{font-family:Georgia,serif;color:var(--deep);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.publicThanksGrid small{color:var(--muted);font-size:10px}@media(max-width:650px){.publicThanksSection{padding:55px 5vw}.publicThanksGrid{grid-template-columns:1fr}}
