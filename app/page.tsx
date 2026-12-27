@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 
+type PublicThankYou = { id: string; rating: number; comment: string | null; created_at: string };
+
 type HelpPost = {
   id: string | number;
   type: "offer" | "request";
@@ -25,6 +27,7 @@ const categories = [
 
 export default function Home() {
   const [posts, setPosts] = useState<HelpPost[]>([]);
+  const [publicThanks, setPublicThanks] = useState<PublicThankYou[]>([]);
   const [user, setUser] = useState<User | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
@@ -126,6 +129,17 @@ export default function Home() {
     }
 
     loadPosts();
+    async function loadPublicThanks() {
+      if (!supabase) return;
+      const { data } = await supabase.from("reviews")
+        .select("id, rating, comment, created_at")
+        .eq("public_visible", true)
+        .not("comment", "is", null)
+        .order("created_at", { ascending: false })
+        .limit(6);
+      setPublicThanks((data ?? []) as PublicThankYou[]);
+    }
+    void loadPublicThanks();
   }, []);
 
   const filtered = useMemo(() => posts.filter((post) =>
@@ -302,6 +316,21 @@ export default function Home() {
         </div>
         <p className="demoNote">Zobrazují se pouze schválené příspěvky. Nové příspěvky se nejprve kontrolují.</p>
       </section>
+
+      {publicThanks.length > 0 && <section className="publicThanksSection" id="podekovani">
+        <div className="trustHeading">
+          <span className="eyebrow">SKUTEČNÁ SLOVA OD ČLENŮ</span>
+          <h2>Poděkování, která potěší.</h2>
+          <p>Zobrazujeme jen poděkování, u kterých autor výslovně souhlasil se zveřejněním.</p>
+        </div>
+        <div className="publicThanksGrid">
+          {publicThanks.map(item => <article key={item.id}>
+            <strong aria-label={`Hodnocení ${item.rating} z 5`}>{"★".repeat(item.rating)}{"☆".repeat(5 - item.rating)}</strong>
+            <p>{item.comment}</p>
+            <small>Člen DOBROKRUHU · {new Date(item.created_at).toLocaleDateString("cs-CZ")}</small>
+          </article>)}
+        </div>
+      </section>}
 
       <section className="aboutSection" id="o-nas">
         <span className="eyebrow">NÁŠ SMYSL</span>
