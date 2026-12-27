@@ -36,6 +36,7 @@ export default function Home() {
   const [authBusy, setAuthBusy] = useState(false);
   const [authNotice, setAuthNotice] = useState("");
   const [resetMode, setResetMode] = useState(false);
+  const [settingNewPassword, setSettingNewPassword] = useState(false);
   const [postsLoading, setPostsLoading] = useState(true);
   const [postsError, setPostsError] = useState("");
   const [category, setCategory] = useState("Všechny kategorie");
@@ -56,8 +57,14 @@ export default function Home() {
   useEffect(() => {
     if (!supabase) return;
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
-    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
+      if (event === "PASSWORD_RECOVERY") {
+        setSettingNewPassword(true);
+        setResetMode(false);
+        setAuthOpen(true);
+        setAuthNotice("Zadejte nové heslo ke svému účtu.");
+      }
     });
     return () => authListener.subscription.unsubscribe();
   }, []);
@@ -80,6 +87,17 @@ export default function Home() {
     setAuthNotice("");
     const email = authEmail.trim().toLowerCase();
     try {
+      if (settingNewPassword) {
+        const { error } = await supabase.auth.updateUser({ password: authPassword });
+        if (error) throw error;
+        setSettingNewPassword(false);
+        setAuthOpen(false);
+        setAuthPassword("");
+        setAuthNotice("");
+        alert("Heslo bylo změněno. Nyní se můžete přihlásit.");
+        return;
+      }
+
       if (resetMode) {
         const { error } = await supabase.auth.resetPasswordForEmail(email, {
           redirectTo: window.location.origin,
@@ -441,15 +459,15 @@ export default function Home() {
         <section className="modal authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
           <button className="close" onClick={() => setAuthOpen(false)} aria-label="Zavřít">×</button>
           <span className="eyebrow">VÍTEJTE V DOBROKRUHU</span>
-          <h2 id="authTitle">{resetMode ? "Obnova hesla" : authMode === "signup" ? "Vytvořit účet" : "Přihlášení"}</h2>
-          <p className="formWarning">{resetMode ? "Zadejte e-mail, na který vám pošleme odkaz pro nastavení nového hesla." : authMode === "signup" ? "Stačí e-mail a heslo. Po registraci vám pošleme potvrzovací zprávu." : "Přihlaste se e-mailem a heslem."}</p>
+          <h2 id="authTitle">{settingNewPassword ? "Nastavit nové heslo" : resetMode ? "Obnova hesla" : authMode === "signup" ? "Vytvořit účet" : "Přihlášení"}</h2>
+          <p className="formWarning">{settingNewPassword ? "Zvolte nové heslo, které budete používat při přihlašování." : resetMode ? "Zadejte e-mail, na který vám pošleme odkaz pro nastavení nového hesla." : authMode === "signup" ? "Stačí e-mail a heslo. Po registraci vám pošleme potvrzovací zprávu." : "Přihlaste se e-mailem a heslem."}</p>
           <form onSubmit={handleAuth}>
             <label>E-mail<input type="email" required autoComplete="email" value={authEmail} onChange={e => setAuthEmail(e.target.value)} placeholder="vas@email.cz"/></label>
-            {!resetMode && <label>Heslo<input type="password" required minLength={authMode === "signup" ? 8 : undefined} autoComplete={authMode === "signup" ? "new-password" : "current-password"} value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder={authMode === "signup" ? "Alespoň 8 znaků" : "Vaše heslo"}/></label>}
-            <button className="primaryButton submit" type="submit" disabled={authBusy}>{authBusy ? "Chvilku strpení…" : resetMode ? "Poslat odkaz e-mailem" : authMode === "signup" ? "Vytvořit účet" : "Přihlásit se"}</button>
+            {!resetMode && <label>{settingNewPassword ? "Nové heslo" : "Heslo"}<input type="password" required minLength={authMode === "signup" || settingNewPassword ? 8 : undefined} autoComplete={authMode === "signup" || settingNewPassword ? "new-password" : "current-password"} value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder={authMode === "signup" || settingNewPassword ? "Alespoň 8 znaků" : "Vaše heslo"}/></label>}
+            <button className="primaryButton submit" type="submit" disabled={authBusy}>{authBusy ? "Chvilku strpení…" : settingNewPassword ? "Uložit nové heslo" : resetMode ? "Poslat odkaz e-mailem" : authMode === "signup" ? "Vytvořit účet" : "Přihlásit se"}</button>
           </form>
           {authNotice && <p className="authNotice" role="status">{authNotice}</p>}
-          {resetMode ? <p className="authSwitch"><button type="button" onClick={() => { setResetMode(false); setAuthNotice(""); }}>Zpět na přihlášení</button></p> : <>
+          {settingNewPassword ? null : resetMode ? <p className="authSwitch"><button type="button" onClick={() => { setResetMode(false); setAuthNotice(""); }}>Zpět na přihlášení</button></p> : <>
             {authMode === "signin" && <p className="authSwitch"><button type="button" onClick={() => { setResetMode(true); setAuthNotice(""); }}>Zapomněli jste heslo?</button></p>}
             <p className="authSwitch">{authMode === "signup" ? "Už máte účet?" : "Ještě nemáte účet?"} <button type="button" onClick={() => { setAuthMode(authMode === "signup" ? "signin" : "signup"); setAuthNotice(""); setAuthPassword(""); }}>{authMode === "signup" ? "Přihlásit se" : "Vytvořit účet"}</button></p>
           </>}
