@@ -74,6 +74,20 @@ export default function Home() {
 
   useEffect(() => {
     if (!supabase) return;
+    try {
+      let visitorId = window.localStorage.getItem("dobrokruh-visitor-id");
+      if (!visitorId) {
+        visitorId = window.crypto.randomUUID();
+        window.localStorage.setItem("dobrokruh-visitor-id", visitorId);
+      }
+      void supabase.rpc("track_site_visit", { p_visitor_id: visitorId });
+    } catch (error) {
+      console.warn("Měření návštěvnosti není dostupné.", error);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!supabase) return;
     supabase.auth.getUser().then(({ data }) => setUser(data.user));
     const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
       setUser(session?.user ?? null);
