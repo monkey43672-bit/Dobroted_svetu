@@ -188,3 +188,14 @@ footer{background:linear-gradient(110deg,#24134f,#3c247c 65%,#087f80);color:#f5f
 
 /* Veřejná poděkování se souhlasem autora */
 .publicConsent{display:flex!important;grid-template-columns:20px 1fr!important;align-items:flex-start;gap:10px!important;line-height:1.55}.publicConsent input{width:18px;height:18px;margin:1px 0;accent-color:#6845f5;flex:none}.publicThanksSection{padding:76px 8vw;background:linear-gradient(145deg,#fff8ec,#f4f0ff)}.publicThanksGrid{width:min(980px,100%);margin:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.publicThanksGrid article{background:#fff;border:1px solid #eee5d8;border-radius:18px;padding:20px}.publicThanksGrid strong{color:#e2a72c;letter-spacing:2px}.publicThanksGrid p{font-family:Georgia,serif;color:var(--deep);font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}.publicThanksGrid small{color:var(--muted);font-size:10px}@media(max-width:650px){.publicThanksSection{padding:55px 5vw}.publicThanksGrid{grid-template-columns:1fr}}
+
+
+/* Jednoduché přihlášení přes Google a Apple */
+.socialAuth{display:grid;gap:10px;margin:18px 0 20px}
+.socialAuthButton{width:100%;min-height:48px;border:1px solid #ded9e8;border-radius:12px;background:#fff;color:#252136;font-size:13px;font-weight:800;padding:12px 16px}
+.socialAuthButton:hover{background:#f8f6fc}
+.socialAuthButton:disabled{opacity:.55;cursor:wait}
+.appleAuthButton{background:#17151d;color:#fff;border-color:#17151d}
+.appleAuthButton:hover{background:#302d38}
+.authDivider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:11px;margin:4px 0}
+.authDivider:before,.authDivider:after{content:"";height:1px;background:var(--line);flex:1}
