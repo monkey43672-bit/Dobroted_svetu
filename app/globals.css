@@ -163,3 +163,24 @@ footer{background:linear-gradient(110deg,#24134f,#3c247c 65%,#087f80);color:#f5f
 .trustGrid p{font-size:12px;line-height:1.8;color:var(--muted);margin:0}
 .trustNote{width:min(1050px,100%);margin:20px auto 0;padding:16px 19px;border:1px solid #e4d9b8;border-radius:14px;background:#fffaf0;color:#6d5b36;font-size:11px;line-height:1.8}
 @media(max-width:600px){.trustSection{padding:58px 5vw}.trustGrid{grid-template-columns:1fr}.trustGrid article{padding:19px}.trustHeading{margin-bottom:24px}}
+
+
+/* Informacni stranky, predstaveni projektu a nahlasovani */
+.infoPage{min-height:100vh;background:linear-gradient(145deg,#fbfaff,#f1edff);color:var(--ink)}
+.infoContent{width:min(820px,88vw);margin:55px auto 90px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,5vw,52px);box-shadow:0 12px 40px #37236b0b}
+.infoContent h1{font-family:Manrope,sans-serif;font-size:clamp(36px,7vw,58px);letter-spacing:-2px;color:var(--deep);margin:12px 0 18px}
+.infoContent h2{font-family:Manrope,sans-serif;font-size:20px;color:var(--deep);margin:28px 0 8px}
+.infoContent p{font-size:13px;line-height:1.9;color:var(--muted)}
+.infoContent .infoLead{font-size:15px;line-height:1.9;color:var(--ink);margin-bottom:26px}
+.infoFoot{padding:14px 17px;border-radius:13px;background:#fff5e9;color:#80521c!important}
+.infoButton{display:inline-flex;margin-top:22px;text-decoration:none}
+.aboutSection{padding:76px 8vw;text-align:center;background:#fff}
+.aboutSection h2{font-family:Manrope,sans-serif;font-size:clamp(30px,5vw,44px);color:var(--deep);margin:10px 0}
+.aboutSection>p{max-width:760px;margin:12px auto;color:var(--muted);font-size:13px;line-height:1.9}
+.aboutLinks{display:flex;justify-content:center;gap:22px;flex-wrap:wrap;margin-top:24px}
+.aboutLinks a,.footerLinks a{color:#6845f5;font-weight:800;font-size:12px;text-decoration:none}
+.footerLinks{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.reportPostButton{display:block;width:100%;margin-top:7px;padding:10px;border:1px solid #e8dff1;border-radius:12px;background:#fff;color:#74677f;font:inherit;font-size:11px;font-weight:800;cursor:pointer}
+.reportPostButton:hover{background:#fff7f2;border-color:#efc9b8;color:#9c4c35}
+.reportPostButton:disabled{opacity:.6;cursor:wait}
+@media(max-width:600px){.infoContent{width:90vw;margin:28px auto 60px;padding:23px;border-radius:18px}.infoContent h1{letter-spacing:-1px}.aboutSection{padding:55px 6vw}.aboutLinks{display:grid;gap:14px}.footerLinks{gap:14px}}
