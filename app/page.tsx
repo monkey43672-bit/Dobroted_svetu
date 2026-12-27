@@ -169,7 +169,7 @@ export default function Home() {
       description: description.trim(),
       location: area.trim() || "Podle domluvy",
       user_id: user.id,
-      status: "pending",
+      status: "approved",
     });
 
     if (error) {
@@ -180,7 +180,7 @@ export default function Home() {
 
     setTitle(""); setDescription(""); setArea(""); setShowForm(false);
     setCategory("Všechny kategorie"); setKind("Vše");
-    alert("Děkujeme! Příspěvek byl odeslán a čeká na schválení.");
+    alert("Děkujeme! Příspěvek byl automaticky zveřejněn. Pokud porušuje pravidla, může být nahlášen a správcem odstraněn.");
   }
 
   async function startConversation(postId: string | number) {
@@ -314,7 +314,7 @@ export default function Home() {
           </article>)}
           {filtered.length === 0 && <p className="empty">V této kategorii zatím nic není. Můžete být první, kdo nabídne nebo požádá o pomoc.</p>}
         </div>
-        <p className="demoNote">Zobrazují se pouze schválené příspěvky. Nové příspěvky se nejprve kontrolují.</p>
+        <p className="demoNote">Nové nabídky i žádosti se zveřejňují ihned. Příspěvky, které porušují pravidla, může komunita nahlásit a správce prověřit.</p>
       </section>
 
       {publicThanks.length > 0 && <section className="publicThanksSection" id="podekovani">
@@ -352,7 +352,7 @@ export default function Home() {
           <p>Důvěra se nedá vynutit. Budujeme ji poctivým přístupem, jasnými pravidly a respektem ke každému člověku.</p>
         </div>
         <div className="trustGrid">
-          <article><span>✓</span><h3>Příspěvky kontrolujeme</h3><p>Nové nabídky a žádosti nejdou na web automaticky. Nejprve je kontroluje správce a teprve schválené příspěvky se zobrazí veřejně.</p></article>
+          <article><span>✓</span><h3>Rychlé zveřejnění a kontrola</h3><p>Nové nabídky a žádosti se zobrazí ihned, aby lidé nemuseli čekat. Komunita může podezřelé příspěvky nahlásit a správce je prověří.</p></article>
           <article><span>♡</span><h3>Respektujeme soukromí</h3><p>Veřejně nesdílejte telefon, přesnou adresu, hesla ani citlivé osobní údaje. Pro domluvu můžete využít zprávy na platformě.</p></article>
           <article><span>🤝</span><h3>Pomoc je dobrovolná</h3><p>Nikdo vás nesmí nutit k předání peněz, osobních údajů ani k setkání. Vždy se rozhodujte svobodně a s rozvahou.</p></article>
           <article><span>💜</span><h3>Bez falešných příběhů</h3><p>Nepředstíráme skutečná poděkování ani úspěšnou pomoc. Opravdové příběhy zveřejníme jen se souhlasem jejich autorů.</p></article>
