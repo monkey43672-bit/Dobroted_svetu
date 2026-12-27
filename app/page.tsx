@@ -25,6 +25,23 @@ const categories = [
   "Příroda a životní prostředí",
 ];
 
+
+const samplePosts = [
+  { type: "request", category: "Děti a rodiny", title: "Maminka samoživitelka hledá základní potřeby", area: "Praha", description: "Vzorový příklad: Maminka dvou dětí by uvítala trvanlivé potraviny, hygienické potřeby a zachovalé oblečení pro děti." },
+  { type: "request", category: "Senioři", title: "Pomoc osamělému seniorovi s nákupem", area: "Ústí nad Labem", description: "Vzorový příklad: Senior žijící sám by ocenil pravidelnou pomoc s nákupem, vyzvednutím léků nebo společnost při procházce." },
+  { type: "request", category: "Nouze a základní potřeby", title: "Rodina potřebuje vybavení domácnosti", area: "Brno", description: "Vzorový příklad: Rodina v náročné situaci hledá základní vybavení domácnosti, potraviny a oblečení pro děti." },
+  { type: "request", category: "Těžké životní situace", title: "Hledám dostupné a bezpečné bydlení", area: "Ostrava", description: "Vzorový příklad: Člověk v obtížné životní situaci uvítá tip na dostupné bydlení nebo pomoc s jeho hledáním." },
+  { type: "request", category: "Společnost a doprovod", title: "Hledám doprovod k lékaři", area: "Plzeň", description: "Vzorový příklad: Člověk se zdravotním omezením hledá doprovod k lékaři a občasnou pomoc s běžnými pochůzkami." },
+  { type: "offer", category: "Děti a rodiny", title: "Darování dětského oblečení a bot", area: "Praha", description: "Vzorový příklad: Nabízím zachovalé dětské oblečení, boty a bundy rodině, která je využije." },
+  { type: "offer", category: "Senioři", title: "Pomoc seniorům s nákupem", area: "Ústí nad Labem", description: "Vzorový příklad: Rád/a pomohu seniorům s nákupem, vyzvednutím léků nebo drobnými pochůzkami." },
+  { type: "offer", category: "Nouze a základní potřeby", title: "Darování trvanlivých potravin", area: "Brno", description: "Vzorový příklad: Mohu nabídnout trvanlivé potraviny jednotlivci nebo rodině, kteří se ocitli v nouzi." },
+  { type: "offer", category: "Společnost a doprovod", title: "Nabídka odvozu k lékaři nebo na úřad", area: "Ostrava", description: "Vzorový příklad: Podle časových možností nabízím pomoc s dopravou na důležité vyšetření nebo úřad." },
+  { type: "offer", category: "Nouze a základní potřeby", title: "Darování nábytku do domácnosti", area: "Plzeň", description: "Vzorový příklad: Nabízím zachovalý stůl, židle a menší skříň někomu, kdo si zařizuje domácnost." },
+  { type: "offer", category: "Děti a rodiny", title: "Bezplatné doučování dětí", area: "Liberec", description: "Vzorový příklad: Rád/a pomohu dětem se školní přípravou, matematikou nebo českým jazykem." },
+  { type: "offer", category: "Těžké životní situace", title: "Pomoc s drobnými domácími opravami", area: "Olomouc", description: "Vzorový příklad: Nabízím pomoc s drobnými opravami v domácnosti lidem, kteří si nemohou dovolit řemeslníka." },
+  { type: "offer", category: "Společnost a doprovod", title: "Čas a společnost pro osamělého člověka", area: "Hradec Králové", description: "Vzorový příklad: Rád/a zajdu na návštěvu, popovídám si nebo doprovodím někoho na procházku." },
+] as const;
+
 export default function Home() {
   const [posts, setPosts] = useState<HelpPost[]>([]);
   const [publicThanks, setPublicThanks] = useState<PublicThankYou[]>([]);
@@ -365,6 +382,29 @@ export default function Home() {
           {filtered.length === 0 && <p className="empty">V této kategorii zatím nic není. Můžete být první, kdo nabídne nebo požádá o pomoc.</p>}
         </div>
         <p className="demoNote">Nové nabídky i žádosti se zveřejňují ihned. Příspěvky, které porušují pravidla, může komunita nahlásit a správce prověřit.</p>
+        <section className="sampleSection" aria-labelledby="samplePostsTitle">
+          <div className="sampleHeading">
+            <span className="eyebrow">JAK TO MŮŽE VYPADAT</span>
+            <h2 id="samplePostsTitle">Ukázky nabídek a žádostí</h2>
+            <p>Následující příklady ukazují, jak mohou příspěvky na DOBROKRUHU vypadat. Nejde o skutečné osoby ani aktuální nabídky či žádosti.</p>
+          </div>
+          <div className="postGrid sampleGrid">
+            {samplePosts.map((post, index) => (
+              <article className="postCard sampleCard" key={index}>
+                <div className="sampleLabel">UKÁZKOVÝ PŘÍKLAD · NEJDE O SKUTEČNÝ PŘÍSPĚVEK</div>
+                <div className="cardTop">
+                  <span className={post.type === "offer" ? "tag offer" : "tag request"}>{post.type === "offer" ? "Nabídka pomoci" : "Žádost o pomoc"}</span>
+                  <span className="category">{post.category}</span>
+                </div>
+                <h3>{post.title}</h3>
+                <p>{post.description}</p>
+                <div className="cardBottom"><span>⌖ {post.area}</span><span className="heart">♥</span></div>
+              </article>
+            ))}
+          </div>
+          <p className="sampleDisclaimer">Tyto ukázky nejsou skutečnými žádostmi ani přísliby pomoci. Chcete-li nabídnout nebo požádat o skutečnou pomoc, vytvořte vlastní příspěvek po přihlášení.</p>
+        </section>
+
       </section>
 
       {publicThanks.length > 0 && <section className="publicThanksSection" id="podekovani">
