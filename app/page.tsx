@@ -92,6 +92,21 @@ export default function Home() {
     }
   }
 
+  async function handleOAuth(provider: "google" | "apple") {
+    if (!supabase || authBusy) return;
+    setAuthBusy(true);
+    try {
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider,
+        options: { redirectTo: window.location.origin },
+      });
+      if (error) throw error;
+    } catch (error) {
+      alert(error instanceof Error ? error.message : "Přihlášení se nepodařilo zahájit.");
+      setAuthBusy(false);
+    }
+  }
+
   async function handleSignOut() {
     if (!supabase) return;
     const { error } = await supabase.auth.signOut();
@@ -413,6 +428,11 @@ export default function Home() {
           <span className="eyebrow">VÍTEJTE V DOBROKRUHU</span>
           <h2 id="authTitle">{authMode === "signup" ? "Vytvořit účet" : "Přihlášení"}</h2>
           <p className="formWarning">Použijte svůj e-mail a bezpečné heslo. Heslo nikomu nesdělujte.</p>
+          <div className="socialAuth">
+            <button type="button" className="socialAuthButton" onClick={() => void handleOAuth("google")} disabled={authBusy}>Pokračovat přes Google</button>
+            <button type="button" className="socialAuthButton appleAuthButton" onClick={() => void handleOAuth("apple")} disabled={authBusy}>Pokračovat přes Apple</button>
+            <div className="authDivider"><span>nebo e-mailem</span></div>
+          </div>
           <form onSubmit={handleAuth}>
             <label>E-mail<input type="email" required autoComplete="email" value={authEmail} onChange={e => setAuthEmail(e.target.value)} placeholder="vas@email.cz"/></label>
             <label>Heslo<input type="password" required minLength={6} autoComplete={authMode === "signup" ? "new-password" : "current-password"} value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder="Alespoň 6 znaků"/></label>
@@ -426,14 +446,14 @@ export default function Home() {
         <section className="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle">
           <button className="close" onClick={() => setShowForm(false)} aria-label="Zavřít">×</button>
           <span className="eyebrow">KAŽDÁ POMOC SE POČÍTÁ</span><h2 id="formTitle">Přidat příspěvek</h2>
-          <p className="formWarning">Příspěvek bude uložen a před zveřejněním zkontrolován. Nepište osobní nebo citlivé údaje.</p>
+          <p className="formWarning">Příspěvek se zveřejní ihned. Nepište osobní nebo citlivé údaje.</p>
           <form onSubmit={addPost}>
             <label>Co chcete udělat?<select value={type} onChange={e => setType(e.target.value as HelpPost["type"])}><option value="offer">Nabídka pomoci</option><option value="request">Žádost o pomoc</option></select></label>
             <label>Kategorie<select value={category === "Všechny kategorie" ? "Společnost a doprovod" : category} onChange={e => setCategory(e.target.value)}>{categories.slice(1).map(c => <option key={c}>{c}</option>)}</select></label>
             <label>Nadpis<input required maxLength={90} value={title} onChange={e => setTitle(e.target.value)} placeholder="Stručně popište, o co jde"/></label>
             <label>Popis<textarea required maxLength={500} value={description} onChange={e => setDescription(e.target.value)} placeholder="Popište nabídku nebo pomoc, kterou hledáte."/></label>
             <label>Oblast (nepovinné)<input maxLength={80} value={area} onChange={e => setArea(e.target.value)} placeholder="Např. město, okolí nebo online"/></label>
-            <button className="primaryButton submit" type="submit">Odeslat ke schválení</button>
+            <button className="primaryButton submit" type="submit">Zveřejnit příspěvek</button>
           </form>
         </section>
       </div>}
