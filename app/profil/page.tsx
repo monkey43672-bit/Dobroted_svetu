@@ -6,6 +6,7 @@ import { supabase } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 
 type ReviewItem = { id: string; rating: number; comment: string | null; created_at: string };
+type PostReport = { id: string; post_id: string; reason: string; status: "open" | "reviewed" | "dismissed"; created_at: string; help_posts: { title: string } | null };
 
 type Notice = { id: string; kind: string; title: string; body: string; created_at: string; read_at: string | null; conversation_id: string | null };
 
@@ -39,6 +40,8 @@ export default function ProfilePage() {
   const [adminBusyId, setAdminBusyId] = useState<string | number | null>(null);
   const [notifications, setNotifications] = useState<Notice[]>([]);
   const [reviews, setReviews] = useState<ReviewItem[]>([]);
+  const [reports, setReports] = useState<PostReport[]>([]);
+  const [reportsNotice, setReportsNotice] = useState("");
 
   useEffect(() => {
     if (!supabase) {
@@ -61,6 +64,16 @@ export default function ProfilePage() {
         .select("id, type, category, title, description, location, status, created_at")
         .eq("user_id", authData.user.id)
         .order("created_at", { ascending: false });
+      if (!active) return;
+      if (authData.user.app_metadata?.role === "admin") {
+        const { data: reportData, error: reportError } = await supabase!
+          .from("post_reports")
+          .select("id, post_id, reason, status, created_at, help_posts(title)")
+          .order("created_at", { ascending: false });
+        if (!active) return;
+        if (reportError) setReportsNotice("Hlášení se nepodařilo načíst. Spusťte SQL nastavení hlášení v Supabase.");
+        else setReports((reportData ?? []) as unknown as PostReport[]);
+      }
       if (!active) return;
       if (postsError) setError(postsError.message);
       else setPosts((data ?? []) as Post[]);
@@ -145,6 +158,17 @@ export default function ProfilePage() {
     setAdminLoading(false);
   }
 
+
+  async function updateReport(report: PostReport, status: "reviewed" | "dismissed") {
+    if (!supabase) return;
+    const { error: updateError } = await supabase.from("post_reports").update({ status }).eq("id", report.id);
+    if (updateError) setReportsNotice("Stav hlášení se nepodařilo změnit: " + updateError.message);
+    else {
+      setReports(current => current.map(item => item.id === report.id ? { ...item, status } : item));
+      setReportsNotice("Hlášení bylo aktualizováno.");
+    }
+  }
+
   async function signOut() {
     if (!supabase) return;
     const { error } = await supabase.auth.signOut();
@@ -196,6 +220,15 @@ export default function ProfilePage() {
                   <div><span className="eyebrow">SPRÁVA KOMUNITY</span><h2>Administrace příspěvků</h2><p>Schvalujte, zamítejte a spravujte příspěvky přímo ze svého profilu.</p></div>
                   <button className="accountButton" onClick={() => void refreshAdmin()} disabled={adminLoading}>{adminLoading ? "Načítám…" : "↻ Obnovit"}</button>
                 </div>
+                <div className="profileSectionTitle" style={{marginTop: "34px"}}><div><h2>Nahlášení od členů</h2><p>Soukromá upozornění na příspěvky, která čekají na prověření.</p></div></div>
+                {reportsNotice && <p className="profileNotice">{reportsNotice}</p>}
+                {reports.length === 0 ? <p className="profileNotice">Zatím nemáte žádná nahlášení.</p> : <div className="profilePosts">{reports.map(report => (
+                  <article className="profilePost" key={"report-" + report.id}>
+                    <div className="profilePostTop"><span className={report.status === "open" ? "profileStatus pending" : "profileStatus approved"}>{report.status === "open" ? "Čeká na prověření" : report.status === "reviewed" ? "Prověřeno" : "Uzavřeno"}</span><small>{new Date(report.created_at).toLocaleString("cs-CZ")}</small></div>
+                    <h3>{report.help_posts?.title || "Příspěvek již není dostupný"}</h3><p>{report.reason}</p>
+                    <div className="adminButtons">{report.status === "open" && <button disabled={adminBusyId !== null} onClick={() => void updateReport(report, "reviewed")}>Označit jako prověřené</button>}<button disabled={adminBusyId !== null} onClick={() => void updateReport(report, "dismissed")}>Uzavřít hlášení</button></div>
+                  </article>
+                ))}</div>}
                 <div className="profileAdminStats">
                   <div><strong>{adminPosts.filter(p => p.status === "pending").length}</strong><span>Čeká na schválení</span></div>
                   <div><strong>{adminPosts.filter(p => p.status === "approved").length}</strong><span>Zveřejněno</span></div>
