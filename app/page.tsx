@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from "react";
-import { supabase } from "@/lib/supabase";
+import { setRememberSession, supabase } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 
 type PublicThankYou = { id: string; rating: number; comment: string | null; created_at: string };
@@ -33,6 +33,7 @@ export default function Home() {
   const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
   const [authEmail, setAuthEmail] = useState("");
   const [authPassword, setAuthPassword] = useState("");
+  const [rememberSession, setRememberSessionChoice] = useState(true);
   const [authBusy, setAuthBusy] = useState(false);
   const [authNotice, setAuthNotice] = useState("");
   const [resetMode, setResetMode] = useState(false);
@@ -126,6 +127,7 @@ export default function Home() {
           setAuthMode("signin");
         }
       } else {
+        setRememberSession(rememberSession);
         const { data, error } = await supabase.auth.signInWithPassword({ email, password: authPassword });
         if (error) throw error;
         setUser(data.user);
@@ -464,7 +466,7 @@ export default function Home() {
           <form onSubmit={handleAuth}>
             {!settingNewPassword && <label>E-mail<input type="email" required autoComplete="email" value={authEmail} onChange={e => setAuthEmail(e.target.value)} placeholder="vas@email.cz"/></label>}
             {!resetMode && <label>{settingNewPassword ? "Nové heslo" : "Heslo"}<input type="password" required minLength={authMode === "signup" || settingNewPassword ? 8 : undefined} autoComplete={authMode === "signup" || settingNewPassword ? "new-password" : "current-password"} value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder={authMode === "signup" || settingNewPassword ? "Alespoň 8 znaků" : "Vaše heslo"}/></label>}
-            {!settingNewPassword && !resetMode && authMode === "signin" && <p className="authStaySignedIn"><span aria-hidden="true">✓</span> Zůstat přihlášený <small>Přihlášení zůstane uložené v tomto prohlížeči.</small></p>}
+            {!settingNewPassword && !resetMode && authMode === "signin" && <label className="authRemember"><input type="checkbox" checked={rememberSession} onChange={e => setRememberSessionChoice(e.target.checked)}/> <span>Zůstat přihlášený</span><small>{rememberSession ? "Přihlášení zůstane uložené i po zavření prohlížeče." : "Po zavření Safari se odhlásíte."}</small></label>}
             <button className="primaryButton submit" type="submit" disabled={authBusy}>{authBusy ? "Chvilku strpení…" : settingNewPassword ? "Uložit nové heslo" : resetMode ? "Poslat odkaz e-mailem" : authMode === "signup" ? "Vytvořit účet" : "Přihlásit se"}</button>
           </form>
           {authNotice && <p className="authNotice" role="status">{authNotice}</p>}
