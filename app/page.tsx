@@ -278,6 +278,21 @@ export default function Home() {
         <div className="safetyIcon">✳</div>
       </section>
 
+      <section className="trustSection" id="duvera">
+        <div className="trustHeading">
+          <span className="eyebrow">OTEVŘENĚ A FÉROVĚ</span>
+          <h2>Proč věřit DOBROKRUHU?</h2>
+          <p>Důvěra se nedá vynutit. Budujeme ji poctivým přístupem, jasnými pravidly a respektem ke každému člověku.</p>
+        </div>
+        <div className="trustGrid">
+          <article><span>✓</span><h3>Příspěvky kontrolujeme</h3><p>Nové nabídky a žádosti nejdou na web automaticky. Nejprve je kontroluje správce a teprve schválené příspěvky se zobrazí veřejně.</p></article>
+          <article><span>♡</span><h3>Respektujeme soukromí</h3><p>Veřejně nesdílejte telefon, přesnou adresu, hesla ani citlivé osobní údaje. Pro domluvu můžete využít zprávy na platformě.</p></article>
+          <article><span>🤝</span><h3>Pomoc je dobrovolná</h3><p>Nikdo vás nesmí nutit k předání peněz, osobních údajů ani k setkání. Vždy se rozhodujte svobodně a s rozvahou.</p></article>
+          <article><span>💜</span><h3>Bez falešných příběhů</h3><p>Nepředstíráme skutečná poděkování ani úspěšnou pomoc. Opravdové příběhy zveřejníme jen se souhlasem jejich autorů.</p></article>
+        </div>
+        <p className="trustNote"><strong>Důležité:</strong> DOBROKRUH propojuje lidi, ale nemůže zaručit totožnost ani jednání každého uživatele. Před předáním věcí, peněz nebo osobních údajů si vše bezpečně ověřte.</p>
+      </section>
+
       <footer><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p></footer>
 
       <button
