@@ -40,6 +40,7 @@ export default function Home() {
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [area, setArea] = useState("");
+  const [reportingId, setReportingId] = useState<string | number | null>(null);
   const [chatOpen, setChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
@@ -184,6 +185,35 @@ export default function Home() {
     window.location.href = "/zpravy?conversation=" + encodeURIComponent(data);
   }
 
+
+  async function reportPost(post: HelpPost) {
+    if (!user) {
+      setAuthMode("signin");
+      setAuthOpen(true);
+      alert("Pro nahlášení příspěvku se nejprve přihlaste.");
+      return;
+    }
+    if (!supabase || reportingId !== null) return;
+    const reason = window.prompt("Proč chcete tento příspěvek nahlásit? Stručně popište problém (alespoň 5 znaků).");
+    if (reason === null) return;
+    if (reason.trim().length < 5) {
+      alert("Napište prosím alespoň několik slov, abychom věděli, co máme prověřit.");
+      return;
+    }
+    setReportingId(post.id);
+    const { error } = await supabase.from("post_reports").insert({
+      post_id: post.id,
+      reporter_id: user.id,
+      reason: reason.trim(),
+    });
+    setReportingId(null);
+    if (error) {
+      alert("Hlášení se nepodařilo odeslat. Pokud jste právě přidali tuto funkci, je potřeba nejprve spustit SQL nastavení v Supabase. " + error.message);
+    } else {
+      alert("Děkujeme. Hlášení bylo soukromě předáno správci ke kontrole.");
+    }
+  }
+
   async function sendChat(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const content = chatInput.trim();
@@ -226,7 +256,7 @@ export default function Home() {
         <a className="brand" href="#" aria-label="DOBROKRUCH – úvod">
           <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
-        <nav><a href="#pomoc">Najít pomoc</a><a href="/mapa">Mapa pomoci</a><a href="#jak-to-funguje">Jak to funguje</a><a href="#bezpeci">Bezpečí</a></nav>
+        <nav><a href="#pomoc">Najít pomoc</a><a href="/mapa">Mapa pomoci</a><a href="#o-nas">O nás</a><a href="/pravidla">Pravidla</a><a href="/kontakt">Kontakt</a></nav>
 
       </header>
 
@@ -266,11 +296,19 @@ export default function Home() {
         <div className="postGrid">
           {filtered.map(post => <article className="postCard" key={post.id}>
             <div className="cardTop"><span className={post.type === "offer" ? "tag offer" : "tag request"}>{post.type === "offer" ? "Nabídka pomoci" : "Žádost o pomoc"}</span><span className="category">{post.category}</span></div>
-            <h3>{post.title}</h3><p>{post.description}</p><div className="cardBottom"><span>⌖ {post.area}</span><span className="heart">♥</span></div><button className="accountButton postContactButton" onClick={() => void startConversation(post.id)}>Napsat autorovi</button>
+            <h3>{post.title}</h3><p>{post.description}</p><div className="cardBottom"><span>⌖ {post.area}</span><span className="heart">♥</span></div><button className="accountButton postContactButton" onClick={() => void startConversation(post.id)}>Napsat autorovi</button><button className="reportPostButton" onClick={() => void reportPost(post)} disabled={reportingId === post.id}>{reportingId === post.id ? "Odesílám…" : "⚑ Nahlásit příspěvek"}</button>
           </article>)}
           {filtered.length === 0 && <p className="empty">V této kategorii zatím nic není. Můžete být první, kdo nabídne nebo požádá o pomoc.</p>}
         </div>
         <p className="demoNote">Zobrazují se pouze schválené příspěvky. Nové příspěvky se nejprve kontrolují.</p>
+      </section>
+
+      <section className="aboutSection" id="o-nas">
+        <span className="eyebrow">NÁŠ SMYSL</span>
+        <h2>O DOBROKRUHU</h2>
+        <p>DOBROKRUH vznikl z jednoduché myšlenky: lidé si mohou navzájem pomáhat a i malá laskavost může někomu ulehčit den. Vytváříme prostor, kde lze nabídnout pomoc, požádat o ni a bezpečněji se domluvit.</p>
+        <p>Nejsme charitativní organizace ani záruka finanční pomoci. Jsme komunitní platforma, která propojuje lidi. Důvěru chceme získávat otevřeností, kontrolou příspěvků a respektem k soukromí.</p>
+        <div className="aboutLinks"><a href="/pravidla">Pravidla komunity →</a><a href="/kontakt">Kontakt a pomoc →</a></div>
       </section>
 
       <section className="safety" id="bezpeci">
@@ -293,7 +331,7 @@ export default function Home() {
         <p className="trustNote"><strong>Důležité:</strong> DOBROKRUH propojuje lidi, ale nemůže zaručit totožnost ani jednání každého uživatele. Před předáním věcí, peněz nebo osobních údajů si vše bezpečně ověřte.</p>
       </section>
 
-      <footer><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p></footer>
+      <footer><div className="footerLinks"><a href="/pravidla">Pravidla komunity</a><a href="/kontakt">Kontakt</a><a href="#o-nas">O nás</a></div><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p></footer>
 
       <button
         className="chatLauncher"
