@@ -27,6 +27,7 @@ export default function MessagesPage() {
   const [notice, setNotice] = useState("");
   const [rating, setRating] = useState("5");
   const [review, setReview] = useState("");
+  const [publicConsent, setPublicConsent] = useState(false);
   const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewed, setReviewed] = useState(false);
 
@@ -89,10 +90,11 @@ export default function MessagesPage() {
       reviewee_id: selected.otherUserId,
       rating: Number(rating),
       comment: review.trim() || null,
+      public_visible: Boolean(publicConsent && review.trim()),
     });
     setReviewBusy(false);
     if (error) setNotice("Hodnocení se nepodařilo uložit. Každého účastníka lze za jeden příspěvek ohodnotit pouze jednou. " + error.message);
-    else { setReviewed(true); setReview(""); setNotice("Děkujeme za hodnocení!"); }
+    else { setReviewed(true); setReview(""); setPublicConsent(false); setNotice(publicConsent && review.trim() ? "Děkujeme! Vaše poděkování bylo uloženo a bude veřejně zobrazeno." : "Děkujeme za hodnocení!"); }
   }
 
   return (
@@ -125,6 +127,7 @@ export default function MessagesPage() {
                     <h3>Poděkujte za vzájemnou pomoc</h3><p>Hodnocení je možné až po zahájení konverzace. Buďte laskaví a věcní.</p>
                     <label>Hodnocení<select value={rating} onChange={event => setRating(event.target.value)}>{[5,4,3,2,1].map(value => <option key={value} value={value}>{value} z 5 hvězdiček</option>)}</select></label>
                     <label>Krátké poděkování (nepovinné)<textarea value={review} onChange={event => setReview(event.target.value)} maxLength={500} placeholder="Co se povedlo?" /></label>
+                    <label className="publicConsent"><input type="checkbox" checked={publicConsent} onChange={event => setPublicConsent(event.target.checked)} /> Souhlasím se zveřejněním tohoto poděkování na hlavní stránce. Zobrazí se bez mého jména.</label>
                     <button className="accountButton" disabled={reviewBusy}>{reviewBusy ? "Ukládám…" : "Odeslat hodnocení"}</button>
                   </form>}
                 </section>}
