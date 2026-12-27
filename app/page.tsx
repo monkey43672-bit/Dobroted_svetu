@@ -34,6 +34,8 @@ export default function Home() {
   const [authEmail, setAuthEmail] = useState("");
   const [authPassword, setAuthPassword] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
+  const [authNotice, setAuthNotice] = useState("");
+  const [resetMode, setResetMode] = useState(false);
   const [postsLoading, setPostsLoading] = useState(true);
   const [postsError, setPostsError] = useState("");
   const [category, setCategory] = useState("Všechny kategorie");
@@ -60,49 +62,62 @@ export default function Home() {
     return () => authListener.subscription.unsubscribe();
   }, []);
 
+  function friendlyAuthError(message: string) {
+    const value = message.toLowerCase();
+    if (value.includes("already registered") || value.includes("already exists")) return "Tento e-mail už účet má. Zkuste se přihlásit.";
+    if (value.includes("invalid login credentials")) return "E-mail nebo heslo není správné. Zkontrolujte údaje a zkuste to znovu.";
+    if (value.includes("email not confirmed")) return "Nejdříve potvrďte registraci odkazem v e-mailu.";
+    if (value.includes("password") && (value.includes("weak") || value.includes("short"))) return "Heslo je příliš krátké nebo slabé. Zvolte prosím delší heslo.";
+    if (value.includes("rate limit") || value.includes("too many requests")) return "Bylo odesláno příliš mnoho pokusů. Chvíli počkejte a zkuste to znovu.";
+    if (value.includes("network") || value.includes("fetch")) return "Nepodařilo se připojit. Zkontrolujte internetové připojení a zkuste to znovu.";
+    return "Něco se nepodařilo. Zkontrolujte údaje a zkuste to znovu.";
+  }
+
   async function handleAuth(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase || authBusy) return;
     setAuthBusy(true);
+    setAuthNotice("");
+    const email = authEmail.trim().toLowerCase();
     try {
-      if (authMode === "signup") {
-        const { data, error } = await supabase.auth.signUp({ email: authEmail.trim(), password: authPassword });
+      if (resetMode) {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin,
+        });
         if (error) throw error;
-        if (data.session) {
+        setAuthNotice("Pokud je tento e-mail registrován, pošleme na něj odkaz pro obnovu hesla. Zkontrolujte také spam.");
+        return;
+      }
+
+      if (authMode === "signup") {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password: authPassword,
+          options: { emailRedirectTo: window.location.origin },
+        });
+        if (error) throw error;
+        if (data.session && data.user) {
           setUser(data.user);
           setAuthOpen(false);
           setAuthPassword("");
-          alert("Účet byl vytvořen a jste přihlášeni.");
+          setAuthNotice("");
+          alert("Účet je vytvořen. Vítejte v DOBROKRUHU!");
         } else {
-          alert("Registrace proběhla. Zkontrolujte e-mail a potvrďte registraci.");
+          setAuthNotice("Registrace je téměř hotová. Otevřete e-mail od DOBROKRUHU a potvrďte svůj účet. Pokud zprávu nevidíte, zkontrolujte také spam.");
+          setAuthPassword("");
           setAuthMode("signin");
         }
       } else {
-        const { data, error } = await supabase.auth.signInWithPassword({ email: authEmail.trim(), password: authPassword });
+        const { data, error } = await supabase.auth.signInWithPassword({ email, password: authPassword });
         if (error) throw error;
         setUser(data.user);
         setAuthOpen(false);
         setAuthPassword("");
-        alert("Úspěšně jste přihlášeni.");
+        setAuthNotice("");
       }
     } catch (error) {
-      alert(error instanceof Error ? error.message : "Přihlášení se nepodařilo.");
+      setAuthNotice(friendlyAuthError(error instanceof Error ? error.message : ""));
     } finally {
-      setAuthBusy(false);
-    }
-  }
-
-  async function handleOAuth(provider: "google" | "apple") {
-    if (!supabase || authBusy) return;
-    setAuthBusy(true);
-    try {
-      const { error } = await supabase.auth.signInWithOAuth({
-        provider,
-        options: { redirectTo: window.location.origin },
-      });
-      if (error) throw error;
-    } catch (error) {
-      alert(error instanceof Error ? error.message : "Přihlášení se nepodařilo zahájit.");
       setAuthBusy(false);
     }
   }
@@ -426,19 +441,18 @@ export default function Home() {
         <section className="modal authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
           <button className="close" onClick={() => setAuthOpen(false)} aria-label="Zavřít">×</button>
           <span className="eyebrow">VÍTEJTE V DOBROKRUHU</span>
-          <h2 id="authTitle">{authMode === "signup" ? "Vytvořit účet" : "Přihlášení"}</h2>
-          <p className="formWarning">Použijte svůj e-mail a bezpečné heslo. Heslo nikomu nesdělujte.</p>
-          <div className="socialAuth">
-            <button type="button" className="socialAuthButton" onClick={() => void handleOAuth("google")} disabled={authBusy}>Pokračovat přes Google</button>
-            <button type="button" className="socialAuthButton appleAuthButton" onClick={() => void handleOAuth("apple")} disabled={authBusy}>Pokračovat přes Apple</button>
-            <div className="authDivider"><span>nebo e-mailem</span></div>
-          </div>
+          <h2 id="authTitle">{resetMode ? "Obnova hesla" : authMode === "signup" ? "Vytvořit účet" : "Přihlášení"}</h2>
+          <p className="formWarning">{resetMode ? "Zadejte e-mail, na který vám pošleme odkaz pro nastavení nového hesla." : authMode === "signup" ? "Stačí e-mail a heslo. Po registraci vám pošleme potvrzovací zprávu." : "Přihlaste se e-mailem a heslem."}</p>
           <form onSubmit={handleAuth}>
             <label>E-mail<input type="email" required autoComplete="email" value={authEmail} onChange={e => setAuthEmail(e.target.value)} placeholder="vas@email.cz"/></label>
-            <label>Heslo<input type="password" required minLength={6} autoComplete={authMode === "signup" ? "new-password" : "current-password"} value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder="Alespoň 6 znaků"/></label>
-            <button className="primaryButton submit" type="submit" disabled={authBusy}>{authBusy ? "Pracuji…" : authMode === "signup" ? "Zaregistrovat se" : "Přihlásit se"}</button>
+            {!resetMode && <label>Heslo<input type="password" required minLength={authMode === "signup" ? 8 : undefined} autoComplete={authMode === "signup" ? "new-password" : "current-password"} value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder={authMode === "signup" ? "Alespoň 8 znaků" : "Vaše heslo"}/></label>}
+            <button className="primaryButton submit" type="submit" disabled={authBusy}>{authBusy ? "Chvilku strpení…" : resetMode ? "Poslat odkaz e-mailem" : authMode === "signup" ? "Vytvořit účet" : "Přihlásit se"}</button>
           </form>
-          <p className="authSwitch">{authMode === "signup" ? "Už máte účet?" : "Ještě nemáte účet?"} <button type="button" onClick={() => setAuthMode(authMode === "signup" ? "signin" : "signup")}>{authMode === "signup" ? "Přihlásit se" : "Vytvořit účet"}</button></p>
+          {authNotice && <p className="authNotice" role="status">{authNotice}</p>}
+          {resetMode ? <p className="authSwitch"><button type="button" onClick={() => { setResetMode(false); setAuthNotice(""); }}>Zpět na přihlášení</button></p> : <>
+            {authMode === "signin" && <p className="authSwitch"><button type="button" onClick={() => { setResetMode(true); setAuthNotice(""); }}>Zapomněli jste heslo?</button></p>}
+            <p className="authSwitch">{authMode === "signup" ? "Už máte účet?" : "Ještě nemáte účet?"} <button type="button" onClick={() => { setAuthMode(authMode === "signup" ? "signin" : "signup"); setAuthNotice(""); setAuthPassword(""); }}>{authMode === "signup" ? "Přihlásit se" : "Vytvořit účet"}</button></p>
+          </>}
         </section>
       </div>}
 
