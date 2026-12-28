@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title desc">
+<title id="title">Strom laskavosti</title><desc id="desc">Zelený strom s listy ve tvaru srdcí a lidé držící se za ruce pod jeho korunou.</desc>
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8ffe9"/><stop offset="1" stop-color="#d8f1c5"/></linearGradient><linearGradient id="trunk" x2="1" y2="0"><stop stop-color="#80502d"/><stop offset=".5" stop-color="#bd8046"/><stop offset="1" stop-color="#704324"/></linearGradient><radialGradient id="leaf"><stop stop-color="#d6f27b"/><stop offset="1" stop-color="#4c9d42"/></radialGradient></defs>
+<rect width="900" height="560" rx="34" fill="url(#sky)"/>
+<circle cx="710" cy="100" r="55" fill="#fff5bf" opacity=".7"/>
+<path d="M0 470 Q220 420 450 472 T900 460 V560 H0Z" fill="#9ccf70"/>
+<path d="M440 470 C420 380 465 330 440 250 C420 190 450 160 470 120 M450 310 C360 270 320 220 290 180 M455 285 C555 250 610 195 650 145 M445 370 C350 350 280 320 230 270 M465 350 C570 340 650 300 700 245" fill="none" stroke="url(#trunk)" stroke-width="42" stroke-linecap="round"/>
+<g fill="url(#leaf)" stroke="#4c963f" stroke-width="2">
+<circle cx="290" cy="170" r="82"/><circle cx="370" cy="115" r="88"/><circle cx="485" cy="100" r="100"/><circle cx="600" cy="135" r="90"/><circle cx="690" cy="205" r="78"/><circle cx="330" cy="270" r="86"/><circle cx="545" cy="250" r="105"/><circle cx="650" cy="300" r="75"/><circle cx="440" cy="205" r="90"/>
+</g>
+<g fill="#fff5c9" opacity=".98"><path d="M278 135c-18-22-48 5 0 42 48-37 18-64 0-42z"/><path d="M390 75c-18-22-48 5 0 42 48-37 18-64 0-42z"/><path d="M510 80c-18-22-48 5 0 42 48-37 18-64 0-42z"/><path d="M625 130c-18-22-48 5 0 42 48-37 18-64 0-42z"/><path d="M355 240c-18-22-48 5 0 42 48-37 18-64 0-42z"/><path d="M560 220c-18-22-48 5 0 42 48-37 18-64 0-42z"/><path d="M690 250c-18-22-48 5 0 42 48-37 18-64 0-42z"/></g>
+<g stroke="#315d3b" stroke-width="9" stroke-linecap="round" fill="none"><path d="M130 465v-65m0 22 40-28m-40 28-35-27 M235 465v-74m0 25 42-25m-42 25-35-24 M335 465v-68m0 24 40-26m-40 26-35-24 M565 465v-70m0 24 40-26m-40 26-35-23 M665 465v-75m0 26 42-25m-42 25-35-24 M770 465v-66m0 23 38-25m-38 25-34-23"/></g>
+<g fill="#f3bd83"><circle cx="130" cy="390" r="17"/><circle cx="235" cy="385" r="17"/><circle cx="335" cy="390" r="17"/><circle cx="565" cy="388" r="17"/><circle cx="665" cy="380" r="17"/><circle cx="770" cy="390" r="17"/></g>
+<g stroke="#fff4d6" stroke-width="8" stroke-linecap="round" fill="none"><path d="M145 420 Q185 390 220 420 M250 420 Q290 390 320 420 M350 420 Q440 385 550 420 M580 420 Q620 390 650 420 M680 420 Q720 390 755 420"/></g>
+<g fill="#fff" opacity=".65"><circle cx="110" cy="130" r="5"/><circle cx="790" cy="100" r="7"/><circle cx="810" cy="350" r="5"/><circle cx="170" cy="300" r="6"/></g>
+</svg>
