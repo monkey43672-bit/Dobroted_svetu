@@ -462,6 +462,35 @@ export default function Home() {
 
       </section>
 
+      <section className="kindnessTreeSection" id="strom-laskavosti">
+        <div className="kindnessTreeInner">
+          <div className="kindnessTreeArt" role="img" aria-label="Strom laskavosti se zářícími lístky a lidmi, kteří drží při sobě">
+            <div className="kindnessGlow"></div>
+            <svg viewBox="0 0 520 420" aria-hidden="true">
+              <defs>
+                <radialGradient id="treeCanopy" cx="50%" cy="45%" r="60%"><stop offset="0%" stopColor="#d7f58a"/><stop offset="58%" stopColor="#65bd55"/><stop offset="100%" stopColor="#1c713e"/></radialGradient>
+                <linearGradient id="treeTrunk" x1="0" x2="1"><stop stopColor="#70452b"/><stop offset="50%" stopColor="#bd8150"/><stop offset="100%" stopColor="#68402b"/></linearGradient>
+                <filter id="leafGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+              </defs>
+              <path d="M253 365 C260 305 248 264 224 220 M260 330 C292 270 320 248 350 222 M255 295 C211 263 184 245 161 215 M259 270 C267 220 270 193 260 155" fill="none" stroke="url(#treeTrunk)" strokeWidth="28" strokeLinecap="round"/>
+              <path d="M252 365 C260 305 248 264 224 220 M260 330 C292 270 320 248 350 222 M255 295 C211 263 184 245 161 215 M259 270 C267 220 270 193 260 155" fill="none" stroke="#d7a16b" strokeOpacity=".5" strokeWidth="5" strokeLinecap="round"/>
+              <path d="M258 175 C190 185 144 153 158 111 C111 91 142 42 195 58 C206 10 270 15 282 55 C334 28 378 67 355 108 C399 139 361 190 315 174 C298 205 266 202 258 175Z" fill="url(#treeCanopy)"/>
+              {Array.from({length:34},(_,i)=>{const a=i*2.399;const r=24+Math.sqrt(i)*22;const x=258+Math.cos(a)*r;const y=117+Math.sin(a)*r*.66;return <g key={i} filter="url(#leafGlow)"><ellipse cx={x} cy={y} rx="8" ry="13" transform={`rotate(${i*31} ${x} ${y})`} fill={i%3===0?"#f7df65":i%3===1?"#b9e96b":"#3f9e4e"} opacity=".96"/></g>;})}
+              {[ [197,91],[244,55],[303,87],[342,129],[180,143],[270,145],[222,165],[320,59] ].map(([x,y],i)=><text key={i} x={x} y={y} fontSize="22" textAnchor="middle" fill="#fff5a8" filter="url(#leafGlow)">♥</text>)}
+              <path d="M78 371 Q260 350 442 371" stroke="#a9d77b" strokeWidth="4" fill="none" strokeLinecap="round"/>
+              {[105,147,185,224,266,307,348,390,425].map((x,i)=><g key={i} transform={`translate(${x} 0)`}><circle cx="0" cy="331" r="13" fill={["#d69b72","#e9c39b","#b77c60","#e8b99a"][i%4]}/><path d="M-15 351 Q0 337 15 351 L19 383 L-19 383Z" fill={["#477b8b","#a85f65","#4d865b","#d39b42"][i%4]}/></g>)}
+            </svg>
+          </div>
+          <div className="kindnessTreeCopy">
+            <span className="worldEyebrow">KAŽDÝ DOBRÝ SKUTEK ROSTE</span>
+            <h2>Strom laskavosti <span>♡</span></h2>
+            <p>Každá pomoc, každé povzbuzení a každá drobná laskavost může změnit něčí den. Přidej se k nám a pomoz rozvíjet strom, který symbolizuje naši společnou komunitu.</p>
+            <a href="#pomoc" className="kindnessTreeButton">Přidat dobrý skutek <span>→</span></a>
+            <small>Společně tvoříme místo, kde dobro zapouští kořeny.</small>
+          </div>
+        </div>
+      </section>
+
       {publicThanks.length > 0 && <section className="publicThanksSection" id="podekovani">
         <div className="trustHeading">
           <span className="eyebrow">SKUTEČNÁ SLOVA OD ČLENŮ</span>
