@@ -805,3 +805,6 @@ footer .brand{color:#fff}footer small{color:#d4e8cc}
 .charitySubmitNotice.success{border-color:#77d69b66;background:#174b2b;color:#d8ef81}
 .charitySubmitDone{display:inline-block;margin-top:20px;color:#d8ef81;font-weight:800;text-decoration:none}
 @media(max-width:560px){.charitySubmitPage{padding:20px 12px 50px}.charitySubmitCard{padding:22px 18px;border-radius:20px}.charitySubmitForm{grid-template-columns:1fr}.charitySubmitForm .wide,.charitySubmitForm button{grid-column:auto}.charitySubmitForm button{width:100%}}
+
+
+.charityMission{max-width:820px;margin:0 auto 24px;padding:18px 22px;border:1px solid #d8ef8144;border-radius:16px;background:#102b1d;color:#d8efc9;text-align:center;font-size:15px;line-height:1.8;font-weight:650}
