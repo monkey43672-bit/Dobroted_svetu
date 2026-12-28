@@ -351,7 +351,7 @@ export default function Home() {
         <a className="brand" href="#" aria-label="DOBROKRUCH – úvod">
           <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
-        <nav><a href="#">Domů</a><a href="#pomoc">Pomoc</a><a href="#pomoc">Nabídky</a><a href="#podekovani">Příběhy</a><a href="#o-nas">O nás</a><a href="#charita">Charita</a><a href="/mapa">Mapa</a></nav><a className="smallButton" href="#pomoc">＋ Přidat příspěvek</a>
+        <nav><a href="#">Domů</a><a href="#pomoc">Pomoc</a><a href="#pomoc">Nabídky</a><a href="#pribehy-komunity">Příběhy</a><a href="#mapa-dobrych-skutku">Mapa</a><a href="#o-nas">O nás</a><a href="#charita">Charita</a></nav><a className="smallButton" href="#pomoc">＋ Přidat příspěvek</a>
 
       </header>
 
@@ -402,6 +402,23 @@ export default function Home() {
         <a href="#pomoc"><span>❤️</span><strong>Požádejte o pomoc</strong><small>Neostýchejte se říct o pomoc.</small><b>Zadat žádost →</b></a>
         <a href="/mapa"><span>🌍</span><strong>Mapa dobrých skutků</strong><small>Objevte pomoc ve svém okolí i ve světě.</small><b>Zobrazit mapu →</b></a>
         <a href="#bezpeci"><span>🛡️</span><strong>Ověřená komunita</strong><small>Bezpečnější prostředí pro všechny.</small><b>Více o bezpečnosti →</b></a>
+      </section>
+
+      <section className="discoverSection" aria-label="Objevujte dobré skutky">
+        <article className="discoverCard discoverMap" id="mapa-dobrych-skutku">
+          <div className="discoverIcon">🌍</div><div className="discoverCopy">
+            <span className="worldEyebrow">DOBRO VŠUDE KOLEM NÁS</span><h2>Mapa dobrých skutků</h2>
+            <p>Objevte nabídky pomoci, propojte se s lidmi ve svém okolí a sledujte, jak se dobro šíří napříč světem.</p>
+            <a href="/mapa">Otevřít mapu pomoci <span>→</span></a>
+          </div>
+        </article>
+        <article className="discoverCard discoverStories">
+          <div className="discoverIcon">💚</div><div className="discoverCopy">
+            <span className="worldEyebrow">SKUTEČNÉ LIDSKÉ OKAMŽIKY</span><h2>Příběhy, které spojují</h2>
+            <p>Malá pomoc může změnit celý den. Přečtěte si poděkování a zkušenosti členů komunity.</p>
+            <a href="#pribehy-komunity">Poznat příběhy komunity <span>→</span></a>
+          </div>
+        </article>
       </section>
 
       <section className="worldFeatures" id="jak-to-funguje">
@@ -477,20 +494,20 @@ export default function Home() {
 
       </section>
 
-      {publicThanks.length > 0 && <section className="publicThanksSection" id="podekovani">
+      <section className="publicThanksSection" id="pribehy-komunity">
         <div className="trustHeading">
           <span className="eyebrow">SKUTEČNÁ SLOVA OD ČLENŮ</span>
-          <h2>Poděkování, která potěší.</h2>
+          <h2>Příběhy a poděkování, která potěší.</h2>
           <p>Zobrazujeme jen poděkování, u kterých autor výslovně souhlasil se zveřejněním.</p>
         </div>
-        <div className="publicThanksGrid">
+        {publicThanks.length > 0 ? <div className="publicThanksGrid">
           {publicThanks.map(item => <article key={item.id}>
             <strong aria-label={`Hodnocení ${item.rating} z 5`}>{"★".repeat(item.rating)}{"☆".repeat(5 - item.rating)}</strong>
             <p>{item.comment}</p>
             <small>Člen DOBROKRUHU · {new Date(item.created_at).toLocaleDateString("cs-CZ")}</small>
           </article>)}
-        </div>
-      </section>}
+        </div> : <p className="storiesEmpty">První příběhy a poděkování členů zde brzy najdete. Zveřejňujeme pouze skutečná slova se souhlasem jejich autorů.</p>}
+      </section>
 
       <section className="safety" id="bezpeci">
         <div><span className="eyebrow">DŮSTOJNOST A BEZPEČÍ</span><h2>Pomáhejme s respektem.</h2><p>Do veřejných příspěvků nepatří telefonní čísla, adresy, e-maily, rodná čísla ani citlivé zdravotní informace. Nesdílejte přihlašovací údaje ani neposílejte peníze neznámým lidem.</p></div>
