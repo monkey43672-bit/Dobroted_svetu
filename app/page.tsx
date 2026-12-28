@@ -183,9 +183,9 @@ export default function Home() {
           setAuthOpen(false);
           setAuthPassword("");
           setAuthNotice("");
-          alert("Účet je vytvořen. Vítejte v DOBROKRUHU!");
+          alert("Účet je vytvořen. Vítejte v DOBROKRUCHU!");
         } else {
-          setAuthNotice("Registrace je téměř hotová. Otevřete e-mail od DOBROKRUHU a potvrďte svůj účet. Pokud zprávu nevidíte, zkontrolujte také spam.");
+          setAuthNotice("Registrace je téměř hotová. Otevřete e-mail od DOBROKRUCHU a potvrďte svůj účet. Pokud zprávu nevidíte, zkontrolujte také spam.");
           setAuthPassword("");
           setAuthMode("signin");
         }
@@ -442,7 +442,7 @@ export default function Home() {
       </section>
 
       <section className="worldFeatures" id="jak-to-funguje">
-        <div className="worldFeaturesHeading"><span className="worldEyebrow">DOBRO ROSTE SPOLEČNĚ</span><h2>Jak DOBROKRUH spojuje lidi</h2><p>Každý může nabídnout pomoc, požádat o ni a být součástí komunity.</p></div>
+        <div className="worldFeaturesHeading"><span className="worldEyebrow">DOBRO ROSTE SPOLEČNĚ</span><h2>Jak DOBROKRUCH spojuje lidi</h2><p>Každý může nabídnout pomoc, požádat o ni a být součástí komunity.</p></div>
         <div className="worldFeatureGrid">
           <article><div className="featureVisual featurePeople">🤝</div><div><span>01</span><h3>Celosvětová dostupnost</h3><p>Čeština a angličtina od začátku, další jazyky postupně. Každý si vybere svou zemi a oblast.</p></div></article>
           <article><div className="featureVisual featureMap">🌍</div><div><span>02</span><h3>Pomoc blízko i daleko</h3><p>Možnost nabídnout pomoc lidem ve svém okolí i propojit se s komunitou v jiné zemi.</p></div></article>
@@ -458,7 +458,7 @@ export default function Home() {
             <div>
               <span className="worldEyebrow">OTEVŘENOST A DŮVĚRA</span>
               <h2>Přehled využitých prostředků</h2>
-              <p>Veřejný přehled peněz použitých na rozvoj DOBROKRUHU a podporu lidí a dobročinných projektů.</p>
+              <p>Veřejný přehled peněz použitých na rozvoj DOBROKRUCHU a podporu lidí a dobročinných projektů.</p>
             </div>
           </div>
           <div className="fundsTableWrap">
@@ -476,17 +476,17 @@ export default function Home() {
           <div className="supportHeart" aria-hidden="true">💚</div>
           <div className="supportCopy">
             <span className="worldEyebrow">POMÁHEJME DOBRU RŮST</span>
-            <h2>Podpořit DOBROKRUH</h2>
+            <h2>Podpořit DOBROKRUCH</h2>
             <p>Pomozte nám rozvíjet platformu, která propojuje lidi a dobročinné projekty. Vaše podpora nám pomůže zlepšovat web a vytvářet více příležitostí k vzájemné pomoci.</p>
-            <a className="supportButton" href="/kontakt">Chci podpořit DOBROKRUH <span>→</span></a>
+            <a className="supportButton" href="/kontakt">Chci podpořit DOBROKRUCH <span>→</span></a>
             <small>Možnost finančních příspěvků zveřejníme, jakmile bude připraven bezpečný a právně ověřený způsob podpory.</small>
           </div>
         </div>
       </div>
       </section>
       <section className="homeHelpExpenses" aria-label="Přehled poskytnuté pomoci">
-        <div className="homeHelpExpensesHeading"><span>💚</span><div><h2>Přehled naší pomoci (výdaje)</h2><p>Zde najdete přehled vybraných podpor, které DOBROKRUH poskytl.</p></div></div>
-        <div className="homeHelpExpensesBody"><span>♡</span><strong>Zatím nebyly zveřejněny žádné poskytnuté příspěvky.</strong><p>Až DOBROKRUH poskytne podporu, zobrazíme zde příjemce, účel, datum a částku.</p></div>
+        <div className="homeHelpExpensesHeading"><span>💚</span><div><h2>Přehled naší pomoci (výdaje)</h2><p>Zde najdete přehled vybraných podpor, které DOBROKRUCH poskytl.</p></div></div>
+        <div className="homeHelpExpensesBody"><span>♡</span><strong>Zatím nebyly zveřejněny žádné poskytnuté příspěvky.</strong><p>Až DOBROKRUCH poskytne podporu, zobrazíme zde příjemce, účel, datum a částku.</p></div>
       </section>
       <section className="charitySection" id="charita">
         <div className="charityInner">
@@ -509,7 +509,7 @@ export default function Home() {
               <a className="charitySecondaryLink" href="#charityGrid">Prohlédnout oblasti pomoci <span>→</span></a>
             </article>
           </div>
-          <p className="charityMission">Na DOBROKRUHU má místo každý, kdo potřebuje pomoc – dítě, rodič, senior, člověk v nouzi i opuštěné zvíře. Dobro nezná hranice.</p>
+          <p className="charityMission">Na DOBROKRUCHU má místo každý, kdo potřebuje pomoc – dítě, rodič, senior, člověk v nouzi i opuštěné zvíře. Dobro nezná hranice.</p>
           <div className="charityGrid" id="charityGrid">
             <article><div className="charityIcon">🧸</div><h3>Pomoc nemocným dětem</h3><p>Podpora dětí s vážnými nemocemi, jejich rodin a dětských oddělení nemocnic.</p></article>
             <article><div className="charityIcon">🏠</div><h3>Pomoc dětem bez bezpečného domova</h3><p>Podpora dětí v nouzi, bezpečné zázemí, oblečení, školní potřeby a důstojné podmínky pro život.</p></article>
@@ -547,7 +547,7 @@ export default function Home() {
           </form>}
           {charityNotice && <p className="charityFormNotice" role="status">{charityNotice}</p>}
           {charityProjects.length > 0 && <div className="approvedCharityProjects"><h3>Schválené dobročinné projekty</h3><div className="charityGrid">{charityProjects.map(project => <article key={project.id}><div className="charityIcon">💚</div><h3>{project.title}</h3><p><strong>{project.category}</strong>{project.location ? " · " + project.location : ""}</p><p>{project.description}</p><small>Představil/a: {project.contact_name}</small>{project.website_url && <a href={project.website_url} target="_blank" rel="noopener noreferrer">Web projektu →</a>}</article>)}</div></div>}
-          <p className="charityNote">Návrhy projektů posílej e-mailem. Před případným zveřejněním proběhne kontrola administrátorem. Tato sekce zatím nepřijímá finanční dary ani nezprostředkovává platby. DOBROKRUH není automaticky garantem činnosti uvedených organizací.</p>
+          <p className="charityNote">Návrhy projektů posílej e-mailem. Před případným zveřejněním proběhne kontrola administrátorem. Tato sekce zatím nepřijímá finanční dary ani nezprostředkovává platby. DOBROKRUCH není automaticky garantem činnosti uvedených organizací.</p>
         </div>
       </section>
 
@@ -572,7 +572,7 @@ export default function Home() {
           <div className="sampleHeading">
             <span className="eyebrow">JAK TO MŮŽE VYPADAT</span>
             <h2 id="samplePostsTitle">Ukázky nabídek a žádostí</h2>
-            <p>Následující příklady ukazují, jak mohou příspěvky na DOBROKRUHU vypadat. Nejde o skutečné osoby ani aktuální nabídky či žádosti.</p>
+            <p>Následující příklady ukazují, jak mohou příspěvky na DOBROKRUCHU vypadat. Nejde o skutečné osoby ani aktuální nabídky či žádosti.</p>
           </div>
           <div className="postGrid sampleGrid">
             {samplePosts.map((post, index) => (
@@ -604,7 +604,7 @@ export default function Home() {
             <strong aria-label={`Hodnocení ${item.rating} z 5`}>{"★".repeat(item.rating)}{"☆".repeat(5 - item.rating)}</strong>
             <p>{item.comment}</p>
             {item.image_url && <img src={item.image_url} alt="Fotografie přiložená k poděkování" loading="lazy" />}
-            <small>Člen DOBROKRUHU · {new Date(item.created_at).toLocaleDateString("cs-CZ")}</small>
+            <small>Člen DOBROKRUCHU · {new Date(item.created_at).toLocaleDateString("cs-CZ")}</small>
           </article>)}
         </div> : <p className="storiesEmpty">První příběhy a poděkování členů zde brzy najdete. Zveřejňujeme pouze skutečná slova se souhlasem jejich autorů.</p>}
       </section>
@@ -617,7 +617,7 @@ export default function Home() {
       <section className="trustSection" id="duvera">
         <div className="trustHeading">
           <span className="eyebrow">OTEVŘENĚ A FÉROVĚ</span>
-          <h2>Proč věřit DOBROKRUHU?</h2>
+          <h2>Proč věřit DOBROKRUCHU?</h2>
           <p>Důvěra se nedá vynutit. Budujeme ji poctivým přístupem, jasnými pravidly a respektem ke každému člověku.</p>
         </div>
         <div className="trustGrid">
@@ -626,7 +626,7 @@ export default function Home() {
           <article><span>🤝</span><h3>Pomoc je dobrovolná</h3><p>Nikdo vás nesmí nutit k předání peněz, osobních údajů ani k setkání. Vždy se rozhodujte svobodně a s rozvahou.</p></article>
           <article><span>💜</span><h3>Bez falešných příběhů</h3><p>Nepředstíráme skutečná poděkování ani úspěšnou pomoc. Opravdové příběhy zveřejníme jen se souhlasem jejich autorů.</p></article>
         </div>
-        <p className="trustNote"><strong>Důležité:</strong> DOBROKRUH propojuje lidi, ale nemůže zaručit totožnost ani jednání každého uživatele. Před předáním věcí, peněz nebo osobních údajů si vše bezpečně ověřte.</p>
+        <p className="trustNote"><strong>Důležité:</strong> DOBROKRUCH propojuje lidi, ale nemůže zaručit totožnost ani jednání každého uživatele. Před předáním věcí, peněz nebo osobních údajů si vše bezpečně ověřte.</p>
       </section>
 
       <footer><div className="footerLinks"><a href="/pravidla">Pravidla komunity</a><a href="/kontakt">Kontakt</a><a href="#o-nas">O nás</a></div><a className="brand" href="#"><span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span></a><p>Protože nikdo by na své problémy neměl být sám. ❤️</p></footer>
@@ -679,7 +679,7 @@ export default function Home() {
       {authOpen && <div className="modalBackdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setAuthOpen(false); }}>
         <section className="modal authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
           <button className="close" onClick={() => setAuthOpen(false)} aria-label="Zavřít">×</button>
-          <span className="eyebrow">VÍTEJTE V DOBROKRUHU</span>
+          <span className="eyebrow">VÍTEJTE V DOBROKRUCHU</span>
           <h2 id="authTitle">{settingNewPassword ? "Nastavit nové heslo" : resetMode ? "Obnova hesla" : authMode === "signup" ? "Vytvořit účet" : "Přihlášení"}</h2>
           <p className="formWarning">{settingNewPassword ? "Zvolte nové heslo, které budete používat při přihlašování." : resetMode ? "Zadejte e-mail, na který vám pošleme odkaz pro nastavení nového hesla." : authMode === "signup" ? "Stačí e-mail a heslo. Po registraci vám pošleme potvrzovací zprávu." : "Přihlaste se e-mailem a heslem."}</p>
           <form onSubmit={handleAuth}>
