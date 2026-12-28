@@ -66,6 +66,18 @@ export default function MessagesPage() {
 
   const selected = useMemo(() => conversations.find(item => item.id === selectedId) ?? null, [conversations, selectedId]);
 
+  useEffect(() => {
+    let active = true;
+    async function checkExistingReview() {
+      if (!supabase || !user || !selected) { setReviewed(false); return; }
+      const { data } = await supabase.from("reviews").select("id")
+        .eq("post_id", selected.post_id).eq("reviewer_id", user.id).maybeSingle();
+      if (active) setReviewed(Boolean(data));
+    }
+    void checkExistingReview();
+    return () => { active = false; };
+  }, [selectedId, user?.id]);
+
   async function sendMessage(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const body = draft.trim();
