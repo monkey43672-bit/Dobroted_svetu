@@ -467,8 +467,8 @@ export default function Home() {
       <section className="aboutSection" id="o-nas">
         <span className="eyebrow">NÁŠ SMYSL</span>
         <h2>O DOBROKRUHU</h2>
-        <p>DOBROKRUH vznikl z jednoduché myšlenky: lidé si mohou navzájem pomáhat a i malá laskavost může někomu ulehčit den. Vytváříme prostor, kde lze nabídnout pomoc, požádat o ni a bezpečněji se domluvit.</p>
-        <p>Nejsme charitativní organizace ani záruka finanční pomoci. Jsme komunitní platforma, která propojuje lidi. Důvěru chceme získávat otevřeností, kontrolou příspěvků a respektem k soukromí.</p>
+        <p>DOBROKRUH vznikl z jednoduché myšlenky: lidé si mohou navzájem pomáhat a i malá laskavost může někomu ulehčit život ❤️ Vytváříme prostor, kde lze nabídnout pomoc, požádat o ni a bezpečněji se domluvit.</p>
+        <p>Jsme komunitní platforma, která propojuje lidi. Důvěru chceme získávat otevřeností, kontrolou příspěvků a respektem k soukromí.</p>
         <div className="aboutLinks"><a href="/pravidla">Pravidla komunity →</a><a href="/kontakt">Kontakt a pomoc →</a></div>
       </section>
 
