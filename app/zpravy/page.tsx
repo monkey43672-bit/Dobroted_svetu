@@ -27,7 +27,7 @@ export default function MessagesPage() {
   const [notice, setNotice] = useState("");
   const [rating, setRating] = useState("5");
   const [review, setReview] = useState("");
-  const [publicConsent, setPublicConsent] = useState(false);
+  const [thanksDestination, setThanksDestination] = useState<"public" | "private">("private");
   const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewed, setReviewed] = useState(false);
 
@@ -96,17 +96,39 @@ export default function MessagesPage() {
     event.preventDefault();
     if (!supabase || !user || !selected || reviewBusy) return;
     setReviewBusy(true); setNotice("");
+    const message = review.trim();
+    if (!message) { setReviewBusy(false); setNotice("Napište prosím krátké poděkování."); return; }
     const { error } = await supabase.from("reviews").insert({
       post_id: selected.post_id,
       reviewer_id: user.id,
       reviewee_id: selected.otherUserId,
       rating: Number(rating),
-      comment: review.trim() || null,
-      public_visible: Boolean(publicConsent && review.trim()),
+      comment: thanksDestination === "public" ? message : null,
+      public_visible: thanksDestination === "public",
     });
+    if (error) {
+      setReviewBusy(false);
+      setNotice("Poděkování se nepodařilo uložit. Každého účastníka lze za jeden příspěvek ohodnotit pouze jednou. " + error.message);
+      return;
+    }
+    if (thanksDestination === "private") {
+      const { error: messageError } = await supabase.from("messages").insert({
+        conversation_id: selected.id,
+        sender_id: user.id,
+        body: "💚 Poděkování za pomoc\n" + message,
+      });
+      if (messageError) {
+        setReviewBusy(false);
+        setNotice("Hodnocení se uložilo, ale soukromou zprávu se nepodařilo odeslat: " + messageError.message);
+        return;
+      }
+    }
     setReviewBusy(false);
-    if (error) setNotice("Hodnocení se nepodařilo uložit. Každého účastníka lze za jeden příspěvek ohodnotit pouze jednou. " + error.message);
-    else { setReviewed(true); setReview(""); setPublicConsent(false); setNotice(publicConsent && review.trim() ? "Děkujeme! Vaše poděkování bylo uloženo a bude veřejně zobrazeno." : "Děkujeme za hodnocení!"); }
+    setReviewed(true);
+    setReview("");
+    setNotice(thanksDestination === "public"
+      ? "Děkujeme! Poděkování je zveřejněné v komunitě."
+      : "Děkujeme! Poděkování bylo odesláno přímo do soukromé zprávy.");
   }
 
   return (
@@ -138,9 +160,13 @@ export default function MessagesPage() {
                   {selected.messages.length > 0 && !reviewed && <form className="reviewComposer" onSubmit={submitReview}>
                     <h3>Poděkujte za vzájemnou pomoc</h3><p>Hodnocení je možné až po zahájení konverzace. Buďte laskaví a věcní.</p>
                     <label>Hodnocení<select value={rating} onChange={event => setRating(event.target.value)}>{[5,4,3,2,1].map(value => <option key={value} value={value}>{value} z 5 hvězdiček</option>)}</select></label>
-                    <label>Krátké poděkování (nepovinné)<textarea value={review} onChange={event => setReview(event.target.value)} maxLength={500} placeholder="Co se povedlo?" /></label>
-                    <label className="publicConsent"><input type="checkbox" checked={publicConsent} onChange={event => setPublicConsent(event.target.checked)} /> Souhlasím se zveřejněním tohoto poděkování na hlavní stránce. Zobrazí se bez mého jména.</label>
-                    <button className="accountButton" disabled={reviewBusy}>{reviewBusy ? "Ukládám…" : "Odeslat hodnocení"}</button>
+                    <fieldset className="thanksDestination">
+                      <legend>Kam chcete poděkování poslat?</legend>
+                      <label><input type="radio" name="thanksDestination" checked={thanksDestination === "public"} onChange={() => setThanksDestination("public")} /> <span><strong>Veřejně jako příspěvek</strong><small>Zobrazí se v komunitní sekci poděkování bez vašeho jména.</small></span></label>
+                      <label><input type="radio" name="thanksDestination" checked={thanksDestination === "private"} onChange={() => setThanksDestination("private")} /> <span><strong>Přímo do soukromé zprávy</strong><small>Poděkování uvidí pouze člověk, kterému píšete.</small></span></label>
+                    </fieldset>
+                    <label>Vaše poděkování<textarea value={review} onChange={event => setReview(event.target.value)} maxLength={500} required placeholder="Napište, za co chcete poděkovat…" /></label>
+                    <button className="accountButton" disabled={reviewBusy || !review.trim()}>{reviewBusy ? "Odesílám…" : thanksDestination === "public" ? "Zveřejnit poděkování" : "Odeslat do zprávy"}</button>
                   </form>}
                 </section>}
               </div>
