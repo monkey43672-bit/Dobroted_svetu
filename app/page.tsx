@@ -355,28 +355,35 @@ export default function Home() {
 
       </header>
 
-      <section className="hero">
-        <div className="heroText">
-          <span className="eyebrow">LIDÉ POMÁHAJÍ LIDEM</span>
-          <h1>Dobro začíná<br/><em>u každého z nás.</em></h1>
-          <p className="slogan">Protože nikdo by na své problémy neměl být sám. ❤️</p>
-          <p className="intro">Prostor, kde můžeme nabídnout pomoc, požádat o ni a potkat se na cestě, na které nikdo nemusí zůstat sám.</p>
-          <div className="heroActions">
-            <a className="primaryButton" href="#pomoc">Prohlédnout pomoc <span>→</span></a>
-            <a className="accountButton" href="/mapa">Mapa pomoci</a>
-            {user ? <><a className="accountButton" href="/profil">Můj profil</a><button className="accountButton" onClick={() => setShowForm(true)}>＋ Přidat příspěvek</button><button className="accountButton" onClick={handleSignOut}>Odhlásit</button></> : <><button className="accountButton" onClick={() => { setAuthMode("signin"); setAuthOpen(true); }}>Přihlásit se</button><button className="accountButton" onClick={() => { setAuthMode("signup"); setAuthOpen(true); }}>＋ Přidat příspěvek</button></>}
+      <section className="worldHero">
+        <div className="worldHeroInner">
+          <span className="worldEyebrow">A COMMUNITY WITHOUT BORDERS</span>
+          <div className="worldArtwork" aria-label="Ilustrace planety Země propojující lidi z celého světa" role="img">
+            <div className="worldOrbit worldOrbitOne"></div><div className="worldOrbit worldOrbitTwo"></div>
+            <div className="worldGlobe"><span className="continent continentOne"></span><span className="continent continentTwo"></span><span className="continent continentThree"></span><span className="globeShine"></span></div>
+            <span className="worldPerson personOne">🤝</span><span className="worldPerson personTwo">💚</span><span className="worldPerson personThree">🫶</span><span className="worldPerson personFour">🌱</span>
+            <span className="worldHeart heartOne">♥</span><span className="worldHeart heartTwo">♥</span><span className="worldHeart heartThree">♥</span>
           </div>
-        </div>
-        <div className="heroArt" aria-hidden="true">
-          <div className="sun"></div><div className="circle circleOne"></div><div className="circle circleTwo"></div>
-          <div className="hands">♡</div><div className="artCaption">Každý může pomoci.<br/>Každý může pomoc potřebovat.</div>
+          <h1>DOBROKRUH</h1>
+          <p className="worldTagline">Pomoc nezná hranice.</p>
+          <p className="worldSubline">Helping people. Connecting the world.</p>
+          <p className="worldIntro">Místo, kde se lidé z různých koutů světa mohou spojit, nabídnout pomoc nebo o ni požádat. Protože lidskost mluví všemi jazyky.</p>
+          <div className="worldActions">
+            <a className="worldPrimary" href="#pomoc">Objevit pomoc <span>→</span></a>
+            <a className="worldSecondary" href="#jak-to-funguje">Jak to funguje</a>
+          </div>
+          <div className="worldLanguages"><span>ČEŠTINA</span><i></i><span>ENGLISH</span><small>DALŠÍ JAZYKY POSTUPNĚ</small></div>
         </div>
       </section>
 
-      <section className="values" id="jak-to-funguje">
-        <div><span>01</span><h3>Všichni jsme si rovni</h3><p>Nikdo není navždy jen dárce nebo příjemce. Role se mohou kdykoli obrátit.</p></div>
-        <div><span>02</span><h3>Pomoc bez předsudků</h3><p>Respektujeme důstojnost každého člověka a jeho vlastní životní příběh.</p></div>
-        <div><span>03</span><h3>Společně a bezpečně</h3><p>Budujeme prostor založený na ohleduplnosti, důvěře a jasných pravidlech.</p></div>
+      <section className="worldFeatures" id="jak-to-funguje">
+        <div className="worldFeaturesHeading"><span className="worldEyebrow">JEDNA PLANETA. SPOUSTA DOBRA.</span><h2>Jak bych projekt rozvíjel</h2><p>Od prvního dne myslíme na komunitu, která nezná hranice.</p></div>
+        <div className="worldFeatureGrid">
+          <article><div className="featureVisual featurePeople">🤝</div><div><span>01</span><h3>Celosvětová dostupnost</h3><p>Čeština a angličtina od začátku, další jazyky postupně. Každý si vybere svou zemi a oblast.</p></div></article>
+          <article><div className="featureVisual featureMap">🌍</div><div><span>02</span><h3>Pomoc blízko i daleko</h3><p>Možnost nabídnout pomoc lidem ve svém okolí i propojit se s komunitou v jiné zemi.</p></div></article>
+          <article><div className="featureVisual featureConnect">💞</div><div><span>03</span><h3>Jedna společná komunita</h3><p>Lidé mohou sdílet své nabídky a žádosti, poznávat se a vzájemně si pomáhat.</p></div></article>
+          <article><div className="featureVisual featureSafe">🛡️</div><div><span>04</span><h3>Důvěra a bezpečí</h3><p>Jasná pravidla, ochrana soukromí a možnost nahlásit obsah, který není v pořádku.</p></div></article>
+        </div>
       </section>
 
       <section className="postsSection" id="pomoc">
