@@ -407,6 +407,19 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="kindnessTreeSection" id="strom-laskavosti">
+        <div className="kindnessTreeCopy">
+          <span className="worldEyebrow">MALÉ SKUTKY. VELKÉ SRDCE.</span>
+          <h2>Strom laskavosti</h2>
+          <p>Každá nabídnutá pomoc může být malým semínkem něčeho velkého. Přidej se ke komunitě, která věří, že i drobná laskavost dokáže změnit něčí den — někdy i celý život.</p>
+          <a className="kindnessTreeButton" href="#pomoc">Přidat dobrý skutek <span>→</span></a>
+          <small>Začni jednoduše: nabídni svůj čas, zkušenost nebo praktickou pomoc.</small>
+        </div>
+        <div className="kindnessTreeArt">
+          <img src="/images/strom-laskavosti.svg" alt="Ilustrace Stromu laskavosti se srdíčky v koruně a lidmi, kteří se drží za ruce." />
+        </div>
+      </section>
+
       <section className="postsSection" id="pomoc">
         <div className="sectionHeading"><div><span className="eyebrow">PROPOJME SE</span><h2>Pomoc má mnoho podob.</h2><p>Někdy stačí čas, naslouchání nebo drobná praktická pomoc.</p></div><button className="primaryButton" onClick={() => setShowForm(true)}>＋ Vytvořit příspěvek</button></div>
         <div className="filters">
