@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { setRememberSession, supabase } from "@/lib/supabase";
 import type { User } from "@supabase/supabase-js";
 
-type PublicThankYou = { id: string; rating: number; comment: string | null; created_at: string };
+type PublicThankYou = { id: string; rating: number; comment: string | null; created_at: string; image_url?: string | null };
 
 type HelpPost = {
   id: string | number;
@@ -252,13 +252,13 @@ export default function Home() {
           .order("created_at", { ascending: false })
           .limit(6),
         supabase.from("public_thank_yous")
-          .select("id, message, created_at")
+          .select("id, message, image_url, created_at")
           .order("created_at", { ascending: false })
           .limit(6),
       ]);
       const combined: PublicThankYou[] = [
         ...((reviews ?? []) as PublicThankYou[]),
-        ...((standalone ?? []).map(item => ({ id: item.id, rating: 5, comment: item.message, created_at: item.created_at })) as PublicThankYou[]),
+        ...((standalone ?? []).map(item => ({ id: item.id, rating: 5, comment: item.message, image_url: item.image_url, created_at: item.created_at })) as PublicThankYou[]),
       ];
       setPublicThanks(combined.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 6));
     }
@@ -591,6 +591,7 @@ export default function Home() {
           {publicThanks.map(item => <article key={item.id}>
             <strong aria-label={`Hodnocení ${item.rating} z 5`}>{"★".repeat(item.rating)}{"☆".repeat(5 - item.rating)}</strong>
             <p>{item.comment}</p>
+            {item.image_url && <img src={item.image_url} alt="Fotografie přiložená k poděkování" loading="lazy" />}
             <small>Člen DOBROKRUHU · {new Date(item.created_at).toLocaleDateString("cs-CZ")}</small>
           </article>)}
         </div> : <p className="storiesEmpty">První příběhy a poděkování členů zde brzy najdete. Zveřejňujeme pouze skutečná slova se souhlasem jejich autorů.</p>}
