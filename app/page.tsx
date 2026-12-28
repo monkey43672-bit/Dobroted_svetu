@@ -468,7 +468,7 @@ export default function Home() {
               <div className="charityActionIcon">💚</div>
               <h3>Máš dobročinný projekt?</h3>
               <p>Představ nám ho a dej ostatním možnost dozvědět se o něm a zapojit se. Projekty mohou představit jednotlivci, iniciativy i organizace.</p>
-              <button type="button" onClick={() => { setCharityFormOpen(v => !v); setCharityNotice(""); }}>＋ Přidat dobročinný projekt <span>→</span></button>
+              <a href="/charita/pridat">＋ Přidat dobročinný projekt <span>→</span></a>
             </article>
             <article className="charityActionCard">
               <div className="charityActionIcon">🤝</div>
