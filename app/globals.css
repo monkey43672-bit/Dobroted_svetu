@@ -481,3 +481,156 @@ footer { background: linear-gradient(110deg, #06110b, #163d25 65%, #075e50); }
   .kindnessTreeCopy { text-align: center; }
   .kindnessTreeCopy p { margin-left: auto; margin-right: auto; }
 }
+
+
+/* Homepage visual refresh – inspired by the supplied DOBROKRUH concept */
+:root { --forest:#082b16; --leaf:#20a653; --lime:#d9f18b; }
+body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(116,181,70,.20), transparent 34%),
+    radial-gradient(ellipse at 92% 38%, rgba(63,143,69,.17), transparent 38%),
+    linear-gradient(160deg,#061b10,#0d351c 52%,#062313);
+  color:#f5f8ee;
+}
+.topbar {
+  position:sticky; top:0; z-index:30;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:13px clamp(18px,4vw,54px);
+  background:linear-gradient(100deg,#073b1d,#07572c 65%,#06452a);
+  border-bottom:1px solid rgba(220,255,194,.18);
+  box-shadow:0 8px 30px rgba(0,0,0,.18);
+}
+.topbar .brand,.topbar nav a { color:#f7fff5; }
+.topbar .brandMark { color:#fff; background:linear-gradient(140deg,#53d68c,#087b4c); box-shadow:0 0 0 3px #ffffff28; }
+.topbar nav { display:flex; align-items:center; gap:clamp(10px,2vw,26px); flex-wrap:wrap; }
+.topbar nav a { font-weight:700; font-size:13px; text-decoration:none; }
+.topbar nav a:hover { color:#d9f18b; }
+.worldHero {
+  min-height:0; padding:clamp(42px,6vw,80px) clamp(20px,5vw,70px);
+  text-align:left; color:#f9fff3;
+  background:
+    radial-gradient(ellipse at 18% 55%,rgba(103,173,69,.26),transparent 42%),
+    radial-gradient(ellipse at 80% 20%,rgba(177,220,112,.16),transparent 36%),
+    linear-gradient(125deg,#0b351b,#15572a 50%,#092a17);
+}
+.worldHero:before { width:680px;height:680px;left:20%;top:-180px;border-color:#b9e99c22; }
+.worldHero:after { width:900px;height:900px;left:18%;top:-240px;border-color:#b9e99c17; }
+.worldHeroInner {
+  max-width:1200px; display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);
+  grid-template-rows:auto auto auto auto auto auto;
+  align-items:center; column-gap:clamp(20px,4vw,64px);
+}
+.worldHeroInner>.worldEyebrow { grid-column:2;grid-row:1; color:#d5f18e; }
+.worldArtwork { grid-column:1;grid-row:1 / 7;width:100%;max-width:620px;height:clamp(300px,38vw,470px);margin:0 auto; }
+.worldGlobe { width:min(340px,58vw); background:radial-gradient(circle at 30% 25%,#e6ffe0 0,#a8df8c 22%,#4fae69 55%,#17613c 100%);box-shadow:inset -28px -24px 50px #002b1b99,0 0 70px #b3e77955,0 0 0 14px #d4f1a322; }
+.continent { background:#c1e78a; }
+.worldOrbit { border-color:#d6f4a45c; }
+.worldOrbitTwo { border-color:#fff1b644; }
+.worldPerson { background:#f6ffe9;color:#17633a;border:2px solid #d5efad; }
+.worldHeart { color:#ffe78b;text-shadow:0 0 18px #f4dc7b; }
+.worldHero h1 { grid-column:2;grid-row:2;text-align:left;color:#f5ffe9;font-size:clamp(42px,6vw,72px);letter-spacing:-2px;margin:6px 0 4px; }
+.worldTagline { grid-column:2;grid-row:3;text-align:left;color:#e3f6b6;font-size:clamp(25px,3.8vw,42px);font-family:Georgia,serif;font-style:italic; }
+.worldSubline { grid-column:2;grid-row:4;text-align:left;color:#d4e8d0; }
+.worldIntro { grid-column:2;grid-row:5;text-align:left;margin:16px 0 0;color:#e0edda;font-size:15px; }
+.worldActions { grid-column:2;grid-row:6;justify-content:flex-start;margin-top:22px; }
+.worldPrimary { background:linear-gradient(110deg,#b7e66b,#42c879);color:#10361d; }
+.worldSecondary { border-color:#d7f0b5aa;color:#f8ffed; }
+.worldLanguages { grid-column:2;grid-row:7;justify-content:flex-start;color:#e5f1d8; }
+.worldLanguages small { color:#c0d8b7; }
+.worldFeatures,.charitySection {
+  background:
+    radial-gradient(ellipse at 12% 25%,rgba(103,174,70,.17),transparent 40%),
+    linear-gradient(145deg,#0b351b,#0d421f 55%,#082b18);
+  border-color:#ffffff20;
+}
+.worldFeaturesHeading h2,.charityHeading h2 { color:#f5ffe9; }
+.worldFeaturesHeading>p,.charityHeading>p { color:#d2e6ce; }
+.worldFeatureGrid article,.charityGrid article {
+  background:linear-gradient(145deg,rgba(239,249,221,.97),rgba(221,242,202,.97));
+  border:1px solid #e6f4d5;color:#173c22;
+  box-shadow:0 12px 28px #001b0d35;
+}
+.worldFeatureGrid h3,.charityGrid h3 { color:#174326; }
+.worldFeatureGrid p,.charityGrid p { color:#47634b; }
+.featureVisual,.charityIcon { background:linear-gradient(145deg,#d9f2b5,#a9d77c); }
+.charityCallout { background:#174c2b;border-color:#8acb7844; }
+.charityCallout p,.charityNote { color:#d1e5c9; }
+.aboutSection {
+  position:relative;overflow:hidden;text-align:center;
+  padding:clamp(55px,7vw,88px) 24px;
+  background:
+    radial-gradient(ellipse at 10% 50%,rgba(115,179,73,.22),transparent 35%),
+    radial-gradient(ellipse at 90% 50%,rgba(115,179,73,.18),transparent 35%),
+    linear-gradient(145deg,#0a351b,#104523 55%,#082b17);
+  color:#f5ffe9;
+}
+.aboutSection h2 { color:#fff; font-size:clamp(32px,4.5vw,48px); }
+.aboutSection>p { max-width:760px;margin:14px auto;color:#e0edd9;line-height:1.85; }
+.aboutSection .eyebrow { color:#d6ef8d; }
+.aboutLinks a { color:#c6ed91; }
+.kindnessTreeSection {
+  display:grid;grid-template-columns:minmax(0,1.08fr) minmax(280px,.92fr);
+  align-items:center;gap:clamp(22px,4vw,58px);
+  max-width:1240px;margin:0 auto;padding:clamp(50px,7vw,86px) clamp(20px,4vw,48px);
+  background:transparent;color:#f7ffe9;
+}
+.kindnessTreeArt { grid-column:1;grid-row:1; }
+.kindnessTreeArt img { display:block;width:100%;height:auto;border-radius:28px;filter:drop-shadow(0 18px 34px rgba(0,0,0,.25)); }
+.kindnessTreeCopy { grid-column:2;grid-row:1; }
+.kindnessTreeCopy h2 { color:#e4f6a4;font-family:Georgia,serif;font-style:italic;font-weight:600; }
+.kindnessTreeCopy p,.kindnessTreeCopy small { color:#d9ead2; }
+.kindnessTreeButton { color:#12381d;background:linear-gradient(110deg,#d7ef8b,#8edb75);border:1px solid #e4f6a4; }
+.homeActionCards {
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+  max-width:1200px;margin:0 auto;padding:10px clamp(20px,4vw,48px) 68px;
+}
+.homeActionCards a {
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:9px;
+  min-height:205px;padding:22px 16px;border-radius:22px;
+  background:linear-gradient(145deg,#f8f6df,#e6f2d1);color:#173d22;
+  text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.22);
+  border:1px solid #fff9d8;transition:transform .2s ease,box-shadow .2s ease;
+}
+.homeActionCards a:hover { transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.3); }
+.homeActionCards a>span { font-size:38px;line-height:1.2; }
+.homeActionCards strong { font-size:17px; }
+.homeActionCards small { color:#536b4b;line-height:1.5; }
+.homeActionCards b { margin-top:auto;padding:9px 16px;border-radius:999px;background:#15964a;color:#fff;font-size:12px; }
+.postsSection,.publicThanksSection,.trustSection {
+  background:linear-gradient(145deg,#092d18,#104322 58%,#082a17);
+  color:#f6ffef;
+}
+.postsSection .sectionHeading h2,.sampleHeading h2,.trustHeading h2 { color:#fff; }
+.postsSection .sectionHeading p,.sampleHeading p,.trustHeading>p { color:#d1e3cc; }
+.postsSection .eyebrow,.sampleHeading .eyebrow,.trustHeading .eyebrow { color:#cce98b; }
+.sampleSection { border-color:#ffffff35; }
+.sampleDisclaimer { background:#183f25;border-color:#ffffff25;color:#d5e5ce; }
+.safety { background:linear-gradient(120deg,#1b5630,#104126);border-color:#b8e58b55; }
+.safety h2,.safety p { color:#f4ffe9; }
+footer { background:linear-gradient(110deg,#062615,#0b4a28 65%,#075c42);border-top:1px solid #d5edb533; }
+.footerLinks a { color:#d8f1ae; }
+@media(max-width:760px) {
+  .topbar { align-items:flex-start;gap:12px;flex-direction:column;padding:12px 18px; }
+  .topbar nav { width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:3px; }
+  .topbar nav a { white-space:nowrap;font-size:11px; }
+  .worldHero { padding:34px 20px 42px;text-align:center; }
+  .worldHeroInner { display:flex;flex-direction:column;gap:8px; }
+  .worldHeroInner>.worldEyebrow { order:0; }
+  .worldArtwork { order:1;height:260px;width:100%; }
+  .worldHero h1 { order:2;text-align:center;margin:0; }
+  .worldTagline { order:3;text-align:center;margin:0 0 4px; }
+  .worldSubline { order:4;text-align:center; }
+  .worldIntro { order:5;text-align:center;margin:10px auto 0; }
+  .worldActions { order:6;justify-content:center; }
+  .worldLanguages { order:7;justify-content:center; }
+  .kindnessTreeSection { grid-template-columns:1fr;text-align:center;gap:18px; }
+  .kindnessTreeArt,.kindnessTreeCopy { grid-column:1;grid-row:auto; }
+  .kindnessTreeArt { max-width:560px;margin:0 auto; }
+  .homeActionCards { grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:48px; }
+}
+@media(max-width:420px) {
+  .homeActionCards { gap:9px;padding-left:14px;padding-right:14px; }
+  .homeActionCards a { min-height:190px;padding:16px 10px; }
+  .homeActionCards strong { font-size:14px; }
+}
