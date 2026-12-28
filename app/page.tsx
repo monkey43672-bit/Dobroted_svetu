@@ -393,7 +393,7 @@ export default function Home() {
         <a className="brand" href="#" aria-label="DOBROKRUCH – úvod">
           <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
-        <nav><a href="#">Domů</a><a href="#pomoc">Pomoc</a><a href="#pomoc">Nabídky</a><a href="/clenove">Členové</a><a href="/profil">Můj profil</a><a href="#pribehy-komunity">Příběhy</a><a href="#mapa-dobrych-skutku">Mapa</a><a href="#strom-laskavosti">Strom laskavosti</a><a href="#charita">Charita</a></nav><a className="smallButton" href="#pomoc">＋ Přidat příspěvek</a>
+        <nav><a href="#">Domů</a><a href="#pomoc">Pomoc</a><a href="#pomoc">Nabídky</a><a href="/clenove">Členové</a><a href="/profil">Můj profil</a><a href="#pribehy-komunity">Příběhy</a><a href="#mapa-dobrych-skutku">Mapa</a><a href="#strom-laskavosti">Strom laskavosti</a><a href="#charita">Charita</a><a href="#podpora-dobrokruhu">Podpořit</a></nav><a className="smallButton" href="#pomoc">＋ Přidat příspěvek</a>
 
       </header>
 
@@ -431,6 +431,41 @@ export default function Home() {
             <a className="kindnessTreeButton" href="#pomoc" onClick={() => setType("offer")}>Nabídnout pomoc <span>→</span></a>
             <a className="kindnessTreeButton kindnessTreeDonate" href="#charita">Objevit dobročinné projekty <span>→</span></a>
           </div>
+        </div>
+      </section>
+
+      <section className="supportSection" id="podpora-dobrokruhu">
+        <div className="supportCard">
+          <div className="supportHeart" aria-hidden="true">💚</div>
+          <div className="supportCopy">
+            <span className="worldEyebrow">POMÁHEJME DOBRU RŮST</span>
+            <h2>Podpořit DOBROKRUH</h2>
+            <p>Pomozte nám rozvíjet platformu, která propojuje lidi a dobročinné projekty. Vaše podpora nám pomůže zlepšovat web a vytvářet více příležitostí k vzájemné pomoci.</p>
+            <a className="supportButton" href="/kontakt">Chci podpořit DOBROKRUH <span>→</span></a>
+            <small>Možnost finančních příspěvků zveřejníme, jakmile bude připraven bezpečný a právně ověřený způsob podpory.</small>
+          </div>
+        </div>
+      </section>
+
+      <section className="fundsSection" id="vyuzite-prostredky">
+        <div className="fundsPanel">
+          <div className="fundsHeading">
+            <span className="fundsIcon" aria-hidden="true">🌱</span>
+            <div>
+              <span className="worldEyebrow">OTEVŘENOST A DŮVĚRA</span>
+              <h2>Přehled využitých prostředků</h2>
+              <p>Veřejný přehled peněz použitých na rozvoj DOBROKRUHU a podporu lidí a dobročinných projektů.</p>
+            </div>
+          </div>
+          <div className="fundsTableWrap">
+            <div className="fundsTableHeader"><span>Datum</span><span>Příjemce / projekt</span><span>Účel podpory</span><span>Částka</span></div>
+            <div className="fundsEmpty">
+              <span aria-hidden="true">♡</span>
+              <strong>Zatím zde nejsou zveřejněné žádné výdaje.</strong>
+              <p>Jakmile bude podpora spuštěna a prostředky použity, najdete zde přehled jednotlivých výdajů.</p>
+            </div>
+          </div>
+          <p className="fundsPrivacy">Veřejně zobrazujeme pouze využití prostředků. Soukromé údaje dárců ani osobní bankovní údaje zde zveřejňovat nebudeme.</p>
         </div>
       </section>
 
