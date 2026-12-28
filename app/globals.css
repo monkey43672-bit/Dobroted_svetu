@@ -400,3 +400,84 @@ footer { background: linear-gradient(110deg, #06110b, #163d25 65%, #075e50); }
   .postsSection { padding-top: 58px; padding-bottom: 70px; }
   .aboutSection, .trustSection { padding-top: 58px; padding-bottom: 58px; }
 }
+
+
+/* Strom laskavosti */
+.kindnessTreeSection {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(58px, 8vw, 104px) 24px;
+  color: #f5ffe9;
+  background:
+    radial-gradient(ellipse at 24% 50%, rgba(107,177,71,.28), transparent 42%),
+    radial-gradient(ellipse at 82% 30%, rgba(39,112,65,.32), transparent 45%),
+    linear-gradient(135deg, #071b10 0%, #123b22 52%, #092316 100%);
+}
+.kindnessTreeSection::before,
+.kindnessTreeSection::after {
+  content: "✦";
+  position: absolute;
+  color: rgba(224,246,157,.35);
+  font-size: 34px;
+  pointer-events: none;
+}
+.kindnessTreeSection::before { top: 13%; left: 8%; }
+.kindnessTreeSection::after { right: 9%; bottom: 14%; }
+.kindnessTreeInner {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+.kindnessTreeArt { position: relative; min-width: 0; }
+.kindnessTreeArt svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; overflow: visible; }
+.kindnessGlow {
+  position: absolute;
+  width: 75%;
+  aspect-ratio: 1;
+  left: 12%;
+  top: 8%;
+  border-radius: 50%;
+  background: rgba(183,225,91,.22);
+  filter: blur(42px);
+}
+.kindnessTreeCopy { position: relative; z-index: 1; }
+.kindnessTreeCopy h2 {
+  margin: 12px 0 18px;
+  color: #f4f8d3;
+  font-size: clamp(34px, 4.5vw, 54px);
+  line-height: 1.08;
+  letter-spacing: -.04em;
+}
+.kindnessTreeCopy h2 span { color: #d7ed75; }
+.kindnessTreeCopy p {
+  max-width: 540px;
+  color: #d5e7d6;
+  font-size: clamp(16px, 1.7vw, 19px);
+  line-height: 1.8;
+}
+.kindnessTreeButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 15px 24px;
+  border: 1px solid rgba(220,244,131,.8);
+  border-radius: 999px;
+  color: #112d18;
+  background: linear-gradient(110deg, #d8ef81, #8bd77a);
+  font-weight: 750;
+  text-decoration: none;
+  box-shadow: 0 12px 34px rgba(0,0,0,.2);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.kindnessTreeButton:hover { transform: translateY(-2px); box-shadow: 0 16px 38px rgba(0,0,0,.28); }
+.kindnessTreeCopy small { display: block; margin-top: 20px; color: #b6d2b8; line-height: 1.6; }
+@media (max-width: 720px) {
+  .kindnessTreeInner { grid-template-columns: 1fr; gap: 12px; }
+  .kindnessTreeArt { width: min(100%, 480px); margin: 0 auto; }
+  .kindnessTreeCopy { text-align: center; }
+  .kindnessTreeCopy p { margin-left: auto; margin-right: auto; }
+}
