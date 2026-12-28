@@ -69,7 +69,7 @@ export default function MessagesPage() {
   useEffect(() => { void load(); }, [load]);
 
   useEffect(() => {
-    if (typeof window !== "undefined") setThanksMode(new URLSearchParams(window.location.search).get("poděkování") === "1");
+    if (typeof window !== "undefined") setThanksMode((new URLSearchParams(window.location.search).get("thanks") === "1" || new URLSearchParams(window.location.search).get("poděkování") === "1"));
   }, []);
 
   const selected = useMemo(() => conversations.find(item => item.id === selectedId) ?? null, [conversations, selectedId]);
