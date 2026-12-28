@@ -189,7 +189,7 @@ export default function ProfilePage() {
           <div className="profileNotice">
             <h2>Nejste přihlášeni</h2>
             <p>Pro zobrazení vašich příspěvků se nejprve přihlaste na hlavní stránce.</p>
-            <Link className="primaryButton" href="/">Přejít na přihlášení</Link>
+            <Link className="primaryButton" href="/?prihlaseni=1">Přihlásit se</Link>
           </div>
         ) : (
           <>
