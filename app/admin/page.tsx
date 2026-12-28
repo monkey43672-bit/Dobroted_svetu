@@ -119,7 +119,7 @@ export default function AdminPage() {
     </header>
     <section className="adminContent">
       <span className="eyebrow">SPRÁVA KOMUNITY</span>
-      <h1>Administrace</h1>
+      <h1>Administrace</h1><p><a className="accountButton" href="/admin/charita">❤️ Správa dobročinných projektů</a></p>
       <p className="adminIntro">Na jednom místě můžeš kontrolovat a spravovat všechny příspěvky.</p>
       {checking ? <p className="adminNotice">Ověřujeme přístup…</p> : !user || user.app_metadata?.role !== "admin" ? <div className="adminNotice"><strong>{notice}</strong><p>Administrace je dostupná pouze pověřenému správci.</p><a className="primaryButton" href="/">Zpět na web</a></div> : <>
         <section className="adminTraffic" aria-label="Návštěvnost webu">
