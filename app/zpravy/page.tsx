@@ -31,6 +31,8 @@ export default function MessagesPage() {
   const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewed, setReviewed] = useState(false);
   const [thanksMode, setThanksMode] = useState(false);
+  const [standaloneThanks, setStandaloneThanks] = useState("");
+  const [standaloneBusy, setStandaloneBusy] = useState(false);
 
   const load = useCallback(async () => {
     if (!supabase) { setNotice("Databáze není dostupná."); setLoading(false); return; }
@@ -97,6 +99,20 @@ export default function MessagesPage() {
     await load();
   }
 
+  async function submitStandaloneThanks(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase || !user || !standaloneThanks.trim() || standaloneBusy) return;
+    setStandaloneBusy(true); setNotice("");
+    const { error } = await supabase.from("public_thank_yous").insert({
+      user_id: user.id,
+      message: standaloneThanks.trim(),
+    });
+    setStandaloneBusy(false);
+    if (error) { setNotice("Poděkování se nepodařilo zveřejnit. " + error.message); return; }
+    setStandaloneThanks("");
+    setNotice("Děkujeme! Vaše poděkování je zveřejněné v komunitě.");
+  }
+
   async function submitReview(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase || !user || !selected || reviewBusy) return;
@@ -148,7 +164,7 @@ export default function MessagesPage() {
         {!user && !loading ? <div className="profileNotice"><h2>Přihlaste se</h2><p>Pro čtení a odesílání soukromých zpráv se přihlaste ke svému účtu.</p><Link className="primaryButton" href="/">Přejít na přihlášení</Link></div> : loading ? <p className="profileNotice">Načítáme konverzace…</p> : (
           <>
             {notice && <p className="profileNotice">{notice}</p>}
-            {conversations.length === 0 ? <div className="profileNotice"><h2>Zatím není koho vybrat</h2><p>Jakmile budete mít s někým zahájenou konverzaci, objeví se zde jeho jméno a budete mu moci vložit poděkování.</p></div> : (
+            {conversations.length === 0 ? <div className="profileNotice thanksStandalone"><h2>Vložit poděkování</h2><p>Chcete někomu nebo celé komunitě poděkovat? Poděkování můžete zveřejnit i bez výběru konkrétního člověka.</p><form className="reviewComposer" onSubmit={submitStandaloneThanks}><label>Vaše poděkování<textarea value={standaloneThanks} onChange={event => setStandaloneThanks(event.target.value)} maxLength={1000} required placeholder="Napište, za co chcete poděkovat…" /></label><button className="primaryButton" disabled={standaloneBusy || !standaloneThanks.trim()}>{standaloneBusy ? "Zveřejňuji…" : "💚 Vložit poděkování"}</button></form></div> : (
               <div className="messageLayout">
                 <aside className="messageList">
                   {conversations.map(item => <button key={item.id} className={selectedId === item.id ? "messageConversation selected" : "messageConversation"} onClick={() => { setSelectedId(item.id); setReviewed(false); }}>
