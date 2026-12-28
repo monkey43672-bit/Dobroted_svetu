@@ -33,6 +33,7 @@ export default function MessagesPage() {
   const [thanksMode, setThanksMode] = useState(false);
   const [standaloneThanks, setStandaloneThanks] = useState("");
   const [standaloneBusy, setStandaloneBusy] = useState(false);
+  const [standalonePhoto, setStandalonePhoto] = useState<File | null>(null);
 
   const load = useCallback(async () => {
     if (!supabase) { setNotice("Databáze není dostupná."); setLoading(false); return; }
@@ -103,14 +104,27 @@ export default function MessagesPage() {
     event.preventDefault();
     if (!supabase || !user || !standaloneThanks.trim() || standaloneBusy) return;
     setStandaloneBusy(true); setNotice("");
+    let imageUrl: string | null = null;
+    if (standalonePhoto) {
+      if (!["image/jpeg", "image/png", "image/webp"].includes(standalonePhoto.type) || standalonePhoto.size > 5 * 1024 * 1024) {
+        setStandaloneBusy(false); setNotice("Vyberte prosím JPG, PNG nebo WEBP fotografii do 5 MB."); return;
+      }
+      const ext = standalonePhoto.type === "image/png" ? "png" : standalonePhoto.type === "image/webp" ? "webp" : "jpg";
+      const path = user.id + "/" + crypto.randomUUID() + "." + ext;
+      const { error: uploadError } = await supabase.storage.from("public-thank-yous").upload(path, standalonePhoto, { contentType: standalonePhoto.type, upsert: false });
+      if (uploadError) { setStandaloneBusy(false); setNotice("Fotografii se nepodařilo nahrát: " + uploadError.message); return; }
+      imageUrl = supabase.storage.from("public-thank-yous").getPublicUrl(path).data.publicUrl;
+    }
     const { error } = await supabase.from("public_thank_yous").insert({
       user_id: user.id,
       message: standaloneThanks.trim(),
+      image_url: imageUrl,
     });
     setStandaloneBusy(false);
     if (error) { setNotice("Poděkování se nepodařilo zveřejnit. " + error.message); return; }
     setStandaloneThanks("");
-    setNotice("Děkujeme! Vaše poděkování je zveřejněné v komunitě.");
+    setStandalonePhoto(null);
+    setNotice("Děkujeme! Váš příspěvek s poděkováním je zveřejněný v komunitě.");
   }
 
   async function submitReview(event: React.FormEvent<HTMLFormElement>) {
@@ -160,8 +174,8 @@ export default function MessagesPage() {
       </header>
       <section className="profileContent">
         <span className="eyebrow">BEZPEČNÁ DOMLUVA</span>
-        <h1>Soukromé zprávy</h1>
-        {!user && !loading ? <div className="profileNotice"><h2>Přihlaste se</h2><p>Pro čtení a odesílání soukromých zpráv se přihlaste ke svému účtu.</p><Link className="primaryButton" href="/">Přejít na přihlášení</Link></div> : loading ? <p className="profileNotice">Načítáme konverzace…</p> : (
+        <h1>{thanksMode ? "Vložit poděkování" : "Soukromé zprávy"}</h1>
+        {!user && !loading ? <div className="profileNotice"><h2>Přihlaste se</h2><p>Pro čtení a odesílání soukromých zpráv se přihlaste ke svému účtu.</p><Link className="primaryButton" href="/">Přejít na přihlášení</Link></div> : loading ? <p className="profileNotice">Načítáme účet…</p> : thanksMode ? (\n          <form className="reviewComposer thanksStandalone" onSubmit={submitStandaloneThanks}>\n            <h2>Podělte se o radost a poděkujte komunitě</h2>\n            <p>Napište veřejné poděkování. Můžete přidat i fotografii.</p>\n            {notice && <p className="profileNotice">{notice}</p>}\n            <label>Text poděkování<textarea value={standaloneThanks} onChange={event => setStandaloneThanks(event.target.value)} maxLength={1000} required placeholder="Komu nebo za co chcete poděkovat?" /></label>\n            <label>Fotografie (nepovinné)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => setStandalonePhoto(event.target.files?.[0] ?? null)} /></label>\n            {standalonePhoto && <p>{standalonePhoto.name} · {(standalonePhoto.size / 1024 / 1024).toFixed(1)} MB</p>}\n            <button className="primaryButton" disabled={standaloneBusy || !standaloneThanks.trim()}>{standaloneBusy ? "Zveřejňuji…" : "💚 Vložit příspěvek s poděkováním"}</button>\n          </form>\n        ) : (
           <>
             {notice && <p className="profileNotice">{notice}</p>}
             {conversations.length === 0 ? <div className="profileNotice thanksStandalone"><h2>Vložit poděkování</h2><p>Chcete někomu nebo celé komunitě poděkovat? Poděkování můžete zveřejnit i bez výběru konkrétního člověka.</p><form className="reviewComposer" onSubmit={submitStandaloneThanks}><label>Vaše poděkování<textarea value={standaloneThanks} onChange={event => setStandaloneThanks(event.target.value)} maxLength={1000} required placeholder="Napište, za co chcete poděkovat…" /></label><button className="primaryButton" disabled={standaloneBusy || !standaloneThanks.trim()}>{standaloneBusy ? "Zveřejňuji…" : "💚 Vložit poděkování"}</button></form></div> : (
