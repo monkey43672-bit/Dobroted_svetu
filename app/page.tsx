@@ -418,6 +418,13 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="homeActionCards" aria-label="Rychlé možnosti pomoci">
+        <a href="#pomoc"><span>🤝</span><strong>Nabídněte pomoc</strong><small>Pomozte druhým – je to snadné.</small><b>Přidat nabídku →</b></a>
+        <a href="#pomoc"><span>❤️</span><strong>Požádejte o pomoc</strong><small>Neostýchejte se říct o pomoc.</small><b>Zadat žádost →</b></a>
+        <a href="/mapa"><span>🌍</span><strong>Mapa dobrých skutků</strong><small>Objevte pomoc ve svém okolí i ve světě.</small><b>Zobrazit mapu →</b></a>
+        <a href="#bezpeci"><span>🛡️</span><strong>Ověřená komunita</strong><small>Bezpečnější prostředí pro všechny.</small><b>Více o bezpečnosti →</b></a>
+      </section>
+
       <section className="kindnessTreeSection kindnessTreeBanner" id="strom-laskavosti">
         <div className="kindnessTreeArt">
           <img src="/images/strom-laskavosti.svg" alt="Strom laskavosti se srdíčky v koruně jako symbol vzájemné pomoci." />
@@ -434,21 +441,18 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="supportSection" id="podpora-dobrokruhu">
-        <div className="supportCard">
-          <div className="supportHeart" aria-hidden="true">💚</div>
-          <div className="supportCopy">
-            <span className="worldEyebrow">POMÁHEJME DOBRU RŮST</span>
-            <h2>Podpořit DOBROKRUH</h2>
-            <p>Pomozte nám rozvíjet platformu, která propojuje lidi a dobročinné projekty. Vaše podpora nám pomůže zlepšovat web a vytvářet více příležitostí k vzájemné pomoci.</p>
-            <a className="supportButton" href="/kontakt">Chci podpořit DOBROKRUH <span>→</span></a>
-            <small>Možnost finančních příspěvků zveřejníme, jakmile bude připraven bezpečný a právně ověřený způsob podpory.</small>
-          </div>
+      <section className="worldFeatures" id="jak-to-funguje">
+        <div className="worldFeaturesHeading"><span className="worldEyebrow">DOBRO ROSTE SPOLEČNĚ</span><h2>Jak DOBROKRUH spojuje lidi</h2><p>Každý může nabídnout pomoc, požádat o ni a být součástí komunity.</p></div>
+        <div className="worldFeatureGrid">
+          <article><div className="featureVisual featurePeople">🤝</div><div><span>01</span><h3>Celosvětová dostupnost</h3><p>Čeština a angličtina od začátku, další jazyky postupně. Každý si vybere svou zemi a oblast.</p></div></article>
+          <article><div className="featureVisual featureMap">🌍</div><div><span>02</span><h3>Pomoc blízko i daleko</h3><p>Možnost nabídnout pomoc lidem ve svém okolí i propojit se s komunitou v jiné zemi.</p></div></article>
+          <article><div className="featureVisual featureConnect">💞</div><div><span>03</span><h3>Jedna společná komunita</h3><p>Lidé mohou sdílet své nabídky a žádosti, poznávat se a vzájemně si pomáhat.</p></div></article>
+          <article><div className="featureVisual featureSafe">🛡️</div><div><span>04</span><h3>Důvěra a bezpečí</h3><p>Jasná pravidla, ochrana soukromí a možnost nahlásit obsah, který není v pořádku.</p></div></article>
         </div>
       </section>
 
-      <section className="fundsSection" id="vyuzite-prostredky">
-        <div className="fundsPanel">
+      <section className="homeOverviewGrid" aria-label="Podpora a transparentní přehled">
+        <div className="homeFundsCard"><div className="fundsPanel">
           <div className="fundsHeading">
             <span className="fundsIcon" aria-hidden="true">🌱</span>
             <div>
@@ -467,42 +471,23 @@ export default function Home() {
           </div>
           <p className="fundsPrivacy">Veřejně zobrazujeme pouze využití prostředků. Soukromé údaje dárců ani osobní bankovní údaje zde zveřejňovat nebudeme.</p>
         </div>
-      </section>
-
-      <section className="homeActionCards" aria-label="Rychlé možnosti pomoci">
-        <a href="#pomoc"><span>🤝</span><strong>Nabídněte pomoc</strong><small>Pomozte druhým – je to snadné.</small><b>Přidat nabídku →</b></a>
-        <a href="#pomoc"><span>❤️</span><strong>Požádejte o pomoc</strong><small>Neostýchejte se říct o pomoc.</small><b>Zadat žádost →</b></a>
-        <a href="/mapa"><span>🌍</span><strong>Mapa dobrých skutků</strong><small>Objevte pomoc ve svém okolí i ve světě.</small><b>Zobrazit mapu →</b></a>
-        <a href="#bezpeci"><span>🛡️</span><strong>Ověřená komunita</strong><small>Bezpečnější prostředí pro všechny.</small><b>Více o bezpečnosti →</b></a>
-      </section>
-
-      <section className="discoverSection" aria-label="Objevujte dobré skutky">
-        <article className="discoverCard discoverMap" id="mapa-dobrych-skutku">
-          <div className="discoverIcon">🌍</div><div className="discoverCopy">
-            <span className="worldEyebrow">DOBRO VŠUDE KOLEM NÁS</span><h2>Mapa dobrých skutků</h2>
-            <p>Objevte nabídky pomoci, propojte se s lidmi ve svém okolí a sledujte, jak se dobro šíří napříč světem.</p>
-            <a href="/mapa">Otevřít mapu pomoci <span>→</span></a>
+      </div>
+        <div className="homeSupportCard"><div className="supportCard">
+          <div className="supportHeart" aria-hidden="true">💚</div>
+          <div className="supportCopy">
+            <span className="worldEyebrow">POMÁHEJME DOBRU RŮST</span>
+            <h2>Podpořit DOBROKRUH</h2>
+            <p>Pomozte nám rozvíjet platformu, která propojuje lidi a dobročinné projekty. Vaše podpora nám pomůže zlepšovat web a vytvářet více příležitostí k vzájemné pomoci.</p>
+            <a className="supportButton" href="/kontakt">Chci podpořit DOBROKRUH <span>→</span></a>
+            <small>Možnost finančních příspěvků zveřejníme, jakmile bude připraven bezpečný a právně ověřený způsob podpory.</small>
           </div>
-        </article>
-        <article className="discoverCard discoverStories">
-          <div className="discoverIcon">💚</div><div className="discoverCopy">
-            <span className="worldEyebrow">SKUTEČNÉ LIDSKÉ OKAMŽIKY</span><h2>Příběhy, které spojují</h2>
-            <p>Malá pomoc může změnit celý den. Přečtěte si poděkování a zkušenosti členů komunity.</p>
-            <a href="#pribehy-komunity">Poznat příběhy komunity <span>→</span></a>
-          </div>
-        </article>
-      </section>
-
-      <section className="worldFeatures" id="jak-to-funguje">
-        <div className="worldFeaturesHeading"><span className="worldEyebrow">JEDNA PLANETA. SPOUSTA DOBRA.</span><h2>Jak bych projekt rozvíjel</h2><p>Od prvního dne myslíme na komunitu, která nezná hranice.</p></div>
-        <div className="worldFeatureGrid">
-          <article><div className="featureVisual featurePeople">🤝</div><div><span>01</span><h3>Celosvětová dostupnost</h3><p>Čeština a angličtina od začátku, další jazyky postupně. Každý si vybere svou zemi a oblast.</p></div></article>
-          <article><div className="featureVisual featureMap">🌍</div><div><span>02</span><h3>Pomoc blízko i daleko</h3><p>Možnost nabídnout pomoc lidem ve svém okolí i propojit se s komunitou v jiné zemi.</p></div></article>
-          <article><div className="featureVisual featureConnect">💞</div><div><span>03</span><h3>Jedna společná komunita</h3><p>Lidé mohou sdílet své nabídky a žádosti, poznávat se a vzájemně si pomáhat.</p></div></article>
-          <article><div className="featureVisual featureSafe">🛡️</div><div><span>04</span><h3>Důvěra a bezpečí</h3><p>Jasná pravidla, ochrana soukromí a možnost nahlásit obsah, který není v pořádku.</p></div></article>
         </div>
+      </div>
       </section>
-
+      <section className="homeHelpExpenses" aria-label="Přehled poskytnuté pomoci">
+        <div className="homeHelpExpensesHeading"><span>💚</span><div><h2>Přehled naší pomoci (výdaje)</h2><p>Zde najdete přehled vybraných podpor, které DOBROKRUH poskytl.</p></div></div>
+        <div className="homeHelpExpensesBody"><span>♡</span><strong>Zatím nebyly zveřejněny žádné poskytnuté příspěvky.</strong><p>Až DOBROKRUH poskytne podporu, zobrazíme zde příjemce, účel, datum a částku.</p></div>
+      </section>
       <section className="charitySection" id="charita">
         <div className="charityInner">
           <div className="charityHeading">
