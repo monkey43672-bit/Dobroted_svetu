@@ -213,7 +213,7 @@ export default function ProfilePage() {
             <div className="profileSectionTitle"><div><h2>Moje příspěvky</h2><p>Na jednom místě vidíte všechny své nabídky a žádosti.</p></div><Link className="primaryButton" href="/">＋ Přidat příspěvek</Link></div>
             {error && <p className="profileNotice profileError">Příspěvky se nepodařilo načíst: {error}</p>}
             <section className="profileNotifications">
-              <div className="profileSectionTitle"><div><h2>Poděkování za pomoc</h2><p>Pomoc druhých si zaslouží uznání. Vyberte konverzaci a pošlete osobní poděkování s hodnocením.</p></div><Link className="primaryButton" href="/zpravy">💚 Napsat poděkování</Link></div>
+              <div className="profileSectionTitle"><div><h2>Poděkování za pomoc</h2><p>Pomoc druhých si zaslouží uznání. Vyberte konverzaci a pošlete osobní poděkování s hodnocením.</p></div><Link className="primaryButton" href="/zpravy?poděkování=1">💚 Vložit poděkování</Link></div>
               <div className="profileSectionTitle"><div><h2>Poděkování od komunity</h2><p>{reviews.length ? `Průměrné hodnocení ${(reviews.reduce((sum, item) => sum + item.rating, 0) / reviews.length).toFixed(1)} z 5 · ${reviews.length} hodnocení` : "Až vám někdo poděkuje za pomoc, zobrazí se zde hodnocení."}</p></div></div>
               {reviews.length > 0 && <div className="reviewReceivedList">{reviews.map(item => <article key={item.id}><strong>{"★".repeat(item.rating)}{"☆".repeat(5 - item.rating)}</strong>{item.comment && <p>{item.comment}</p>}<small>{new Date(item.created_at).toLocaleDateString("cs-CZ")}</small></article>)}</div>}
             </section>
