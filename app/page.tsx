@@ -162,6 +162,7 @@ export default function Home() {
       }
 
       if (authMode === "signup") {
+        setRememberSession(rememberSession);
         const { data, error } = await supabase.auth.signUp({
           email,
           password: authPassword,
@@ -652,7 +653,7 @@ export default function Home() {
           <form onSubmit={handleAuth}>
             {!settingNewPassword && <label>E-mail<input type="email" required autoComplete="email" value={authEmail} onChange={e => setAuthEmail(e.target.value)} placeholder="vas@email.cz"/></label>}
             {!resetMode && <label>{settingNewPassword ? "Nové heslo" : "Heslo"}<input type="password" required minLength={authMode === "signup" || settingNewPassword ? 8 : undefined} autoComplete={authMode === "signup" || settingNewPassword ? "new-password" : "current-password"} value={authPassword} onChange={e => setAuthPassword(e.target.value)} placeholder={authMode === "signup" || settingNewPassword ? "Alespoň 8 znaků" : "Vaše heslo"}/></label>}
-            {!settingNewPassword && !resetMode && authMode === "signin" && <label className="authRemember"><input type="checkbox" checked={rememberSession} onChange={e => setRememberSessionChoice(e.target.checked)}/> <span>Zůstat přihlášený</span><small>{rememberSession ? "Přihlášení zůstane uložené i po zavření prohlížeče." : "Po zavření Safari se odhlásíte."}</small></label>}
+            {!settingNewPassword && !resetMode && <label className="authRemember"><input type="checkbox" checked={rememberSession} onChange={e => setRememberSessionChoice(e.target.checked)}/> <span>Zůstat přihlášený</span><small>{rememberSession ? "Zůstaneš přihlášený i po zavření prohlížeče." : "Po zavření prohlížeče se relace ukončí."}</small></label>}
             <button className="primaryButton submit" type="submit" disabled={authBusy}>{authBusy ? "Chvilku strpení…" : settingNewPassword ? "Uložit nové heslo" : resetMode ? "Poslat odkaz e-mailem" : authMode === "signup" ? "Vytvořit účet" : "Přihlásit se"}</button>
           </form>
           {authNotice && <p className="authNotice" role="status">{authNotice}</p>}
