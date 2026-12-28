@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
+import LanguageSwitcher from "../components/LanguageSwitcher";
 
 export const metadata: Metadata = {
   title: "DOBROKRUCH",
@@ -11,6 +12,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="cs">
       <body>
+        <LanguageSwitcher />
         {children}
         <Analytics />
       </body>
