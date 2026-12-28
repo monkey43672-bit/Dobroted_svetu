@@ -406,7 +406,7 @@ export default function Home() {
             <span className="worldPerson personOne">🤝</span><span className="worldPerson personTwo">💚</span><span className="worldPerson personThree">🫶</span><span className="worldPerson personFour">🌱</span>
             <span className="worldHeart heartOne">♥</span><span className="worldHeart heartTwo">♥</span><span className="worldHeart heartThree">♥</span>
           </div>
-          <h1>DOBROKRUH</h1>
+          <h1>DOBROKRUCH</h1>
           <p className="worldTagline">Pomoc nezná hranice.</p>
           <p className="worldSubline">Helping people. Connecting the world.</p>
           <p className="worldIntro">Místo, kde se lidé z různých koutů světa mohou spojit, nabídnout pomoc nebo o ni požádat. Protože lidskost mluví všemi jazyky.</p>
