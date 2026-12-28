@@ -785,3 +785,23 @@ footer .brand{color:#fff}footer small{color:#d4e8cc}
 .approvedCharityProjects article small{color:#b9c9bf;margin-top:12px}
 .approvedCharityProjects article>a{color:#d8ef81;margin-top:12px;font-size:12px}
 @media(max-width:560px){.charitySubmissionForm{grid-template-columns:1fr;padding:20px}.charitySubmissionForm label:nth-of-type(3){grid-column:auto}.charitySubmissionForm>button[type=submit],.charitySubmissionForm>small{grid-column:auto}}
+
+
+/* Dedicated charity project submission page */
+.charitySubmitPage{min-height:100vh;padding:54px 20px 80px;background:radial-gradient(circle at 50% 0%,#174b2b 0,#082d1a 52%,#061f14 100%);color:#f4fff5;display:flex;justify-content:center;align-items:flex-start}
+.charitySubmitCard{width:min(760px,100%);padding:clamp(22px,5vw,46px);border:1px solid #ffffff20;border-radius:26px;background:#10251bd9;box-shadow:0 24px 80px #0003}
+.charitySubmitBack{display:inline-block;color:#d8ef81;text-decoration:none;font-size:13px;font-weight:700;margin-bottom:28px}
+.charitySubmitCard h1{font-family:Manrope,sans-serif;font-size:clamp(30px,6vw,46px);line-height:1.12;margin:12px 0;color:#fff}
+.charitySubmitIntro{color:#c3d6c8;line-height:1.8;margin:0 0 26px}
+.charitySubmitForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.charitySubmitForm label{display:flex;flex-direction:column;gap:8px;color:#e8f4eb;font-size:13px;font-weight:700}
+.charitySubmitForm .wide{grid-column:1/-1}
+.charitySubmitForm input,.charitySubmitForm select,.charitySubmitForm textarea{width:100%;min-width:0;padding:14px;border:1px solid #ffffff30;border-radius:12px;background:#091b12;color:#fff;font:inherit;font-weight:400;font-size:15px}
+.charitySubmitForm input:focus,.charitySubmitForm select:focus,.charitySubmitForm textarea:focus{outline:2px solid #8bd77a;outline-offset:2px}
+.charitySubmitForm button{grid-column:1/-1;justify-self:start;padding:15px 23px;border:0;border-radius:999px;background:#20c86b;color:#082014;font-weight:900;font-size:15px;cursor:pointer}
+.charitySubmitForm button:disabled{opacity:.6;cursor:wait}
+.charitySubmitFoot{margin:20px 0 0;color:#a9c1b0;font-size:12px;line-height:1.7}
+.charitySubmitNotice{padding:14px 16px;border:1px solid #d5b56a66;border-radius:12px;background:#4b371b55;color:#ffe4a6;line-height:1.6}
+.charitySubmitNotice.success{border-color:#77d69b66;background:#174b2b;color:#d8ef81}
+.charitySubmitDone{display:inline-block;margin-top:20px;color:#d8ef81;font-weight:800;text-decoration:none}
+@media(max-width:560px){.charitySubmitPage{padding:20px 12px 50px}.charitySubmitCard{padding:22px 18px;border-radius:20px}.charitySubmitForm{grid-template-columns:1fr}.charitySubmitForm .wide,.charitySubmitForm button{grid-column:auto}.charitySubmitForm button{width:100%}}
