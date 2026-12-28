@@ -441,17 +441,27 @@ export default function Home() {
             <h2>Charita a dobročinné projekty</h2>
             <p>Prostor pro organizace, dobrovolníky a každého, kdo chce pomáhat. Dobro nezná hranice — a společně dokážeme víc.</p>
           </div>
-          <div className="charityGrid">
+          <div className="charityActions">
+            <article className="charityActionCard">
+              <div className="charityActionIcon">💚</div>
+              <h3>Máš dobročinný projekt?</h3>
+              <p>Představ nám ho a dej ostatním možnost dozvědět se o něm a zapojit se. Projekty mohou představit jednotlivci, iniciativy i organizace.</p>
+              <a href="mailto:dobrokruh@seznam.cz?subject=P%C5%99id%C3%A1n%C3%AD%20dobro%C4%8Dinn%C3%A9ho%20projektu&body=Dobr%C3%BD%20den%2C%0A%0Ar%C3%A1d%2Fa%20bych%20p%C5%99edstavil%2Fa%20dobro%C4%8Dinn%C3%BD%20projekt.%0A%0AN%C3%A1zev%20projektu%3A%0APopis%3A%0AM%C3%ADsto%3A%0AJak%20se%20mohou%20ostatn%C3%AD%20zapojit%3A%0A%0AD%C4%9Bkuji.">＋ Přidat dobročinný projekt <span>→</span></a>
+            </article>
+            <article className="charityActionCard">
+              <div className="charityActionIcon">🤝</div>
+              <h3>Chceš pomáhat?</h3>
+              <p>Prohlédni si oblasti, ve kterých můžeš pomoci, a zjisti, jak se zapojit do dobrých skutků.</p>
+              <a className="charitySecondaryLink" href="#charityGrid">Prohlédnout oblasti pomoci <span>→</span></a>
+            </article>
+          </div>
+          <div className="charityGrid" id="charityGrid">
             <article><div className="charityIcon">🤲</div><h3>Pomoc lidem</h3><p>Podpora rodin, seniorů, lidí bez domova a těch, kteří se ocitli v těžké životní situaci.</p></article>
             <article><div className="charityIcon">🐾</div><h3>Ochrana zvířat</h3><p>Útulky, záchranné stanice, dočasná péče a dobrovolnická pomoc zvířatům.</p></article>
             <article><div className="charityIcon">🌱</div><h3>Komunita a příroda</h3><p>Místní dobročinné iniciativy, ochrana přírody, vzdělávání a sousedská výpomoc.</p></article>
             <article><div className="charityIcon">🌍</div><h3>Humanitární pomoc</h3><p>Podpora komunit zasažených krizemi, přírodními katastrofami a mimořádnými událostmi.</p></article>
           </div>
-          <div className="charityCallout">
-            <div><strong>Reprezentujete neziskovou nebo dobročinnou organizaci?</strong><p>Ozvěte se nám. Připravujeme prostor pro představení organizací a jejich ověřených projektů.</p></div>
-            <a href="/kontakt">Kontaktovat DOBROKRUH <span>→</span></a>
-          </div>
-          <p className="charityNote">Organizace a projekty budou před zveřejněním ověřovány. Tato sekce zatím nepřijímá finanční dary ani nezprostředkovává platby. DOBROKRUH není automaticky garantem činnosti uvedených organizací.</p>
+          <p className="charityNote">Návrhy projektů posílej e-mailem. Před případným zveřejněním proběhne kontrola administrátorem. Tato sekce zatím nepřijímá finanční dary ani nezprostředkovává platby. DOBROKRUH není automaticky garantem činnosti uvedených organizací.</p>
         </div>
       </section>
 
