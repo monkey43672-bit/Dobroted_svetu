@@ -316,3 +316,87 @@ footer{background:linear-gradient(110deg,#24134f,#3c247c 65%,#087f80);color:#f5f
 .charityNote{max-width:900px;margin:18px auto 0;color:#84968b;font-size:10px;line-height:1.7;text-align:center}
 @media(max-width:850px){.charityGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.charitySection{padding:54px 5vw}.charityGrid{gap:10px}.charityGrid article{padding:16px 14px;min-height:0}.charityGrid h3{font-size:15px}.charityGrid p{font-size:11px}.charityCallout{padding:20px;align-items:flex-start;flex-direction:column}.charityCallout a{font-size:11px}}
+
+
+/* Celostránkový vizuál DOBROKRUHU – jednotné přírodní pozadí i ve spodní části */
+body {
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(52,126,79,.24), transparent 38%),
+    radial-gradient(ellipse at 88% 55%, rgba(31,111,91,.22), transparent 42%),
+    linear-gradient(160deg, #07120d 0%, #0c1b13 48%, #10251a 100%);
+  background-attachment: fixed;
+}
+main { background: transparent; }
+.worldHero {
+  background:
+    linear-gradient(180deg, rgba(5,12,8,.78), rgba(7,18,12,.84)),
+    radial-gradient(ellipse at 50% 40%, #285a39 0%, #0b1c12 62%, #050a07 100%);
+}
+.worldFeatures {
+  background:
+    linear-gradient(180deg, rgba(7,17,11,.88), rgba(9,24,15,.9)),
+    radial-gradient(ellipse at 20% 20%, #245537, transparent 55%);
+}
+.charitySection {
+  background:
+    linear-gradient(180deg, rgba(8,22,13,.9), rgba(12,30,18,.92)),
+    radial-gradient(ellipse at 80% 30%, #2b6740, transparent 55%);
+}
+.postsSection {
+  background:
+    linear-gradient(180deg, rgba(8,19,12,.94), rgba(12,29,18,.94)),
+    radial-gradient(ellipse at 15% 30%, #27583a, transparent 55%);
+  color: #f5faf5;
+}
+.sectionHeading h2, .postsSection .sampleHeading h2 { color: #fff; }
+.sectionHeading p, .postsSection .sampleHeading p, .demoNote,
+.postsSection .count, .postsSection .filters label { color: #c1d0c4; }
+.postsSection .filters { border-color: #ffffff2b; }
+.postsSection .filters select {
+  background: #f8fbf7;
+  border-color: #d7e5d8;
+}
+.postCard, .sampleCard {
+  background: rgba(248,251,247,.97);
+  border-color: rgba(205,226,207,.7);
+}
+.sampleLabel { background: #e8f3e8; color: #315d3b; }
+.sampleDisclaimer { background: #14291b; border-color: #ffffff24; color: #c1d0c4; }
+.sampleSection { border-color: #ffffff30; }
+.aboutSection {
+  background:
+    linear-gradient(145deg, rgba(10,27,17,.94), rgba(17,43,27,.94)),
+    radial-gradient(ellipse at 50% 0%, #39784a, transparent 65%);
+  color: #f5faf5;
+}
+.aboutSection h2 { color: #fff; }
+.aboutSection>p { color: #c2d0c5; }
+.aboutLinks a, .footerLinks a { color: #79e3a0; }
+.publicThanksSection {
+  background: linear-gradient(145deg, rgba(15,35,22,.96), rgba(9,23,15,.96));
+  color: #f5faf5;
+}
+.publicThanksSection .trustHeading h2 { color: #fff; }
+.publicThanksSection .trustHeading>p { color: #c1d0c4; }
+.publicThanksGrid article { background: #f8fbf7; border-color: #dce9dd; }
+.safety {
+  background: linear-gradient(120deg, rgba(25,57,36,.96), rgba(16,43,31,.96));
+  border-color: #ffffff2b;
+}
+.safety h2 { color: #fff; }
+.safety p { color: #d0dfd3; }
+.trustSection {
+  background:
+    linear-gradient(145deg, rgba(8,22,14,.96), rgba(17,43,27,.96)),
+    radial-gradient(ellipse at 80% 20%, #2d6540, transparent 60%);
+  color: #f5faf5;
+}
+.trustHeading h2 { color: #fff; }
+.trustHeading>p { color: #c1d0c4; }
+.trustGrid article { background: rgba(248,251,247,.97); border-color: #dce9dd; }
+.trustNote { background: #f8f3e7; }
+footer { background: linear-gradient(110deg, #06110b, #163d25 65%, #075e50); }
+@media (max-width: 600px) {
+  .postsSection { padding-top: 58px; padding-bottom: 70px; }
+  .aboutSection, .trustSection { padding-top: 58px; padding-bottom: 58px; }
+}
