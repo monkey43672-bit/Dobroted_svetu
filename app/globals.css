@@ -744,3 +744,10 @@ footer .brand{color:#fff}footer small{color:#d4e8cc}
 .discoverCopy>a{display:inline-flex;gap:12px;align-items:center;padding:11px 17px;border-radius:999px;background:#159447;color:#fff;text-decoration:none;font-weight:800;font-size:13px}
 .publicThanksSection{scroll-margin-top:24px}.storiesEmpty{max-width:760px;margin:20px auto 0;padding:24px;border:1px solid #ffffff30;border-radius:18px;background:#ffffff0b;color:#d9ead2;text-align:center;line-height:1.7}
 @media(max-width:760px){.discoverSection{grid-template-columns:1fr;padding:18px 16px 35px;gap:12px}.discoverCard{min-height:0;padding:22px 18px;gap:15px;border-radius:19px}.discoverIcon{flex-basis:58px;width:58px;height:58px;font-size:30px;border-radius:18px}.discoverCopy h2{font-size:21px}.discoverCopy p{font-size:13px}}
+
+
+.kindnessTreeActions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.kindnessTreeDonate { border-color: rgba(255,255,255,.55); background: linear-gradient(110deg, #fff, #dcebd8); }
+@media (max-width: 720px) {
+  .kindnessTreeActions { justify-content: center; }
+}
