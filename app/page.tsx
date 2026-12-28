@@ -393,7 +393,7 @@ export default function Home() {
         <a className="brand" href="#" aria-label="DOBROKRUCH – úvod">
           <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
-        <nav><a href="#">Domů</a><a href="#pomoc">Pomoc</a><a href="#pomoc">Nabídky</a><a href="/clenove">Členové</a><a href="/profil">Můj profil</a><a href="#pribehy-komunity">Příběhy</a><a href="#mapa-dobrych-skutku">Mapa</a><a href="#o-nas">O nás</a><a href="#charita">Charita</a></nav><a className="smallButton" href="#pomoc">＋ Přidat příspěvek</a>
+        <nav><a href="#">Domů</a><a href="#pomoc">Pomoc</a><a href="#pomoc">Nabídky</a><a href="/clenove">Členové</a><a href="/profil">Můj profil</a><a href="#pribehy-komunity">Příběhy</a><a href="#mapa-dobrych-skutku">Mapa</a><a href="#strom-laskavosti">Strom laskavosti</a><a href="#charita">Charita</a></nav><a className="smallButton" href="#pomoc">＋ Přidat příspěvek</a>
 
       </header>
 
@@ -418,27 +418,19 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="aboutSection" id="o-nas">
-        <span className="eyebrow">NÁŠ SMYSL</span>
-        <h2>O DOBROKRUHU</h2>
-        <p>DOBROKRUH vznikl z jednoduché myšlenky: lidé si mohou navzájem pomáhat a i malá laskavost může někomu ulehčit život ❤️ Vytváříme prostor, kde lze nabídnout pomoc, požádat o ni a bezpečněji se domluvit.</p>
-        <p>Jsme komunitní platforma, která propojuje lidi. Důvěru chceme získávat otevřeností, kontrolou příspěvků a respektem k soukromí.</p>
-        <div className="aboutLinks"><a href="/pravidla">Pravidla komunity →</a><a href="/kontakt">Kontakt a pomoc →</a></div>
-      </section>
-
-      <section className="kindnessTreeSection" id="strom-laskavosti">
+      <section className="kindnessTreeSection kindnessTreeBanner" id="strom-laskavosti">
+        <div className="kindnessTreeArt">
+          <img src="/images/strom-laskavosti.svg" alt="Strom laskavosti se srdíčky v koruně jako symbol vzájemné pomoci." />
+        </div>
         <div className="kindnessTreeCopy">
-          <span className="worldEyebrow">MALÉ SKUTKY. VELKÉ SRDCE.</span>
+          <span className="worldEyebrow">DOBRO ROSTE, KDYŽ HO SDÍLÍME</span>
           <h2>Strom laskavosti</h2>
-          <p>Každá nabídnutá pomoc může být malým semínkem něčeho velkého. Přidej se ke komunitě, která věří, že i drobná laskavost dokáže změnit něčí den — někdy i celý život.</p>
+          <p className="kindnessTreeSlogan">Spojuje srdce, přináší pomoc a rozvíjí dobro kolem nás.</p>
+          <p>Každá nabídnutá pomoc je semínkem něčeho krásného. Přidej se ke komunitě, kde se lidé podporují a dobro může růst blízko i daleko.</p>
           <div className="kindnessTreeActions">
             <a className="kindnessTreeButton" href="#pomoc" onClick={() => setType("offer")}>Nabídnout pomoc <span>→</span></a>
-            <a className="kindnessTreeButton kindnessTreeDonate" href="#charita">Přispět na dobrou věc <span>→</span></a>
+            <a className="kindnessTreeButton kindnessTreeDonate" href="#charita">Objevit dobročinné projekty <span>→</span></a>
           </div>
-          <small>Daruj svůj čas, zkušenosti nebo podpoř dobročinné projekty.</small>
-        </div>
-        <div className="kindnessTreeArt">
-          <img src="/images/strom-laskavosti.svg" alt="Ilustrace Stromu laskavosti se srdíčky v koruně a lidmi, kteří se drží za ruce." />
         </div>
       </section>
 
