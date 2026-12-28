@@ -915,3 +915,51 @@ footer .brand{color:#fff}footer small{color:#d4e8cc}
  .fundsTableHeader span:nth-child(4){text-align:right}
  .fundsEmpty{min-height:190px}
 }
+
+/* Jednostránkový přehled DOBROKRUHU */
+.homeOverviewGrid{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:18px;max-width:1280px;margin:0 auto;padding:18px clamp(14px,3vw,34px);
+  background:#e9f4d5;align-items:stretch
+}
+.homeFundsCard,.homeSupportCard{min-width:0}
+.homeFundsCard .fundsSection,.homeSupportCard .supportSection{height:100%;padding:0;background:transparent}
+.homeFundsCard .fundsPanel{height:100%;padding:clamp(20px,2.4vw,30px);border-radius:24px;box-shadow:0 8px 24px rgba(30,75,31,.08)}
+.homeFundsCard .fundsHeading{gap:14px;margin-bottom:16px}
+.homeFundsCard .fundsHeading h2{font-size:clamp(21px,2.4vw,29px)}
+.homeFundsCard .fundsHeading p{font-size:14px}
+.homeFundsCard .fundsTableHeader{grid-template-columns:.7fr 1.2fr 1.4fr .7fr;font-size:12px;padding:12px}
+.homeFundsCard .fundsEmpty{min-height:180px;padding:20px}
+.homeFundsCard .fundsPrivacy{font-size:12px}
+.homeSupportCard .supportCard{
+  height:100%;min-height:300px;grid-template-columns:1fr;align-content:center;
+  padding:clamp(24px,3vw,38px);border-radius:24px;
+  color:#fff;background:radial-gradient(circle at 85% 90%,rgba(75,190,103,.28),transparent 30%),linear-gradient(135deg,#07502c,#003c24);
+  box-shadow:0 8px 24px rgba(30,75,31,.13);position:relative;overflow:hidden
+}
+.homeSupportCard .supportHeart{display:none}
+.homeSupportCard .supportCopy h2{color:#fff;font-size:clamp(25px,3vw,36px)}
+.homeSupportCard .supportCopy p{color:#e2f1e4}
+.homeSupportCard .supportCopy .worldEyebrow{color:#9fe0a8}
+.homeSupportCard .supportCopy small{color:#d0e6d3}
+.homeSupportCard .supportButton{background:#1da354;color:#fff}
+.homeHelpExpenses{
+  max-width:1280px;margin:0 auto 24px;padding:clamp(20px,3vw,34px);
+  border-radius:26px;background:linear-gradient(135deg,#fbfbe9,#edf6dc);
+  color:#174329;box-shadow:0 8px 24px rgba(30,75,31,.08)
+}
+.homeHelpExpensesHeading{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.homeHelpExpensesHeading>span{font-size:42px}
+.homeHelpExpensesHeading h2{margin:0 0 5px;color:#164326;font-size:clamp(22px,2.5vw,30px)}
+.homeHelpExpensesHeading p{margin:0;color:#62775c}
+.homeHelpExpensesBody{min-height:160px;border:1px solid #dcebc9;border-radius:18px;background:#fffef5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.homeHelpExpensesBody>span{font-size:44px;color:#249451}
+.homeHelpExpensesBody strong{font-size:18px;color:#285438}
+.homeHelpExpensesBody p{max-width:650px;margin:8px 0 0;color:#687b63;line-height:1.55}
+@media(max-width:760px){
+ .homeOverviewGrid{grid-template-columns:1fr;gap:14px;padding:14px}
+ .homeFundsCard .fundsPanel{padding:18px 14px}
+ .homeSupportCard .supportCard{min-height:0;padding:26px 22px}
+ .homeHelpExpenses{margin:0 14px 20px;padding:20px 14px}
+ .homeHelpExpensesHeading h2{font-size:23px}
+}
