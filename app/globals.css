@@ -751,3 +751,15 @@ footer .brand{color:#fff}footer small{color:#d4e8cc}
 @media (max-width: 720px) {
   .kindnessTreeActions { justify-content: center; }
 }
+
+
+.charityActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0 0 20px}
+.charityActionCard{padding:25px;border:1px solid #3c865344;border-radius:20px;background:linear-gradient(145deg,#172b1e,#101a14);display:flex;flex-direction:column;align-items:flex-start}
+.charityActionIcon{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;background:#21442c;font-size:24px;margin-bottom:14px}
+.charityActionCard h3{font-family:Manrope,sans-serif;color:#fff;font-size:18px;margin:0 0 8px}
+.charityActionCard p{font-size:12px;line-height:1.8;color:#b9c9bf;margin:0 0 18px}
+.charityActionCard a{margin-top:auto;display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:#20c86b;color:#07150b;text-decoration:none;font-size:12px;font-weight:900}
+.charityActionCard a:hover{background:#50e28b}
+.charityActionCard a.charitySecondaryLink{background:#d8ef81}
+.charityActionCard a.charitySecondaryLink:hover{background:#e8f7b7}
+@media(max-width:560px){.charityActions{grid-template-columns:1fr}.charityActionCard{padding:21px}}
