@@ -45,6 +45,17 @@ const samplePosts = [
 export default function Home() {
   const [posts, setPosts] = useState<HelpPost[]>([]);
   const [publicThanks, setPublicThanks] = useState<PublicThankYou[]>([]);
+  const [charityProjects, setCharityProjects] = useState<Array<{id:string;title:string;category:string;description:string;location:string|null;website_url:string|null;contact_name:string}>>([]);
+  const [charityFormOpen, setCharityFormOpen] = useState(false);
+  const [charitySubmitting, setCharitySubmitting] = useState(false);
+  const [charityNotice, setCharityNotice] = useState("");
+  const [charityTitle, setCharityTitle] = useState("");
+  const [charityCategory, setCharityCategory] = useState("Pomoc lidem");
+  const [charityDescription, setCharityDescription] = useState("");
+  const [charityLocation, setCharityLocation] = useState("");
+  const [charityWebsite, setCharityWebsite] = useState("");
+  const [charityContact, setCharityContact] = useState("");
+
   const [user, setUser] = useState<User | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
   const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
@@ -68,6 +79,17 @@ export default function Home() {
   const [chatOpen, setChatOpen] = useState(false);
   const [chatInput, setChatInput] = useState("");
   const [chatLoading, setChatLoading] = useState(false);
+  useEffect(() => {
+    let active = true;
+    async function loadCharityProjects() {
+      if (!supabase) return;
+      const { data } = await supabase.from("charity_projects").select("id,title,category,description,location,website_url,contact_name").eq("status","approved").order("created_at",{ascending:false});
+      if (active && data) setCharityProjects(data);
+    }
+    void loadCharityProjects();
+    return () => { active = false; };
+  }, []);
+
   const [chatMessages, setChatMessages] = useState<Array<{ role: "user" | "assistant"; content: string }>>([
     { role: "assistant", content: "Dobrý den. Mohu vám pomoci formulovat nabídku nebo žádost o pomoc?" },
   ]);
@@ -446,7 +468,7 @@ export default function Home() {
               <div className="charityActionIcon">💚</div>
               <h3>Máš dobročinný projekt?</h3>
               <p>Představ nám ho a dej ostatním možnost dozvědět se o něm a zapojit se. Projekty mohou představit jednotlivci, iniciativy i organizace.</p>
-              <a href="mailto:dobrokruh@seznam.cz?subject=P%C5%99id%C3%A1n%C3%AD%20dobro%C4%8Dinn%C3%A9ho%20projektu&body=Dobr%C3%BD%20den%2C%0A%0Ar%C3%A1d%2Fa%20bych%20p%C5%99edstavil%2Fa%20dobro%C4%8Dinn%C3%BD%20projekt.%0A%0AN%C3%A1zev%20projektu%3A%0APopis%3A%0AM%C3%ADsto%3A%0AJak%20se%20mohou%20ostatn%C3%AD%20zapojit%3A%0A%0AD%C4%9Bkuji.">＋ Přidat dobročinný projekt <span>→</span></a>
+              <button type="button" onClick={() => { setCharityFormOpen(v => !v); setCharityNotice(""); }}>＋ Přidat dobročinný projekt <span>→</span></button>
             </article>
             <article className="charityActionCard">
               <div className="charityActionIcon">🤝</div>
@@ -461,6 +483,35 @@ export default function Home() {
             <article><div className="charityIcon">🌱</div><h3>Komunita a příroda</h3><p>Místní dobročinné iniciativy, ochrana přírody, vzdělávání a sousedská výpomoc.</p></article>
             <article><div className="charityIcon">🌍</div><h3>Humanitární pomoc</h3><p>Podpora komunit zasažených krizemi, přírodními katastrofami a mimořádnými událostmi.</p></article>
           </div>
+          {charityFormOpen && <form className="charitySubmissionForm" onSubmit={async (event) => {
+            event.preventDefault();
+            if (!supabase || charitySubmitting) return;
+            setCharitySubmitting(true); setCharityNotice("");
+            const { error } = await supabase.from("charity_projects").insert({
+              title: charityTitle.trim(), category: charityCategory, description: charityDescription.trim(),
+              location: charityLocation.trim() || null, website_url: charityWebsite.trim() || null,
+              contact_name: charityContact.trim(), status: "pending"
+            });
+            if (error) setCharityNotice("Projekt se nepodařilo odeslat. Zkus to prosím znovu.");
+            else {
+              setCharityNotice("Děkujeme! Projekt jsme přijali a po kontrole administrátorem se může objevit veřejně.");
+              setCharityTitle(""); setCharityDescription(""); setCharityLocation(""); setCharityWebsite(""); setCharityContact("");
+              setCharityFormOpen(false);
+            }
+            setCharitySubmitting(false);
+          }}>
+            <div className="charityFormHeading"><div><strong>Představ svůj dobročinný projekt</strong><p>Vyplň základní informace. Projekt se nejprve odešle ke schválení správci.</p></div><button type="button" className="charityFormClose" onClick={() => setCharityFormOpen(false)} aria-label="Zavřít formulář">×</button></div>
+            <label>Název projektu<input required minLength={4} maxLength={120} value={charityTitle} onChange={e => setCharityTitle(e.target.value)} placeholder="Např. Pomoc opuštěným zvířatům" /></label>
+            <label>Oblast<select value={charityCategory} onChange={e => setCharityCategory(e.target.value)}><option>Pomoc lidem</option><option>Ochrana zvířat</option><option>Komunita a příroda</option><option>Humanitární pomoc</option><option>Vzdělávání</option><option>Jiné</option></select></label>
+            <label>Popis projektu<textarea required minLength={20} maxLength={3000} rows={5} value={charityDescription} onChange={e => setCharityDescription(e.target.value)} placeholder="Co projekt dělá, komu pomáhá a jak se mohou ostatní zapojit?" /></label>
+            <label>Místo působení<input value={charityLocation} onChange={e => setCharityLocation(e.target.value)} maxLength={120} placeholder="Město, země nebo celý svět" /></label>
+            <label>Web projektu (nepovinné)<input type="url" value={charityWebsite} onChange={e => setCharityWebsite(e.target.value)} maxLength={500} placeholder="https://" /></label>
+            <label>Jméno nebo název předkladatele<input required minLength={2} maxLength={100} value={charityContact} onChange={e => setCharityContact(e.target.value)} placeholder="Jak tě máme uvést?" /></label>
+            <button type="submit" disabled={charitySubmitting}>{charitySubmitting ? "Odesílám…" : "Odeslat projekt ke schválení →"}</button>
+            <small>Odesláním souhlasíš s tím, že projekt zkontrolujeme. Zatím nepřijímáme finanční dary.</small>
+          </form>}
+          {charityNotice && <p className="charityFormNotice" role="status">{charityNotice}</p>}
+          {charityProjects.length > 0 && <div className="approvedCharityProjects"><h3>Schválené dobročinné projekty</h3><div className="charityGrid">{charityProjects.map(project => <article key={project.id}><div className="charityIcon">💚</div><h3>{project.title}</h3><p><strong>{project.category}</strong>{project.location ? " · " + project.location : ""}</p><p>{project.description}</p><small>Představil/a: {project.contact_name}</small>{project.website_url && <a href={project.website_url} target="_blank" rel="noopener noreferrer">Web projektu →</a>}</article>)}</div></div>}
           <p className="charityNote">Návrhy projektů posílej e-mailem. Před případným zveřejněním proběhne kontrola administrátorem. Tato sekce zatím nepřijímá finanční dary ani nezprostředkovává platby. DOBROKRUH není automaticky garantem činnosti uvedených organizací.</p>
         </div>
       </section>
