@@ -351,7 +351,7 @@ export default function Home() {
         <a className="brand" href="#" aria-label="DOBROKRUCH – úvod">
           <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
-        <nav><a href="#pomoc">Najít pomoc</a><a href="#charita">Charita</a><a href="/mapa">Mapa pomoci</a><a href="#o-nas">O nás</a><a href="/pravidla">Pravidla</a><a href="/kontakt">Kontakt</a></nav>
+        <nav><a href="#pomoc">Najít pomoc</a><a href="#charita">Charita</a><a href="#strom-laskavosti">Strom laskavosti</a><a href="/mapa">Mapa pomoci</a><a href="#o-nas">O nás</a><a href="/pravidla">Pravidla</a><a href="/kontakt">Kontakt</a></nav>
 
       </header>
 
