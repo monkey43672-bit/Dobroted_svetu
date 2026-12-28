@@ -150,7 +150,8 @@ export default function MessagesPage() {
       const { error: messageError } = await supabase.from("messages").insert({
         conversation_id: selected.id,
         sender_id: user.id,
-        body: "💚 Poděkování za pomoc\n" + message,
+        body: "💚 Poděkování za pomoc
+" + message,
       });
       if (messageError) {
         setReviewBusy(false);
@@ -175,7 +176,17 @@ export default function MessagesPage() {
       <section className="profileContent">
         <span className="eyebrow">BEZPEČNÁ DOMLUVA</span>
         <h1>{thanksMode ? "Vložit poděkování" : "Soukromé zprávy"}</h1>
-        {!user && !loading ? <div className="profileNotice"><h2>Přihlaste se</h2><p>Pro čtení a odesílání soukromých zpráv se přihlaste ke svému účtu.</p><Link className="primaryButton" href="/">Přejít na přihlášení</Link></div> : loading ? <p className="profileNotice">Načítáme účet…</p> : thanksMode ? (\n          <form className="reviewComposer thanksStandalone" onSubmit={submitStandaloneThanks}>\n            <h2>Podělte se o radost a poděkujte komunitě</h2>\n            <p>Napište veřejné poděkování. Můžete přidat i fotografii.</p>\n            {notice && <p className="profileNotice">{notice}</p>}\n            <label>Text poděkování<textarea value={standaloneThanks} onChange={event => setStandaloneThanks(event.target.value)} maxLength={1000} required placeholder="Komu nebo za co chcete poděkovat?" /></label>\n            <label>Fotografie (nepovinné)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => setStandalonePhoto(event.target.files?.[0] ?? null)} /></label>\n            {standalonePhoto && <p>{standalonePhoto.name} · {(standalonePhoto.size / 1024 / 1024).toFixed(1)} MB</p>}\n            <button className="primaryButton" disabled={standaloneBusy || !standaloneThanks.trim()}>{standaloneBusy ? "Zveřejňuji…" : "💚 Vložit příspěvek s poděkováním"}</button>\n          </form>\n        ) : (
+        {!user && !loading ? <div className="profileNotice"><h2>Přihlaste se</h2><p>Pro čtení a odesílání soukromých zpráv se přihlaste ke svému účtu.</p><Link className="primaryButton" href="/">Přejít na přihlášení</Link></div> : loading ? <p className="profileNotice">Načítáme účet…</p> : thanksMode ? (
+          <form className="reviewComposer thanksStandalone" onSubmit={submitStandaloneThanks}>
+            <h2>Podělte se o radost a poděkujte komunitě</h2>
+            <p>Napište veřejné poděkování. Můžete přidat i fotografii.</p>
+            {notice && <p className="profileNotice">{notice}</p>}
+            <label>Text poděkování<textarea value={standaloneThanks} onChange={event => setStandaloneThanks(event.target.value)} maxLength={1000} required placeholder="Komu nebo za co chcete poděkovat?" /></label>
+            <label>Fotografie (nepovinné)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={event => setStandalonePhoto(event.target.files?.[0] ?? null)} /></label>
+            {standalonePhoto && <p>{standalonePhoto.name} · {(standalonePhoto.size / 1024 / 1024).toFixed(1)} MB</p>}
+            <button className="primaryButton" disabled={standaloneBusy || !standaloneThanks.trim()}>{standaloneBusy ? "Zveřejňuji…" : "💚 Vložit příspěvek s poděkováním"}</button>
+          </form>
+        ) : (
           <>
             {notice && <p className="profileNotice">{notice}</p>}
             {conversations.length === 0 ? <div className="profileNotice thanksStandalone"><h2>Vložit poděkování</h2><p>Chcete někomu nebo celé komunitě poděkovat? Poděkování můžete zveřejnit i bez výběru konkrétního člověka.</p><form className="reviewComposer" onSubmit={submitStandaloneThanks}><label>Vaše poděkování<textarea value={standaloneThanks} onChange={event => setStandaloneThanks(event.target.value)} maxLength={1000} required placeholder="Napište, za co chcete poděkovat…" /></label><button className="primaryButton" disabled={standaloneBusy || !standaloneThanks.trim()}>{standaloneBusy ? "Zveřejňuji…" : "💚 Vložit poděkování"}</button></form></div> : (
