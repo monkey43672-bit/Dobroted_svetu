@@ -351,7 +351,7 @@ export default function Home() {
         <a className="brand" href="#" aria-label="DOBROKRUCH – úvod">
           <span className="brandMark">♥</span><span>DOBRO<b>KRUCH</b></span>
         </a>
-        <nav><a href="#pomoc">Najít pomoc</a><a href="/mapa">Mapa pomoci</a><a href="#o-nas">O nás</a><a href="/pravidla">Pravidla</a><a href="/kontakt">Kontakt</a></nav>
+        <nav><a href="#pomoc">Najít pomoc</a><a href="#charita">Charita</a><a href="/mapa">Mapa pomoci</a><a href="#o-nas">O nás</a><a href="/pravidla">Pravidla</a><a href="/kontakt">Kontakt</a></nav>
 
       </header>
 
@@ -383,6 +383,27 @@ export default function Home() {
           <article><div className="featureVisual featureMap">🌍</div><div><span>02</span><h3>Pomoc blízko i daleko</h3><p>Možnost nabídnout pomoc lidem ve svém okolí i propojit se s komunitou v jiné zemi.</p></div></article>
           <article><div className="featureVisual featureConnect">💞</div><div><span>03</span><h3>Jedna společná komunita</h3><p>Lidé mohou sdílet své nabídky a žádosti, poznávat se a vzájemně si pomáhat.</p></div></article>
           <article><div className="featureVisual featureSafe">🛡️</div><div><span>04</span><h3>Důvěra a bezpečí</h3><p>Jasná pravidla, ochrana soukromí a možnost nahlásit obsah, který není v pořádku.</p></div></article>
+        </div>
+      </section>
+
+      <section className="charitySection" id="charita">
+        <div className="charityInner">
+          <div className="charityHeading">
+            <span className="worldEyebrow">DOBRO, KTERÉ SPOJUJE</span>
+            <h2>Charita a dobročinné projekty</h2>
+            <p>Prostor pro organizace, dobrovolníky a každého, kdo chce pomáhat. Dobro nezná hranice — a společně dokážeme víc.</p>
+          </div>
+          <div className="charityGrid">
+            <article><div className="charityIcon">🤲</div><h3>Pomoc lidem</h3><p>Podpora rodin, seniorů, lidí bez domova a těch, kteří se ocitli v těžké životní situaci.</p></article>
+            <article><div className="charityIcon">🐾</div><h3>Ochrana zvířat</h3><p>Útulky, záchranné stanice, dočasná péče a dobrovolnická pomoc zvířatům.</p></article>
+            <article><div className="charityIcon">🌱</div><h3>Komunita a příroda</h3><p>Místní dobročinné iniciativy, ochrana přírody, vzdělávání a sousedská výpomoc.</p></article>
+            <article><div className="charityIcon">🌍</div><h3>Humanitární pomoc</h3><p>Podpora komunit zasažených krizemi, přírodními katastrofami a mimořádnými událostmi.</p></article>
+          </div>
+          <div className="charityCallout">
+            <div><strong>Reprezentujete neziskovou nebo dobročinnou organizaci?</strong><p>Ozvěte se nám. Připravujeme prostor pro představení organizací a jejich ověřených projektů.</p></div>
+            <a href="/kontakt">Kontaktovat DOBROKRUH <span>→</span></a>
+          </div>
+          <p className="charityNote">Organizace a projekty budou před zveřejněním ověřovány. Tato sekce zatím nepřijímá finanční dary ani nezprostředkovává platby. DOBROKRUH není automaticky garantem činnosti uvedených organizací.</p>
         </div>
       </section>
 
