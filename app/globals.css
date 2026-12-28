@@ -818,3 +818,59 @@ footer .brand{color:#fff}footer small{color:#d4e8cc}
 .thanksDestination span{display:grid;gap:4px}
 .thanksDestination strong{color:#f4fff5;font-size:13px}
 .thanksDestination small{color:#b9c9bf;font-size:11px;line-height:1.5}
+
+/* Strom laskavosti – hlavní obsahová sekce domovské stránky */
+.kindnessTreeBanner{
+  max-width:none;
+  margin:0;
+  padding:clamp(28px,4vw,54px) clamp(20px,5vw,70px);
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:clamp(20px,4vw,52px);
+  background:
+    radial-gradient(ellipse at 15% 50%,rgba(255,255,255,.72),transparent 42%),
+    linear-gradient(115deg,#e9f6d5 0%,#f8f6df 52%,#dff0c6 100%);
+  color:#173e24;
+}
+.kindnessTreeBanner .kindnessTreeArt{grid-column:1;grid-row:1;max-width:680px}
+.kindnessTreeBanner .kindnessTreeArt img{
+  border-radius:24px;
+  box-shadow:0 16px 34px rgba(30,75,31,.16);
+}
+.kindnessTreeBanner .kindnessTreeCopy{grid-column:2;grid-row:1}
+.kindnessTreeBanner .kindnessTreeCopy .worldEyebrow{color:#329456;font-weight:900;letter-spacing:2px}
+.kindnessTreeBanner .kindnessTreeCopy h2{
+  color:#124323;
+  font-family:Manrope,sans-serif;
+  font-style:normal;
+  font-weight:900;
+  font-size:clamp(34px,4.2vw,56px);
+  line-height:1.08;
+  margin:12px 0;
+}
+.kindnessTreeBanner .kindnessTreeCopy p{color:#45664a;line-height:1.75}
+.kindnessTreeBanner .kindnessTreeCopy .kindnessTreeSlogan{
+  color:#18532d;
+  font-family:Georgia,serif;
+  font-size:clamp(20px,2.1vw,27px);
+  font-style:italic;
+  font-weight:700;
+  line-height:1.45;
+  margin:0 0 12px;
+}
+.kindnessTreeBanner .kindnessTreeButton{
+  background:#159447;
+  border-color:#159447;
+  color:#fff;
+}
+.kindnessTreeBanner .kindnessTreeButton.kindnessTreeDonate{
+  background:transparent;
+  border-color:#6b9b62;
+  color:#194b2a;
+}
+@media(max-width:760px){
+  .kindnessTreeBanner{grid-template-columns:1fr;padding:30px 18px;gap:16px;text-align:center}
+  .kindnessTreeBanner .kindnessTreeArt,.kindnessTreeBanner .kindnessTreeCopy{grid-column:1;grid-row:auto}
+  .kindnessTreeBanner .kindnessTreeArt{order:0;max-width:540px}
+  .kindnessTreeBanner .kindnessTreeCopy{order:1}
+  .kindnessTreeBanner .kindnessTreeActions{justify-content:center}
+}
