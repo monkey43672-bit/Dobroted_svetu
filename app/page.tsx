@@ -244,13 +244,23 @@ export default function Home() {
     loadPosts();
     async function loadPublicThanks() {
       if (!supabase) return;
-      const { data } = await supabase.from("reviews")
-        .select("id, rating, comment, created_at")
-        .eq("public_visible", true)
-        .not("comment", "is", null)
-        .order("created_at", { ascending: false })
-        .limit(6);
-      setPublicThanks((data ?? []) as PublicThankYou[]);
+      const [{ data: reviews }, { data: standalone }] = await Promise.all([
+        supabase.from("reviews")
+          .select("id, rating, comment, created_at")
+          .eq("public_visible", true)
+          .not("comment", "is", null)
+          .order("created_at", { ascending: false })
+          .limit(6),
+        supabase.from("public_thank_yous")
+          .select("id, message, created_at")
+          .order("created_at", { ascending: false })
+          .limit(6),
+      ]);
+      const combined: PublicThankYou[] = [
+        ...((reviews ?? []) as PublicThankYou[]),
+        ...((standalone ?? []).map(item => ({ id: item.id, rating: 5, comment: item.message, created_at: item.created_at })) as PublicThankYou[]),
+      ];
+      setPublicThanks(combined.sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at)).slice(0, 6));
     }
     void loadPublicThanks();
   }, []);
