@@ -30,6 +30,7 @@ export default function MessagesPage() {
   const [thanksDestination, setThanksDestination] = useState<"public" | "private">("private");
   const [reviewBusy, setReviewBusy] = useState(false);
   const [reviewed, setReviewed] = useState(false);
+  const [thanksMode, setThanksMode] = useState(false);
 
   const load = useCallback(async () => {
     if (!supabase) { setNotice("Databáze není dostupná."); setLoading(false); return; }
@@ -63,6 +64,10 @@ export default function MessagesPage() {
   }, []);
 
   useEffect(() => { void load(); }, [load]);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") setThanksMode(new URLSearchParams(window.location.search).get("poděkování") === "1");
+  }, []);
 
   const selected = useMemo(() => conversations.find(item => item.id === selectedId) ?? null, [conversations, selectedId]);
 
