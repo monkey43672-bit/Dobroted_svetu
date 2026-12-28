@@ -148,7 +148,7 @@ export default function MessagesPage() {
         {!user && !loading ? <div className="profileNotice"><h2>Přihlaste se</h2><p>Pro čtení a odesílání soukromých zpráv se přihlaste ke svému účtu.</p><Link className="primaryButton" href="/">Přejít na přihlášení</Link></div> : loading ? <p className="profileNotice">Načítáme konverzace…</p> : (
           <>
             {notice && <p className="profileNotice">{notice}</p>}
-            {conversations.length === 0 ? <div className="profileNotice"><h2>Zatím nemáte žádné zprávy</h2><p>Otevřete schválenou nabídku nebo žádost na hlavní stránce a zvolte „Napsat autorovi“.</p><Link className="primaryButton" href="/#pomoc">Najít pomoc</Link></div> : (
+            {conversations.length === 0 ? <div className="profileNotice"><h2>Zatím není koho vybrat</h2><p>Jakmile budete mít s někým zahájenou konverzaci, objeví se zde jeho jméno a budete mu moci vložit poděkování.</p></div> : (
               <div className="messageLayout">
                 <aside className="messageList">
                   {conversations.map(item => <button key={item.id} className={selectedId === item.id ? "messageConversation selected" : "messageConversation"} onClick={() => { setSelectedId(item.id); setReviewed(false); }}>
