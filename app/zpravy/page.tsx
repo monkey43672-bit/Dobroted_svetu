@@ -150,8 +150,7 @@ export default function MessagesPage() {
       const { error: messageError } = await supabase.from("messages").insert({
         conversation_id: selected.id,
         sender_id: user.id,
-        body: "💚 Poděkování za pomoc
-" + message,
+        body: "💚 Poděkování za pomoc\n" + message,
       });
       if (messageError) {
         setReviewBusy(false);
