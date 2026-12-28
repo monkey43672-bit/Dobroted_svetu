@@ -389,8 +389,8 @@ export default function Home() {
           <span className="worldEyebrow">MALÉ SKUTKY. VELKÉ SRDCE.</span>
           <h2>Strom laskavosti</h2>
           <p>Každá nabídnutá pomoc může být malým semínkem něčeho velkého. Přidej se ke komunitě, která věří, že i drobná laskavost dokáže změnit něčí den — někdy i celý život.</p>
-          <a className="kindnessTreeButton" href="#pomoc">Přidat dobrý skutek <span>→</span></a>
-          <small>Začni jednoduše: nabídni svůj čas, zkušenost nebo praktickou pomoc.</small>
+          <a className="kindnessTreeButton" href="#pomoc" onClick={() => setType("offer")}>Nabídnout pomoc <span>→</span></a>
+          <small>Nabídni svůj čas, zkušenost nebo praktickou pomoc někomu, kdo ji potřebuje.</small>
         </div>
         <div className="kindnessTreeArt">
           <img src="/images/strom-laskavosti.svg" alt="Ilustrace Stromu laskavosti se srdíčky v koruně a lidmi, kteří se drží za ruce." />
