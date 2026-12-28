@@ -295,3 +295,24 @@ footer{background:linear-gradient(110deg,#24134f,#3c247c 65%,#087f80);color:#f5f
 .worldFeatureGrid p{font-size:12px;line-height:1.75;color:#b5c0b9;margin:0}
 @media(max-width:650px){.topbar{padding:0 5vw}.topbar nav{gap:12px}.topbar nav a{font-size:10px}.worldHero{padding:43px 20px 38px;min-height:0}.worldArtwork{height:270px;margin-top:8px}.worldGlobe{width:min(230px,60vw)}.worldOrbit{width:310px;height:135px}.worldOrbitTwo{width:360px;height:165px}.worldPerson{width:43px;height:43px;font-size:21px;border-radius:14px}.personOne{left:1%;top:40px}.personTwo{right:1%;top:35px}.personThree{left:2%;bottom:30px}.personFour{right:2%;bottom:28px}.worldIntro{font-size:13px}.worldLanguages{flex-wrap:wrap;gap:9px}.worldLanguages small{width:100%;margin:2px 0 0}.worldFeatures{padding:52px 5vw 58px}.worldFeatureGrid{grid-template-columns:1fr;gap:11px}.worldFeatureGrid article{grid-template-columns:88px 1fr;padding:13px;gap:13px}.featureVisual{height:88px;font-size:32px}.worldFeatureGrid h3{font-size:16px}.worldFeatureGrid p{font-size:11px}}
 @media(max-width:390px){.topbar nav a:nth-child(3){display:none}.worldArtwork{height:245px}.worldPerson{width:38px;height:38px}.worldOrbit{width:270px}.worldOrbitTwo{width:310px}}
+
+
+/* Charity and nonprofit projects section */
+.charitySection{background:linear-gradient(180deg,#0b1510,#101d15);color:#f7fbf8;padding:76px clamp(22px,8vw,120px);border-top:1px solid #ffffff12}
+.charityInner{max-width:1120px;margin:0 auto}
+.charityHeading{text-align:center;max-width:720px;margin:0 auto 34px}
+.charityHeading h2{font-family:Manrope,sans-serif;font-size:clamp(30px,5vw,44px);line-height:1.12;letter-spacing:-1.4px;color:#fff;margin:13px 0}
+.charityHeading>p{font-size:14px;line-height:1.8;color:#b8c7bd;margin:0}
+.charityGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.charityGrid article{padding:22px 18px;border:1px solid #ffffff18;border-radius:19px;background:linear-gradient(145deg,#17271c,#101a14);min-height:210px}
+.charityIcon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#21442c;font-size:25px;margin-bottom:16px}
+.charityGrid h3{font-family:Manrope,sans-serif;color:#fff;font-size:17px;margin:0 0 9px}
+.charityGrid p{font-size:12px;line-height:1.8;color:#b7c3ba;margin:0}
+.charityCallout{margin-top:20px;padding:24px 26px;border-radius:20px;background:#172b1e;border:1px solid #3c865344;display:flex;align-items:center;justify-content:space-between;gap:22px}
+.charityCallout strong{font-family:Manrope,sans-serif;color:#fff;font-size:17px}
+.charityCallout p{color:#b9c9bf;font-size:12px;line-height:1.7;margin:7px 0 0}
+.charityCallout a{flex-shrink:0;display:inline-flex;align-items:center;gap:12px;padding:13px 18px;border-radius:999px;background:#20c86b;color:#07150b;text-decoration:none;font-size:12px;font-weight:900}
+.charityCallout a:hover{background:#50e28b}
+.charityNote{max-width:900px;margin:18px auto 0;color:#84968b;font-size:10px;line-height:1.7;text-align:center}
+@media(max-width:850px){.charityGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.charitySection{padding:54px 5vw}.charityGrid{gap:10px}.charityGrid article{padding:16px 14px;min-height:0}.charityGrid h3{font-size:15px}.charityGrid p{font-size:11px}.charityCallout{padding:20px;align-items:flex-start;flex-direction:column}.charityCallout a{font-size:11px}}
