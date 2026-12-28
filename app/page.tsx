@@ -477,9 +477,12 @@ export default function Home() {
               <a className="charitySecondaryLink" href="#charityGrid">Prohlédnout oblasti pomoci <span>→</span></a>
             </article>
           </div>
+          <p className="charityMission">Na DOBROKRUHU má místo každý, kdo potřebuje pomoc – dítě, rodič, senior, člověk v nouzi i opuštěné zvíře. Dobro nezná hranice.</p>
           <div className="charityGrid" id="charityGrid">
-            <article><div className="charityIcon">🤲</div><h3>Pomoc lidem</h3><p>Podpora rodin, seniorů, lidí bez domova a těch, kteří se ocitli v těžké životní situaci.</p></article>
-            <article><div className="charityIcon">🐾</div><h3>Ochrana zvířat</h3><p>Útulky, záchranné stanice, dočasná péče a dobrovolnická pomoc zvířatům.</p></article>
+            <article><div className="charityIcon">🧸</div><h3>Pomoc nemocným dětem</h3><p>Podpora dětí s vážnými nemocemi, jejich rodin a dětských oddělení nemocnic.</p></article>
+            <article><div className="charityIcon">🏠</div><h3>Pomoc dětem bez bezpečného domova</h3><p>Podpora dětí v nouzi, bezpečné zázemí, oblečení, školní potřeby a důstojné podmínky pro život.</p></article>
+            <article><div className="charityIcon">🐾</div><h3>Útulky a opuštěná zvířata</h3><p>Krmivo, veterinární péče, dobrovolníci, adopce a podpora záchranných stanic.</p></article>
+            <article><div className="charityIcon">🤲</div><h3>Pomoc lidem a rodinám</h3><p>Podpora rodin, seniorů, lidí bez domova a těch, kteří se ocitli v těžké životní situaci.</p></article>
             <article><div className="charityIcon">🌱</div><h3>Komunita a příroda</h3><p>Místní dobročinné iniciativy, ochrana přírody, vzdělávání a sousedská výpomoc.</p></article>
             <article><div className="charityIcon">🌍</div><h3>Humanitární pomoc</h3><p>Podpora komunit zasažených krizemi, přírodními katastrofami a mimořádnými událostmi.</p></article>
           </div>
@@ -502,7 +505,7 @@ export default function Home() {
           }}>
             <div className="charityFormHeading"><div><strong>Představ svůj dobročinný projekt</strong><p>Vyplň základní informace. Projekt se nejprve odešle ke schválení správci.</p></div><button type="button" className="charityFormClose" onClick={() => setCharityFormOpen(false)} aria-label="Zavřít formulář">×</button></div>
             <label>Název projektu<input required minLength={4} maxLength={120} value={charityTitle} onChange={e => setCharityTitle(e.target.value)} placeholder="Např. Pomoc opuštěným zvířatům" /></label>
-            <label>Oblast<select value={charityCategory} onChange={e => setCharityCategory(e.target.value)}><option>Pomoc lidem</option><option>Ochrana zvířat</option><option>Komunita a příroda</option><option>Humanitární pomoc</option><option>Vzdělávání</option><option>Jiné</option></select></label>
+            <label>Oblast<select value={charityCategory} onChange={e => setCharityCategory(e.target.value)}><option>Pomoc nemocným dětem</option><option>Pomoc dětem bez bezpečného domova</option><option>Útulky a opuštěná zvířata</option><option>Pomoc lidem a rodinám</option><option>Komunita a příroda</option><option>Humanitární pomoc</option><option>Vzdělávání</option><option>Jiné</option></select></label>
             <label>Popis projektu<textarea required minLength={20} maxLength={3000} rows={5} value={charityDescription} onChange={e => setCharityDescription(e.target.value)} placeholder="Co projekt dělá, komu pomáhá a jak se mohou ostatní zapojit?" /></label>
             <label>Místo působení<input value={charityLocation} onChange={e => setCharityLocation(e.target.value)} maxLength={120} placeholder="Město, země nebo celý svět" /></label>
             <label>Web projektu (nepovinné)<input type="url" value={charityWebsite} onChange={e => setCharityWebsite(e.target.value)} maxLength={500} placeholder="https://" /></label>
